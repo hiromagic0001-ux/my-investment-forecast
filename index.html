@@ -633,7 +633,8 @@ async function loadSeasonalityAnalysis(){
   if(!res.ok)throw Error('過去データ取得 HTTP '+res.status);
   const j=await res.json(),x=j.chart?.result?.[0],q=x?.indicators?.quote?.[0];
   if(!x||!q)throw Error('過去データ形式を確認できません');
-  const points=x.timestamp.map((t,i)=>({date:new Date(t*1000).toISOString().slice(0,10),close:q.close[i]})).filter(v=>Number.isFinite(v.close));
+  const exchangeTz=x.meta?.exchangeTimezoneName||'UTC';
+  const points=x.timestamp.map((t,i)=>({date:new Intl.DateTimeFormat('en-CA',{timeZone:exchangeTz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t*1000)),close:Number.isFinite(q.adjclose?.[i])?q.adjclose[i]:q.close[i]})).filter(v=>Number.isFinite(v.close));
   if(points.length<500)throw Error('過去データが不足しています（'+points.length+'営業日）');
   const monthly=new Map();
   for(const p of points){const key=p.date.slice(0,7);if(!monthly.has(key))monthly.set(key,{first:p.close,last:p.close});else monthly.get(key).last=p.close;}
