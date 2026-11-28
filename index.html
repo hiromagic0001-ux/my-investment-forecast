@@ -637,7 +637,7 @@ async function loadSeasonalityAnalysis(){
   if(points.length<500)throw Error('過去データが不足しています（'+points.length+'営業日）');
   const monthly=new Map();
   for(const p of points){const key=p.date.slice(0,7);if(!monthly.has(key))monthly.set(key,{first:p.close,last:p.close});else monthly.get(key).last=p.close;}
-  const keys=[...monthly.keys()].sort(),complete=keys.slice(0,-1);
+  const keys=[...monthly.keys()].sort(),currentMonth=jstDate().slice(0,7),complete=keys.filter(key=>key<currentMonth);
   const samples=Array.from({length:12},()=>[]);
   for(let i=1;i<complete.length;i++){
    const key=complete[i],prev=complete[i-1],m=Number(key.slice(5,7))-1;
