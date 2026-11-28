@@ -657,30 +657,50 @@ async function loadSeasonalityAnalysis(){
   for(const p of unique){const key=p.date.slice(0,7);monthly.set(key,p.close);}
   const keys=[...monthly.keys()].sort();
   const currentMonth=dateFormatter.format(new Date()).slice(0,7);
-  const complete=keys.filter(key=>key<currentMonth);
+  const complete=keys.filter(key=>key<currentMonth),monthlyReturns=[];
   const samples=Array.from({length:12},()=>[]);
   let skippedMonths=0;
-  for(let i=0;i<complete.length;i++){
-   const key=complete[i],[year,month]=key.split('-').map(Number);
+  for(const key of complete){
+   const [year,month]=key.split('-').map(Number);
    const previousDate=new Date(Date.UTC(year,month-2,1));
    const previousKey=previousDate.getUTCFullYear()+'-'+String(previousDate.getUTCMonth()+1).padStart(2,'0');
    if(!monthly.has(previousKey)){skippedMonths++;continue;}
-   const m=month-1,ret=(monthly.get(key)/monthly.get(previousKey)-1)*100;
-   if(Number.isFinite(ret))samples[m].push({ret,year:String(year)});
+   const ret=(monthly.get(key)/monthly.get(previousKey)-1)*100;
+   if(!Number.isFinite(ret))continue;
+   const record={key,year,month:month-1,ret,up:ret>0};
+   monthlyReturns.push(record);samples[record.month].push(record);
   }
-  const stats=samples.map((v,i)=>({month:i,avg:v.length?v.reduce((z,x)=>z+x.ret,0)/v.length:null,win:v.length?v.filter(x=>x.ret>0).length/v.length*100:null,n:v.length}));
+  // Walk-forward: each test month uses only earlier observations; no future data enters training.
+  const tests=[];
+  for(const target of monthlyReturns){
+   const prior=monthlyReturns.filter(v=>v.key<target.key);
+   const sameMonth=prior.filter(v=>v.month===target.month);
+   if(sameMonth.length<5||prior.length<5)continue;
+   const seasonalP=(sameMonth.filter(v=>v.up).length+1)/(sameMonth.length+2);
+   const baselineP=(prior.filter(v=>v.up).length+1)/(prior.length+2);
+   tests.push({actual:target.up,seasonalP,baselineP});
+  }
+  const score=key=>{
+   if(!tests.length)return null;
+   const accuracy=tests.filter(t=>(t[key]>=.5)===t.actual).length/tests.length*100;
+   const brier=tests.reduce((s,t)=>s+(t[key]-(t.actual?1:0))**2,0)/tests.length;
+   return {accuracy,brier};
+  };
+  const backtest={n:tests.length,seasonal:score('seasonalP'),baseline:score('baselineP')};
+  const stats=samples.map((v,i)=>({month:i,avg:v.length?v.reduce((z,x)=>z+x.ret,0)/v.length:null,win:v.length?v.filter(x=>x.up).length/v.length*100:null,n:v.length}));
   const enough=stats.filter(x=>x.n>=5&&x.avg!==null);
   const best=enough.slice().sort((a,b)=>b.avg-a.avg)[0],worst=enough.slice().sort((a,b)=>a.avg-b.avg)[0];
-  return {asset:a,stats,best,worst,first:unique[0].date,last:unique.at(-1).date,observations:unique.length,months:complete.length,skippedMonths,invalid,timezone:exchangeTz,usedAdjusted:Array.isArray(adjusted)};
+  return {asset:a,stats,best,worst,first:unique[0].date,last:unique.at(-1).date,observations:unique.length,months:complete.length,skippedMonths,invalid,timezone:exchangeTz,usedAdjusted:Array.isArray(adjusted),backtest};
  }));
  const html=rows.map((r,i)=>{
   if(r.status!=='fulfilled')return '<div class="tech-card"><b>'+esc(assets[i].name)+'</b><div class="empty">取得状態：未取得<br>理由：'+esc(String(r.reason?.message||r.reason))+'</div></div>';
   const d=r.value,fmtRet=v=>(v>0?'+':'')+v.toFixed(2)+'%';
   const monthRows=d.stats.map(x=>'<tr><td>'+monthNames[x.month]+'</td><td>'+(x.avg===null?'—':fmtRet(x.avg))+'</td><td>'+(x.win===null?'—':x.win.toFixed(0)+'%')+'</td><td>'+x.n+'年</td></tr>').join('');
   const summary=d.best&&d.worst?'<div class="legend">最も強い月：<b class="good">'+monthNames[d.best.month]+' '+fmtRet(d.best.avg)+'</b>（上昇 '+d.best.win.toFixed(0)+'%）｜最も弱い月：<b class="bad">'+monthNames[d.worst.month]+' '+fmtRet(d.worst.avg)+'</b>（上昇 '+d.worst.win.toFixed(0)+'%）</div>':'<div class="empty">比較できる月別サンプルが不足しています（各月5件以上が必要）。</div>';
-  return '<div class="tech-card"><b>'+esc(d.asset.name)+'</b><div class="legend">取得状態：成功（JSON・価格配列を検証済み）｜取引所時間：'+esc(d.timezone)+'<br>取得期間：'+d.first+'〜'+d.last+'｜有効日足：'+d.observations+'件｜完了月：'+d.months+'か月｜欠損月スキップ：'+d.skippedMonths+'｜無効値：'+d.invalid+'件｜調整後終値：'+(d.usedAdjusted?'使用':'提供なし・通常終値')+'</div>'+summary+'<table class="forecast-table"><thead><tr><th>月</th><th>平均騰落率</th><th>上昇年率</th><th>標本</th></tr></thead><tbody>'+monthRows+'</tbody></table></div>';
+  const bt=d.backtest.n?'<div class="legend"><b>ウォークフォワード検証（未来データを学習に不使用）</b><br>検証件数：'+d.backtest.n+'か月｜季節性：方向正解率 '+d.backtest.seasonal.accuracy.toFixed(1)+'%・Brier '+d.backtest.seasonal.brier.toFixed(3)+'｜全月平均ベースライン：方向正解率 '+d.backtest.baseline.accuracy.toFixed(1)+'%・Brier '+d.backtest.baseline.brier.toFixed(3)+'<br>※Brierは低いほど良好。標本が少ないため、これだけで予測採用を判断しません。</div>':'<div class="empty">バックテスト保留：同じ月の過去データが5件以上ある検証期間を確保できません。</div>';
+  return '<div class="tech-card"><b>'+esc(d.asset.name)+'</b><div class="legend">取得状態：成功（JSON・価格配列を検証済み）｜取引所時間：'+esc(d.timezone)+'<br>取得期間：'+d.first+'〜'+d.last+'｜有効日足：'+d.observations+'件｜完了月：'+d.months+'か月｜欠損月スキップ：'+d.skippedMonths+'｜無効値：'+d.invalid+'件｜調整後終値：'+(d.usedAdjusted?'使用':'提供なし・通常終値')+'</div>'+summary+bt+'<table class="forecast-table"><thead><tr><th>月</th><th>平均騰落率</th><th>上昇年率</th><th>標本</th></tr></thead><tbody>'+monthRows+'</tbody></table></div>';
  }).join('');
- host.innerHTML=html+'<div class="legend">集計方法：各月の最終取引日終値を前月の最終取引日終値と比較。前月データがない月は誤計算防止のため除外。進行中の月は取引所現地時間で除外。上昇年率は月間騰落率が0%を超えた年の割合。これは過去の記述統計であり、将来の上昇確率を保証しません。現在は予測スコアに未反映です。</div>';
+ host.innerHTML=html+'<div class="legend">集計方法：各月の最終取引日終値を前月の最終取引日終値と比較。前月データがない月は除外。進行中の月は取引所現地時間で除外。バックテストは過去の同月データが5件以上蓄積した時点から逐次予測し、季節性（同月の上昇頻度）と全月平均ベースラインを比較します。これは検証指標であり、予測スコアには未反映です。</div>';
 }
 async function update(){
  $('refresh').disabled=true;$('status').textContent='市場価格・ニュース・決算日程を収集中…';
