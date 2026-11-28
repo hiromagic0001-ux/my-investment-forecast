@@ -1,0 +1,40 @@
+name: Seasonality real-data backtest
+
+on:
+  push:
+    branches:
+      - add-seasonality-analysis
+    paths:
+      - "scripts/seasonality_backtest.py"
+      - ".github/workflows/seasonality-backtest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seasonality-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    name: Fetch market data and run walk-forward backtest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out PR branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch Yahoo Finance data and calculate results
+        run: python scripts/seasonality_backtest.py
+      - name: Upload real-data results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seasonality-real-data-backtest
+          path: backtest-results/
+          if-no-files-found: warn
+          retention-days: 14
