@@ -7,6 +7,16 @@ on:
     paths:
       - "scripts/seasonality_backtest.py"
       - ".github/workflows/seasonality-backtest.yml"
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+    paths:
+      - "scripts/seasonality_backtest.py"
+      - ".github/workflows/seasonality-backtest.yml"
   workflow_dispatch:
 
 permissions:
