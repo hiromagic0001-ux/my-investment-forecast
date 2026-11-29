@@ -6,11 +6,12 @@ try{macroData=JSON.parse(await fs.readFile("macro-data.json","utf8"));}catch{}
 
 const assets = [
   {id:"fang",name:"NYSE FANG+（参考）",ticker:"^NYFANG",exp:{us:.22,nasdaq:.34,semi:.42,nvda:.28,fx:.08,rates:-.34,oil:-.14,risk:.22,japan:.02}},
-  {id:"nikkei",name:"日経225",ticker:"^N225",exp:{us:.23,nasdaq:.20,semi:.34,nvda:.10,fx:.32,rates:-.10,oil:-.18,risk:.14,japan:.20}},
-  {id:"topix",name:"TOPIX（1306連動ETF参考）",ticker:"1306.T",exp:{us:.14,nasdaq:.10,semi:.16,nvda:.05,fx:.22,rates:-.10,oil:-.15,risk:.13,japan:.32}}
+  {id:"nikkei",name:"日経225",ticker:"^N225",exp:{us:.23,nasdaq:.20,semi:.34,nvda:.10,fx:.32,rates:-.10,oil:-.18,risk:.14,japan:.20,kospi:.12,shanghai:.08,csi300:.12,hangseng:.08}},
+  {id:"topix",name:"TOPIX（1306連動ETF参考）",ticker:"1306.T",exp:{us:.14,nasdaq:.10,semi:.16,nvda:.05,fx:.22,rates:-.10,oil:-.15,risk:.13,japan:.32,kospi:.08,shanghai:.06,csi300:.08,hangseng:.06}}
 ];
 const indicators = [
   ["us","^GSPC"],["nasdaq","^IXIC"],["semi","SOXX"],["nvda","NVDA"],
+  ["kospi","^KS11"],["shanghai","000001.SS"],["csi300","000300.SS"],["hangseng","^HSI"],
   ["fx","JPY=X"],["dxy","DX-Y.NYB"],["rates","^TNX"],["oil","CL=F"],["brent","BZ=F"],["risk","^VIX"],["japan","1306.T"],["gold","GC=F"],["copper","HG=F"],["hyg","HYG"],["lqd","LQD"]
 ];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -317,7 +318,7 @@ function forecast(a){
  const positives=parts.filter(p=>p>.035).map((v,i)=>({name:"上昇要因 "+(i+1),value:v}));
  const negatives=parts.filter(p=>p<-.035).map((v,i)=>({name:"下落要因 "+(i+1),value:v}));
  const relatedNews=signalNews.filter(n=>relFor(a,n.category)>0).slice(0,8).map(n=>({title:n.title,category:n.category,score:n.score,link:n.link}));
- return {id:a.id,name:a.name,macroScore:Number(macroScore.toFixed(3)),macroSignalsUsed:macroKeys.length,basePrice:own.price,baseDate:own.dateISO,technical:own.technical,fxInterventionRisk:fxRisk,earningsRisk,probability,direction:probability>=50?"上昇":"下落",probs:[probability],rangeLow:own.price*(1-rangePct*(1+earningsRisk.pricedInScore*.2)),rangeHigh:own.price*(1+rangePct),actual:null,actualUp:null,actualDate:null,hit:null,quality,score,coverage,newsCoverage,missingFeeds,positives,negatives,news:relatedNews,modelVersion:"2.3.1",source:"GitHub Actions server-side model"};
+ return {id:a.id,name:a.name,macroScore:Number(macroScore.toFixed(3)),macroSignalsUsed:macroKeys.length,basePrice:own.price,baseDate:own.dateISO,technical:own.technical,fxInterventionRisk:fxRisk,earningsRisk,probability,direction:probability>=50?"上昇":"下落",probs:[probability],rangeLow:own.price*(1-rangePct*(1+earningsRisk.pricedInScore*.2)),rangeHigh:own.price*(1+rangePct),actual:null,actualUp:null,actualDate:null,hit:null,quality,score,coverage,newsCoverage,missingFeeds,positives,negatives,news:relatedNews,modelVersion:"2.4.0",source:"GitHub Actions server-side model"};
 }
 function buildMacroOutlook(){
  const q=quotes, valid=id=>q[id]&&Number.isFinite(q[id].week)&&Number.isFinite(q[id].day);
@@ -326,6 +327,10 @@ function buildMacroOutlook(){
  add("us","米国株トレンド",valid("us")?clamp((q.us.week*.65+q.us.month*.35)/5,-1,1):null,.18,valid("us")?"S&P 500 5日 "+q.us.week.toFixed(2)+"%":"未取得");
  add("nasdaq","成長株・NASDAQ",valid("nasdaq")?clamp((q.nasdaq.week*.65+q.nasdaq.month*.35)/6,-1,1):null,.16,valid("nasdaq")?"NASDAQ 5日 "+q.nasdaq.week.toFixed(2)+"%":"未取得");
  add("semi","半導体サイクル",valid("semi")?clamp((q.semi.week*.6+q.semi.month*.4)/8,-1,1):null,.18,valid("semi")?"SOXX 5日 "+q.semi.week.toFixed(2)+"%":"未取得");
+ add("kospi","韓国 KOSPI",valid("kospi")?clamp((q.kospi.week*.65+q.kospi.month*.35)/7,-1,1):null,.09,valid("kospi")?"KOSPI 5日 "+q.kospi.week.toFixed(2)+"%":"未取得");
+ add("shanghai","上海総合",valid("shanghai")?clamp((q.shanghai.week*.65+q.shanghai.month*.35)/7,-1,1):null,.06,valid("shanghai")?"上海総合 5日 "+q.shanghai.week.toFixed(2)+"%":"未取得");
+ add("csi300","中国 CSI300",valid("csi300")?clamp((q.csi300.week*.65+q.csi300.month*.35)/7,-1,1):null,.09,valid("csi300")?"CSI300 5日 "+q.csi300.week.toFixed(2)+"%":"未取得");
+ add("hangseng","香港ハンセン",valid("hangseng")?clamp((q.hangseng.week*.65+q.hangseng.month*.35)/7,-1,1):null,.07,valid("hangseng")?"ハンセン 5日 "+q.hangseng.week.toFixed(2)+"%":"未取得");
  add("volatility","市場ストレス",valid("risk")?clamp(-((q.risk.price-18)/18)*.65-(q.risk.week/20)*.35,-1,1):null,.16,valid("risk")?"VIX "+q.risk.price.toFixed(1)+"｜5日 "+q.risk.week.toFixed(2)+"%":"未取得");
  add("rates","金利圧力",valid("rates")?clamp(-((q.rates.price-3.5)/2)*.55-(q.rates.week/1.2)*.45,-1,1):null,.12,valid("rates")?"米10年金利 "+q.rates.price.toFixed(2)+"｜5日 "+q.rates.week.toFixed(2)+"%":"未取得");
  add("fx","ドル円圧力",valid("fx")?clamp(-((q.fx.week*.6+q.fx.month*.4)/4),-1,1):null,.05,valid("fx")?"ドル円 5日 "+q.fx.week.toFixed(2)+"%":"未取得");
