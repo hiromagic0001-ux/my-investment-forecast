@@ -97,6 +97,7 @@ header p{font-size:13px}
 <details class="panel disclosure" id="riskBrief"><summary>最重要リスク・市場全体の状況</summary><div id="riskBriefBody" class="legend">最新の指数価格とニュースを取得して評価します。</div></details>
 <details class="panel disclosure" id="earningsPanel"><summary>米大型テック決算・織り込み済みリスク</summary><div class="legend">好決算でも売られる可能性を確認します。</div><div id="earningsBody"><div class="empty">決算日程を確認しています…</div></div></details>
 <details class="panel disclosure"><summary>テクニカル分析｜移動平均線・ボリンジャーバンド</summary><div class="legend">1年分の日足終値から5・25・75・200日移動平均線、20日ボリンジャーバンド（±2σ）を計算。</div><div id="technicalBody"><div class="empty">テクニカル指標を計算中…</div></div></details>
+<details class="panel disclosure" id="seasonalityPanel"><summary>季節性分析｜月別アノマリー</summary><div class="legend">無料の過去日足データから、完了した各月の月間騰落率を集計します。指数ごとの観測期間・件数を表示し、データ不足は補完しません。バックテスト完了までは翌営業日予測の確率に加算しません。</div><div id="seasonalityBody"><div class="empty">過去10年の月別データを取得しています…</div></div></details>
 <details class="panel disclosure"><summary>市場・金融環境（米国株・半導体・為替・金利・原油）</summary><div class="factorgrid" id="indicators"></div><div class="legend">直近取得可能な取引日ベース。未取得値は補完しません。</div></details>
 <details class="panel disclosure"><summary>重要ニュース・材料分析</summary><div id="news"><div class="empty">ニュースを取得中…</div></div></details>
 <details class="panel disclosure" id="xSignalPanel"><summary>X速報・信頼性判定</summary><div class="legend">無料の検索インデックス経由の公開投稿。未確認投稿は方向予測に採用しません。</div><div id="xSignals"><div class="empty">X情報を確認しています…</div></div></details>
@@ -622,6 +623,85 @@ async function autoSaveAndValidate(){
  autoValidationRunning=true;
  try{await validateSavedForecasts();}finally{autoValidationRunning=false;}
 }
+async function loadSeasonalityAnalysis(){
+ const host=$('seasonalityBody');
+ host.innerHTML='<div class="empty">FANG+・日経225・TOPIXの過去10年の日足を取得しています…</div>';
+ const monthNames=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+ const rows=await Promise.allSettled(assets.map(async a=>{
+  const url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(a.ticker)+'?range=10y&interval=1d';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+  let res;
+  try{res=await fetch('https://proxy.cors.dev/'+url,{cache:'no-store',credentials:'omit',signal:controller.signal});}
+  catch(e){if(e.name==='AbortError')throw Error('取得タイムアウト（18秒）');throw Error('通信エラー：'+(e.message||String(e)));}
+  finally{clearTimeout(timer);}
+  if(!res.ok)throw Error('過去データ取得 HTTP '+res.status);
+  let j;try{j=await res.json();}catch(e){throw Error('JSON解析エラー：'+(e.message||String(e)));}
+  if(j.chart?.error)throw Error('Yahoo Finance：'+(j.chart.error.description||j.chart.error.code||'データエラー'));
+  const x=j.chart?.result?.[0],q=x?.indicators?.quote?.[0],timestamps=x?.timestamp;
+  if(!x||!q||!Array.isArray(timestamps)||!Array.isArray(q.close))throw Error('過去データ形式が不正です（timestamp/close不足）');
+  const adjusted=x.indicators?.adjclose?.[0]?.adjclose;
+  const exchangeTz=x.meta?.exchangeTimezoneName||'UTC';
+  let dateFormatter;try{dateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:exchangeTz,year:'numeric',month:'2-digit',day:'2-digit'});}catch(e){throw Error('取引所タイムゾーンが不正です：'+exchangeTz);}
+  const points=[];
+  let invalid=0;
+  timestamps.forEach((t,i)=>{
+   const raw=Array.isArray(adjusted)&&Number.isFinite(adjusted[i])?adjusted[i]:q.close[i];
+   const close=Number(raw);
+   if(!Number.isFinite(t)||!Number.isFinite(close)||close<=0){invalid++;return;}
+   points.push({date:dateFormatter.format(new Date(t*1000)),close});
+  });
+  points.sort((a,b)=>a.date.localeCompare(b.date));
+  const unique=points.filter((p,i)=>i===0||p.date!==points[i-1].date);
+  if(unique.length<500)throw Error('有効な過去データが不足（'+unique.length+'営業日／最低500日）');
+  const monthly=new Map();
+  for(const p of unique){const key=p.date.slice(0,7);monthly.set(key,p.close);}
+  const keys=[...monthly.keys()].sort();
+  const currentMonth=dateFormatter.format(new Date()).slice(0,7);
+  const complete=keys.filter(key=>key<currentMonth),monthlyReturns=[];
+  const samples=Array.from({length:12},()=>[]);
+  let skippedMonths=0;
+  for(const key of complete){
+   const [year,month]=key.split('-').map(Number);
+   const previousDate=new Date(Date.UTC(year,month-2,1));
+   const previousKey=previousDate.getUTCFullYear()+'-'+String(previousDate.getUTCMonth()+1).padStart(2,'0');
+   if(!monthly.has(previousKey)){skippedMonths++;continue;}
+   const ret=(monthly.get(key)/monthly.get(previousKey)-1)*100;
+   if(!Number.isFinite(ret))continue;
+   const record={key,year,month:month-1,ret,up:ret>0};
+   monthlyReturns.push(record);samples[record.month].push(record);
+  }
+  // Walk-forward: each test month uses only earlier observations; no future data enters training.
+  const tests=[];
+  for(const target of monthlyReturns){
+   const prior=monthlyReturns.filter(v=>v.key<target.key);
+   const sameMonth=prior.filter(v=>v.month===target.month);
+   if(sameMonth.length<5||prior.length<5)continue;
+   const seasonalP=(sameMonth.filter(v=>v.up).length+1)/(sameMonth.length+2);
+   const baselineP=(prior.filter(v=>v.up).length+1)/(prior.length+2);
+   tests.push({actual:target.up,seasonalP,baselineP});
+  }
+  const score=key=>{
+   if(!tests.length)return null;
+   const accuracy=tests.filter(t=>(t[key]>=.5)===t.actual).length/tests.length*100;
+   const brier=tests.reduce((s,t)=>s+(t[key]-(t.actual?1:0))**2,0)/tests.length;
+   return {accuracy,brier};
+  };
+  const backtest={n:tests.length,seasonal:score('seasonalP'),baseline:score('baselineP')};
+  const stats=samples.map((v,i)=>({month:i,avg:v.length?v.reduce((z,x)=>z+x.ret,0)/v.length:null,win:v.length?v.filter(x=>x.up).length/v.length*100:null,n:v.length}));
+  const enough=stats.filter(x=>x.n>=5&&x.avg!==null);
+  const best=enough.slice().sort((a,b)=>b.avg-a.avg)[0],worst=enough.slice().sort((a,b)=>a.avg-b.avg)[0];
+  return {asset:a,stats,best,worst,first:unique[0].date,last:unique.at(-1).date,observations:unique.length,months:complete.length,skippedMonths,invalid,timezone:exchangeTz,usedAdjusted:Array.isArray(adjusted),backtest};
+ }));
+ const html=rows.map((r,i)=>{
+  if(r.status!=='fulfilled')return '<div class="tech-card"><b>'+esc(assets[i].name)+'</b><div class="empty">取得状態：未取得<br>理由：'+esc(String(r.reason?.message||r.reason))+'</div></div>';
+  const d=r.value,fmtRet=v=>(v>0?'+':'')+v.toFixed(2)+'%';
+  const monthRows=d.stats.map(x=>'<tr><td>'+monthNames[x.month]+'</td><td>'+(x.avg===null?'—':fmtRet(x.avg))+'</td><td>'+(x.win===null?'—':x.win.toFixed(0)+'%')+'</td><td>'+x.n+'年</td></tr>').join('');
+  const summary=d.best&&d.worst?'<div class="legend">最も強い月：<b class="good">'+monthNames[d.best.month]+' '+fmtRet(d.best.avg)+'</b>（上昇 '+d.best.win.toFixed(0)+'%）｜最も弱い月：<b class="bad">'+monthNames[d.worst.month]+' '+fmtRet(d.worst.avg)+'</b>（上昇 '+d.worst.win.toFixed(0)+'%）</div>':'<div class="empty">比較できる月別サンプルが不足しています（各月5件以上が必要）。</div>';
+  const bt=d.backtest.n?'<div class="legend"><b>ウォークフォワード検証（未来データを学習に不使用）</b><br>検証件数：'+d.backtest.n+'か月｜季節性：方向正解率 '+d.backtest.seasonal.accuracy.toFixed(1)+'%・Brier '+d.backtest.seasonal.brier.toFixed(3)+'｜全月平均ベースライン：方向正解率 '+d.backtest.baseline.accuracy.toFixed(1)+'%・Brier '+d.backtest.baseline.brier.toFixed(3)+'<br>※Brierは低いほど良好。標本が少ないため、これだけで予測採用を判断しません。</div>':'<div class="empty">バックテスト保留：同じ月の過去データが5件以上ある検証期間を確保できません。</div>';
+  return '<div class="tech-card"><b>'+esc(d.asset.name)+'</b><div class="legend">取得状態：成功（JSON・価格配列を検証済み）｜取引所時間：'+esc(d.timezone)+'<br>取得期間：'+d.first+'〜'+d.last+'｜有効日足：'+d.observations+'件｜完了月：'+d.months+'か月｜欠損月スキップ：'+d.skippedMonths+'｜無効値：'+d.invalid+'件｜調整後終値：'+(d.usedAdjusted?'使用':'提供なし・通常終値')+'</div>'+summary+bt+'<table class="forecast-table"><thead><tr><th>月</th><th>平均騰落率</th><th>上昇年率</th><th>標本</th></tr></thead><tbody>'+monthRows+'</tbody></table></div>';
+ }).join('');
+ host.innerHTML=html+'<div class="legend">集計方法：各月の最終取引日終値を前月の最終取引日終値と比較。前月データがない月は除外。進行中の月は取引所現地時間で除外。バックテストは過去の同月データが5件以上蓄積した時点から逐次予測し、季節性（同月の上昇頻度）と全月平均ベースラインを比較します。これは検証指標であり、予測スコアには未反映です。</div>';
+}
 async function update(){
  $('refresh').disabled=true;$('status').textContent='市場価格・ニュース・決算日程を収集中…';
  try{const er=await fetch('./earnings-calendar.json?ts='+Date.now(),{cache:'no-store'});if(er.ok)latestEarningsCalendar=await er.json();}catch(e){latestEarningsCalendar=null;}
@@ -649,6 +729,6 @@ async function update(){
  $('refresh').disabled=false;
  await autoSaveAndValidate();
 }
-$('forecasts').addEventListener('click',e=>{if(e.target.closest('details,a,button'))return;const c=e.target.closest('[data-asset]');if(c)openPriceForecast(c.dataset.asset);});$('dailyScoreBody').addEventListener('click',e=>{const c=e.target.closest('[data-daily-index]');if(c)openDailyScoreDetail(Number(c.dataset.dailyIndex));});$('dailyScoreBody').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-daily-index]');if(c){e.preventDefault();openDailyScoreDetail(Number(c.dataset.dailyIndex));}}});$('forecasts').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-asset]');if(c){e.preventDefault();openPriceForecast(c.dataset.asset);}}});$('closeForecastModal').addEventListener('click',closePriceForecast);$('priceForecastModal').addEventListener('click',e=>{if(e.target.dataset.closeForecast)closePriceForecast();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePriceForecast();});loadYearEndScenarios();loadUSMarketReview();$('refresh').addEventListener('click',update);$('saveForecast').addEventListener('click',saveTodayForecast);$('validateForecast').addEventListener('click',validateSavedForecasts);renderValidation();loadRemoteHistory();renderMarketSession(true);update();setInterval(update,300000);setInterval(autoSaveAndValidate,60000);setInterval(()=>renderMarketSession(),60000);
+$('forecasts').addEventListener('click',e=>{if(e.target.closest('details,a,button'))return;const c=e.target.closest('[data-asset]');if(c)openPriceForecast(c.dataset.asset);});$('dailyScoreBody').addEventListener('click',e=>{const c=e.target.closest('[data-daily-index]');if(c)openDailyScoreDetail(Number(c.dataset.dailyIndex));});$('dailyScoreBody').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-daily-index]');if(c){e.preventDefault();openDailyScoreDetail(Number(c.dataset.dailyIndex));}}});$('forecasts').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-asset]');if(c){e.preventDefault();openPriceForecast(c.dataset.asset);}}});$('closeForecastModal').addEventListener('click',closePriceForecast);$('priceForecastModal').addEventListener('click',e=>{if(e.target.dataset.closeForecast)closePriceForecast();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePriceForecast();});loadYearEndScenarios();loadUSMarketReview();loadSeasonalityAnalysis();$('refresh').addEventListener('click',update);$('saveForecast').addEventListener('click',saveTodayForecast);$('validateForecast').addEventListener('click',validateSavedForecasts);renderValidation();loadRemoteHistory();renderMarketSession(true);update();setInterval(update,300000);setInterval(autoSaveAndValidate,60000);setInterval(()=>renderMarketSession(),60000);
 </script></body></html>
 <!-- deploy-sync: 2026-11-13 risk model update -->
