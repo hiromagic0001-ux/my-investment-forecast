@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "FRED public data export (one request per series) + OECD Key Short-Term Economic Indicators",
-  "generatedAt": "2026-11-30T05:45:16.969Z",
+  "generatedAt": "2026-11-30T11:05:53.564Z",
   "status": "ok",
   "seriesCount": 15,
   "signalCount": 13,
