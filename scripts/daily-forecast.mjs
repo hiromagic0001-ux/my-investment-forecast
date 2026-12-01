@@ -97,11 +97,11 @@ async function quoteNikkeiFred(){
  return result;
 }
 async function quoteCsi300Tencent(){
- const url="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?_var=kline_dayqfq&param=sh000300,day,,,500,qfq";
+ const url="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?_var=kline_dayqfq&param=sh510300,day,,,500,qfq";
  const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0","Referer":"https://finance.qq.com/","Cache-Control":"no-cache"},signal:AbortSignal.timeout(20000)});
  if(!r.ok)throw new Error("Tencent CSI300 HTTP "+r.status);
  const raw=await r.text(),jsonText=raw.includes("=")?raw.slice(raw.indexOf("=")+1):raw;
- const j=JSON.parse(jsonText),node=j?.data?.sh000300,bars=node?.qfqday||node?.day||[];
+ const j=JSON.parse(jsonText),node=j?.data?.sh510300,bars=node?.qfqday||node?.day||[];
  if(!Array.isArray(bars))throw new Error("Tencent CSI300 response has no kline data");
  const pairs=bars.map(v=>({dateISO:String(v[0]),c:Number(v[2])}))
   .filter(v=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v.dateISO)&&Number.isFinite(v.c)&&v.c>0)
@@ -113,7 +113,7 @@ async function quoteCsi300Tencent(){
  const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
  const technical=buildTechnicalSeries(c);
  const series=pairs.map((v,i)=>({dateISO:v.dateISO,price:v.c,...technical.rows[i]}));
- const result={price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO,source:"Tencent Finance CSI 300 Index (sh000300)"};
+ const result={price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO,source:"Tencent Finance 510300 CSI300 ETF proxy"};
  if(!quoteDateIsFresh(result.dateISO))throw new Error("Tencent CSI300 quote stale "+result.dateISO);
  return result;
 }
