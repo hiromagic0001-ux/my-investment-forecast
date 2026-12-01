@@ -11,7 +11,7 @@ const assets = [
 ];
 const indicators = [
   ["us","^GSPC"],["nasdaq","^IXIC"],["semi","SOXX"],["nvda","NVDA"],
-  ["kospi","^KS11"],["shanghai","000001.SS"],["csi300","399300.SZ"],["hangseng","^HSI"],
+  ["kospi","^KS11"],["shanghai","000001.SS"],["csi300","ASHR"],["hangseng","^HSI"],
   ["fx","JPY=X"],["dxy","DX-Y.NYB"],["rates","^TNX"],["oil","CL=F"],["brent","BZ=F"],["risk","^VIX"],["japan","1306.T"],["gold","GC=F"],["copper","HG=F"],["hyg","HYG"],["lqd","LQD"]
 ];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
