@@ -99,6 +99,52 @@ async function quote(ticker){
  const series=pairs.map((v,i)=>({dateISO:new Date(v.t*1000).toISOString().slice(0,10),price:v.c,...technical.rows[i]}));
  return {price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO};
 }
+async function quoteNikkeiJapanHistory(){
+ const pairs=[];
+ for(let page=1;page<=13;page++){
+  const url="https://finance.yahoo.co.jp/quote/998407.O/history?timeFrame=d&page="+page;
+  const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"} ,signal:AbortSignal.timeout(15000)});
+  if(!r.ok)throw new Error("Yahoo Japan history HTTP "+r.status);
+  const html=await r.text();
+  const rows=[...html.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)];
+  let found=0;
+  for(const row of rows){
+   const cells=[...row[1].matchAll(/<td\\b[^>]*>([\\s\\S]*?)<\\/td>/gi)].map(m=>m[1].replace(/<[^>]*>/g," ").replace(/&nbsp;|&#xA0;/gi," ").replace(/&amp;/g,"&").replace(/\\s+/g," ").trim());
+   if(cells.length<5)continue;
+   const dm=cells[0].match(/(20\\d{2})\\/(\\d{1,2})\\/(\\d{1,2})/);
+   const close=Number(cells[4].replace(/,/g,""));
+   if(!dm||!Number.isFinite(close)||close<=0)continue;
+   pairs.push({t:Date.parse(dm[1]+"-"+dm[2].padStart(2,"0")+"-"+dm[3].padStart(2,"0")+"T06:00:00Z")/1000,c:close});
+   found++;
+  }
+  if(found===0)break;
+  if(pairs.length>=220)break;
+ }
+ const unique=[...new Map(pairs.map(v=>[v.t,v])).values()].sort((a,b)=>a.t-b.t);
+ if(unique.length<25)throw new Error("Yahoo Japan history insufficient: "+unique.length);
+ const c=unique.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-Math.min(6,c.length)),m=c.at(-Math.min(22,c.length));
+ const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
+ const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
+ const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
+ const technical=buildTechnicalSeries(c);
+ const series=unique.map((v,i)=>({dateISO:new Date(v.t*1000).toISOString().slice(0,10),price:v.c,...technical.rows[i]}));
+ return {price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO,source:"Yahoo!ファイナンス日本版 998407.O"};
+}
+async function quoteWithFallback(id,ticker){
+ try{
+  const primary=await quote(ticker);
+  if(id!=="nikkei")return primary;
+  const today=primary.dateISO;
+  const age=Math.round((Date.parse(jstDate+"T00:00:00Z")-Date.parse(today+"T00:00:00Z"))/86400000);
+  if(age<=1)return primary;
+  console.log("Nikkei Yahoo chart stale; trying Japan Finance history",today);
+ }catch(e){
+  if(id!=="nikkei")throw e;
+  console.log("Nikkei Yahoo chart unavailable; trying Japan Finance history",String(e));
+ }
+ return await quoteNikkeiJapanHistory();
+}
+
 const feeds=[
  ["rates","Federal Reserve interest rates inflation CPI Treasury yields"],
  ["tech","AI semiconductor chip demand Nvidia data center technology stocks"],
@@ -161,7 +207,7 @@ catch(e){console.log("Earnings calendar unavailable:",String(e));earningsCalenda
 if(!earningsCalendar||typeof earningsCalendar!=="object")earningsCalendar={asOfDate:jstDate,status:"unavailable",events:[]};
 if(!Array.isArray(earningsCalendar.events))earningsCalendar.events=[];
 const eventTickers=[...new Set(earningsCalendar.events.map(e=>e.symbol))];
-const quoteJobs=[...indicators.map(async ([id,t])=>[id,await quote(t)]),...assets.map(async a=>[a.id,await quote(a.ticker)]),...eventTickers.map(async ticker=>[ticker,await quote(ticker)])];
+const quoteJobs=[...indicators.map(async ([id,t])=>[id,await quoteWithFallback(id,t)]),...assets.map(async a=>[a.id,await quoteWithFallback(a.id,a.ticker)]),...eventTickers.map(async ticker=>[ticker,await quote(ticker)])];
 const settled=await Promise.allSettled(quoteJobs),quotes={},errors=[];
 for(const x of settled){if(x.status==="fulfilled")quotes[x.value[0]]=x.value[1];else errors.push(String(x.reason));}
 let signalNews=[];
