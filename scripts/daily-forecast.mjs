@@ -106,12 +106,12 @@ async function quoteNikkeiJapanHistory(){
   const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"} ,signal:AbortSignal.timeout(15000)});
   if(!r.ok)throw new Error("Yahoo Japan history HTTP "+r.status);
   const html=await r.text();
-  const rows=[...html.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)];
+  const rows=[...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
   let found=0;
   for(const row of rows){
-   const cells=[...row[1].matchAll(/<td\\b[^>]*>([\\s\\S]*?)<\\/td>/gi)].map(m=>m[1].replace(/<[^>]*>/g," ").replace(/&nbsp;|&#xA0;/gi," ").replace(/&amp;/g,"&").replace(/\\s+/g," ").trim());
+   const cells=[...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>m[1].replace(/<[^>]*>/g," ").replace(/&nbsp;|&#xA0;/gi," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim());
    if(cells.length<5)continue;
-   const dm=cells[0].match(/(20\\d{2})\\/(\\d{1,2})\\/(\\d{1,2})/);
+   const dm=cells[0].match(/(20\d{2})\/(\d{1,2})\/(\d{1,2})/);
    const close=Number(cells[4].replace(/,/g,""));
    if(!dm||!Number.isFinite(close)||close<=0)continue;
    pairs.push({t:Date.parse(dm[1]+"-"+dm[2].padStart(2,"0")+"-"+dm[3].padStart(2,"0")+"T06:00:00Z")/1000,c:close});
