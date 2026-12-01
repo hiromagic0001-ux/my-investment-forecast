@@ -81,8 +81,8 @@ async function quoteNikkeiViaReader(){
   if(!r.ok)throw new Error("Reader proxy HTTP "+r.status);
   const body=await r.text();
   let found=0;
-  for(const line of body.split(/\\r?\\n/)){
-   const m=line.match(/^\\s*(20\\d{2})\\/(\\d{1,2})\\/(\\d{1,2})\\s*\\|\\s*[-\\d,.]+\\s*\\|\\s*[-\\d,.]+\\s*\\|\\s*[-\\d,.]+\\s*\\|\\s*([\\d,.]+)\\s*$/);
+  for(const line of body.split(/\r?\n/)){
+   const m=line.match(/^\s*(20\d{2})\/(\d{1,2})\/(\d{1,2})\s*\|\s*[-\d,.]+\s*\|\s*[-\d,.]+\s*\|\s*[-\d,.]+\s*\|\s*([\d,.]+)\s*$/);
    if(!m)continue;
    const close=Number(m[4].replace(/,/g,""));
    if(!Number.isFinite(close)||close<=0)continue;
