@@ -68,14 +68,30 @@ function fxInterventionRisk(q){
  return {score,label:score>=.8?"非常に高い":score>=.6?"高い":score>=.35?"警戒":"通常"};
 }
 async function quote(ticker){
- const url="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(ticker)+"?range=1y&interval=1d";
- const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"}});
- if(!r.ok)throw new Error("Yahoo HTTP "+r.status+" "+ticker);
- const j=await r.json(),x=j.chart?.result?.[0];
- if(!x)throw new Error("No Yahoo data: "+ticker);
- const q=x.indicators.quote[0],pairs=x.timestamp.map((t,i)=>({t,c:q.close[i]})).filter(v=>v.c!=null);
- if(pairs.length<25)throw new Error("Insufficient history: "+ticker);
- const c=pairs.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-6),m=c.at(-22);
+ const attempts=[
+  ["query1.finance.yahoo.com","1y"],
+  ["query2.finance.yahoo.com","1y"],
+  ["query1.finance.yahoo.com","5y"],
+  ["query2.finance.yahoo.com","5y"]
+ ];
+ const failures=[];
+ let pairs=null;
+ for(const [host,range] of attempts){
+  try{
+   const url="https://"+host+"/v8/finance/chart/"+encodeURIComponent(ticker)+"?range="+range+"&interval=1d";
+   const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"},signal:AbortSignal.timeout(15000)});
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   const j=await r.json(),x=j.chart?.result?.[0];
+   if(!x)throw new Error(j.chart?.error?.description||"No chart result");
+   const q=x.indicators?.quote?.[0];
+   const rows=(x.timestamp||[]).map((t,i)=>({t,c:q?.close?.[i]})).filter(v=>Number.isFinite(v.c));
+   if(rows.length<25)throw new Error("only "+rows.length+" valid closes");
+   pairs=rows;
+   break;
+  }catch(e){failures.push(host+"/"+range+": "+String(e));}
+ }
+ if(!pairs)throw new Error("Yahoo data unavailable "+ticker+" ("+failures.join("; ")+")");
+ const c=pairs.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-Math.min(6,c.length)),m=c.at(-Math.min(22,c.length));
  const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
  const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
  const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
