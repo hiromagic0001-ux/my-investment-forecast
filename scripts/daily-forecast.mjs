@@ -67,82 +67,44 @@ function fxInterventionRisk(q){
  const score=Math.min(1,base+pace);
  return {score,label:score>=.8?"非常に高い":score>=.6?"高い":score>=.35?"警戒":"通常"};
 }
+const criticalIndexTickers=new Set(["^NYFANG","^N225","1306.T"]);
+function quoteDateIsFresh(dateISO){
+ const age=Math.round((Date.parse(jstDate+"T00:00:00Z")-Date.parse(dateISO+"T00:00:00Z"))/86400000);
+ const maxAge=dayName==="Mon"?3:1;
+ return Number.isFinite(age)&&age>=0&&age<=maxAge;
+}
 async function quote(ticker){
- const attempts=[
-  ["query1.finance.yahoo.com","1y"],
-  ["query2.finance.yahoo.com","1y"],
-  ["query1.finance.yahoo.com","5y"],
-  ["query2.finance.yahoo.com","5y"]
- ];
- const failures=[];
- let pairs=null;
- for(const [host,range] of attempts){
+ const now=Math.floor(Date.now()/1000),period1=now-370*86400,period2=now+86400;
+ const hosts=criticalIndexTickers.has(ticker)?["query1.finance.yahoo.com","query2.finance.yahoo.com"]:["query1.finance.yahoo.com"];
+ let best=null,lastError=null;
+ for(const host of hosts){
   try{
-   const url="https://"+host+"/v8/finance/chart/"+encodeURIComponent(ticker)+"?range="+range+"&interval=1d";
-   const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"},signal:AbortSignal.timeout(15000)});
-   if(!r.ok)throw new Error("HTTP "+r.status);
+   const url="https://"+host+"/v8/finance/chart/"+encodeURIComponent(ticker)+"?period1="+period1+"&period2="+period2+"&interval=1d&events=div%2Csplits&includeAdjustedClose=true&_="+Date.now();
+   const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0","Cache-Control":"no-cache"},signal:AbortSignal.timeout(15000)});
+   if(!r.ok)throw new Error("Yahoo HTTP "+r.status+" "+host+" "+ticker);
    const j=await r.json(),x=j.chart?.result?.[0];
-   if(!x)throw new Error(j.chart?.error?.description||"No chart result");
+   if(!x)throw new Error("No Yahoo data: "+host+" "+ticker);
    const q=x.indicators?.quote?.[0];
-   const rows=(x.timestamp||[]).map((t,i)=>({t,c:q?.close?.[i]})).filter(v=>Number.isFinite(v.c));
-   if(rows.length<25)throw new Error("only "+rows.length+" valid closes");
-   pairs=rows;
-   break;
-  }catch(e){failures.push(host+"/"+range+": "+String(e));}
- }
- if(!pairs)throw new Error("Yahoo data unavailable "+ticker+" ("+failures.join("; ")+")");
- const c=pairs.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-Math.min(6,c.length)),m=c.at(-Math.min(22,c.length));
- const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
- const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
- const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
- const technical=buildTechnicalSeries(c);
- const series=pairs.map((v,i)=>({dateISO:new Date(v.t*1000).toISOString().slice(0,10),price:v.c,...technical.rows[i]}));
- return {price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO};
-}
-async function quoteNikkeiJapanHistory(){
- const pairs=[];
- for(let page=1;page<=13;page++){
-  const url="https://finance.yahoo.co.jp/quote/998407.O/history?timeFrame=d&page="+page;
-  const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"} ,signal:AbortSignal.timeout(15000)});
-  if(!r.ok)throw new Error("Yahoo Japan history HTTP "+r.status);
-  const html=await r.text();
-  const rows=[...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
-  let found=0;
-  for(const row of rows){
-   const cells=[...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>m[1].replace(/<[^>]*>/g," ").replace(/&nbsp;|&#xA0;/gi," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim());
-   if(cells.length<5)continue;
-   const dm=cells[0].match(/(20\d{2})\/(\d{1,2})\/(\d{1,2})/);
-   const close=Number(cells[4].replace(/,/g,""));
-   if(!dm||!Number.isFinite(close)||close<=0)continue;
-   pairs.push({t:Date.parse(dm[1]+"-"+dm[2].padStart(2,"0")+"-"+dm[3].padStart(2,"0")+"T06:00:00Z")/1000,c:close});
-   found++;
+   if(!q||!Array.isArray(x.timestamp)||!Array.isArray(q.close))throw new Error("Invalid Yahoo chart payload: "+host+" "+ticker);
+   const pairs=x.timestamp.map((t,i)=>({t,c:q.close[i]})).filter(v=>Number.isFinite(v.t)&&Number.isFinite(v.c)&&v.c>0).sort((a,b)=>a.t-b.t);
+   if(pairs.length<25)throw new Error("Insufficient history: "+host+" "+ticker);
+   const c=pairs.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-6),m=c.at(-22);
+   const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
+   const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
+   const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
+   const technical=buildTechnicalSeries(c);
+   const series=pairs.map((v,i)=>({dateISO:new Date(v.t*1000).toISOString().slice(0,10),price:v.c,...technical.rows[i]}));
+   const result={price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO,source:"Yahoo Finance "+host};
+   if(!best||result.dateISO>best.dateISO)best=result;
+   if(!criticalIndexTickers.has(ticker)||quoteDateIsFresh(result.dateISO))return result;
+   console.log("Yahoo quote is stale; trying alternate host",JSON.stringify({ticker,host,dateISO:result.dateISO}));
+  }catch(e){
+   lastError=e;
+   console.log("Yahoo quote source failed",JSON.stringify({ticker,host,error:String(e)}));
   }
-  if(found===0)break;
-  if(pairs.length>=220)break;
  }
- const unique=[...new Map(pairs.map(v=>[v.t,v])).values()].sort((a,b)=>a.t-b.t);
- if(unique.length<25)throw new Error("Yahoo Japan history insufficient: "+unique.length);
- const c=unique.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-Math.min(6,c.length)),m=c.at(-Math.min(22,c.length));
- const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
- const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
- const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
- const technical=buildTechnicalSeries(c);
- const series=unique.map((v,i)=>({dateISO:new Date(v.t*1000).toISOString().slice(0,10),price:v.c,...technical.rows[i]}));
- return {price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO,source:"Yahoo!ファイナンス日本版 998407.O"};
-}
-async function quoteWithFallback(id,ticker){
- try{
-  const primary=await quote(ticker);
-  if(id!=="nikkei")return primary;
-  const today=primary.dateISO;
-  const age=Math.round((Date.parse(jstDate+"T00:00:00Z")-Date.parse(today+"T00:00:00Z"))/86400000);
-  if(age<=1)return primary;
-  console.log("Nikkei Yahoo chart stale; trying Japan Finance history",today);
- }catch(e){
-  if(id!=="nikkei")throw e;
-  console.log("Nikkei Yahoo chart unavailable; trying Japan Finance history",String(e));
- }
- return await quoteNikkeiJapanHistory();
+ if(best)throw new Error("Yahoo quote stale "+ticker+" "+best.dateISO);
+ throw lastError||new Error("No valid Yahoo quote source: "+ticker);
 }
 
 const feeds=[
@@ -207,7 +169,7 @@ catch(e){console.log("Earnings calendar unavailable:",String(e));earningsCalenda
 if(!earningsCalendar||typeof earningsCalendar!=="object")earningsCalendar={asOfDate:jstDate,status:"unavailable",events:[]};
 if(!Array.isArray(earningsCalendar.events))earningsCalendar.events=[];
 const eventTickers=[...new Set(earningsCalendar.events.map(e=>e.symbol))];
-const quoteJobs=[...indicators.map(async ([id,t])=>[id,await quoteWithFallback(id,t)]),...assets.map(async a=>[a.id,await quoteWithFallback(a.id,a.ticker)]),...eventTickers.map(async ticker=>[ticker,await quote(ticker)])];
+const quoteJobs=[...indicators.map(async ([id,t])=>[id,await quote(t)]),...assets.map(async a=>[a.id,await quote(a.ticker)]),...eventTickers.map(async ticker=>[ticker,await quote(ticker)])];
 const settled=await Promise.allSettled(quoteJobs),quotes={},errors=[];
 for(const x of settled){if(x.status==="fulfilled")quotes[x.value[0]]=x.value[1];else errors.push(String(x.reason));}
 let signalNews=[];
