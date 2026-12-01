@@ -1,7 +1,7 @@
 name: Daily investment forecast
 on:
   push:
-    branches: [main]
+    branches: [main, world-market-jp225-purple-only]
     paths-ignore:
       - forecast-history.json
       - market-snapshot.json
