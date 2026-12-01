@@ -96,6 +96,26 @@ async function quoteNikkeiFred(){
  if(!quoteDateIsFresh(result.dateISO))throw new Error("FRED Nikkei quote stale "+result.dateISO);
  return result;
 }
+async function quoteCsi300Eastmoney(){
+ const url="https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58%2Cf59%2Cf60%2Cf61&klt=101&fqt=0&beg=0&end=20500101&lmt=460";
+ const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0","Referer":"https://quote.eastmoney.com/","Cache-Control":"no-cache"},signal:AbortSignal.timeout(20000)});
+ if(!r.ok)throw new Error("Eastmoney CSI300 HTTP "+r.status);
+ const j=await r.json(),bars=j?.data?.klines;
+ if(!Array.isArray(bars))throw new Error("Eastmoney CSI300 response has no kline data");
+ const pairs=bars.map(line=>{const p=line.split(",");return {dateISO:p[0],c:Number(p[2])};})
+  .filter(v=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v.dateISO)&&Number.isFinite(v.c)&&v.c>0)
+  .sort((a,b)=>a.dateISO.localeCompare(b.dateISO));
+ if(pairs.length<25)throw new Error("Eastmoney CSI300 history insufficient: "+pairs.length);
+ const c=pairs.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-6),m=c.at(-22);
+ const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
+ const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
+ const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
+ const technical=buildTechnicalSeries(c);
+ const series=pairs.map((v,i)=>({dateISO:v.dateISO,price:v.c,...technical.rows[i]}));
+ const result={price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO,source:"Eastmoney CSI 300 Index (1.000300)"};
+ if(!quoteDateIsFresh(result.dateISO))throw new Error("Eastmoney CSI300 quote stale "+result.dateISO);
+ return result;
+}
 async function quote(ticker){
  const now=Math.floor(Date.now()/1000),period1=now-370*86400,period2=now+86400;
  const hosts=criticalIndexTickers.has(ticker)?["query1.finance.yahoo.com","query2.finance.yahoo.com"]:["query1.finance.yahoo.com"];
@@ -198,6 +218,10 @@ for(const x of settled){if(x.status==="fulfilled")quotes[x.value[0]]=x.value[1];
 if(!quotes.nikkei){
  try{quotes.nikkei=await quoteNikkeiFred();console.log("Nikkei recovered from FRED",quotes.nikkei.dateISO);}
  catch(e){errors.push(String(e));console.log("FRED Nikkei fallback failed",String(e));}
+}
+if(!quotes.csi300){
+ try{quotes.csi300=await quoteCsi300Eastmoney();console.log("CSI300 recovered from Eastmoney",quotes.csi300.dateISO);}
+ catch(e){errors.push(String(e));console.log("Eastmoney CSI300 fallback failed",String(e));}
 }
 let signalNews=[];
 let xAttention={posts:0,authors:0,engagement:0};
