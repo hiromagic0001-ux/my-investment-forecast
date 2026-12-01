@@ -295,7 +295,7 @@ const indicators=[
  {id:'nvda',name:'NVIDIA',ticker:'NVDA',factor:'nvda'},
  {id:'kospi',name:'韓国 KOSPI',ticker:'^KS11',factor:'asia'},
  {id:'shanghai',name:'上海総合',ticker:'000001.SS',factor:'asia'},
- {id:'csi300',name:'中国 CSI300',ticker:'000300.SS',factor:'asia'},
+ {id:'csi300',name:'中国 CSI300連動ETF（ASHR）',ticker:'ASHR',factor:'asia'},
  {id:'hangseng',name:'香港ハンセン',ticker:'^HSI',factor:'asia'},
  {id:'fx',name:'ドル / 円',ticker:'JPY=X',factor:'fx'},
  {id:'dxy',name:'ドル指数',ticker:'DX-Y.NYB',factor:'fx'},
@@ -572,7 +572,7 @@ function renderXSignals(data){
 function renderAsiaSession(data){
  const el=$('asiaSessionBody');if(!el)return;
  if(!data){el.innerHTML='<div class="empty">場中データはまだありません。中国市場の開始後に自動更新します。</div>';return;}
- const names={kospi:'韓国 KOSPI',shanghai:'上海総合',csi300:'CSI300',hangseng:'香港ハンセン',nikkei:'日経225'};
+ const names={kospi:'韓国 KOSPI',shanghai:'上海総合',csi300:'CSI300連動ETF（ASHR）',hangseng:'香港ハンセン',nikkei:'日経225'};
  const rows=Object.entries(data.indices||{}).map(([id,v])=>{
   const value=v?.price==null?'—':fmt(v.price),day=v?.dayChangePct==null?'—':pct(v.dayChangePct),open=v?.sinceOpenPct==null?'—':pct(v.sinceOpenPct);
   return '<div class="factor"><b>'+names[id]+'</b><span>現在 '+value+'｜前日比 '+day+'｜開始後 '+open+'</span></div>';
