@@ -6,7 +6,7 @@ try{macroData=JSON.parse(await fs.readFile("macro-data.json","utf8"));}catch{}
 
 const assets = [
   {id:"fang",name:"NYSE FANG+（参考）",ticker:"^NYFANG",exp:{us:.22,nasdaq:.34,semi:.42,nvda:.28,fx:.08,rates:-.34,oil:-.14,risk:.22,japan:.02}},
-  {id:"nikkei",name:"日経225",ticker:"^N225",exp:{us:.23,nasdaq:.20,semi:.34,nvda:.10,fx:.32,rates:-.10,oil:-.18,risk:.14,japan:.20,kospi:.12,shanghai:.08,csi300:.12,hangseng:.08}},
+  {id:"nikkei",name:"日経225",ticker:"998407.O",exp:{us:.23,nasdaq:.20,semi:.34,nvda:.10,fx:.32,rates:-.10,oil:-.18,risk:.14,japan:.20,kospi:.12,shanghai:.08,csi300:.12,hangseng:.08}},
   {id:"topix",name:"TOPIX（1306連動ETF参考）",ticker:"1306.T",exp:{us:.14,nasdaq:.10,semi:.16,nvda:.05,fx:.22,rates:-.10,oil:-.15,risk:.13,japan:.32,kospi:.08,shanghai:.06,csi300:.08,hangseng:.06}}
 ];
 const indicators = [
@@ -67,7 +67,7 @@ function fxInterventionRisk(q){
  const score=Math.min(1,base+pace);
  return {score,label:score>=.8?"非常に高い":score>=.6?"高い":score>=.35?"警戒":"通常"};
 }
-const criticalIndexTickers=new Set(["^NYFANG","^N225","1306.T"]);
+const criticalIndexTickers=new Set(["^NYFANG","^N225","998407.O","1306.T"]);
 function quoteDateIsFresh(dateISO){
  const age=Math.round((Date.parse(jstDate+"T00:00:00Z")-Date.parse(dateISO+"T00:00:00Z"))/86400000);
  const maxAge=dayName==="Mon"?3:1;
