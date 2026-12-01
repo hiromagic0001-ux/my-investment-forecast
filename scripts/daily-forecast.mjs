@@ -73,6 +73,34 @@ function quoteDateIsFresh(dateISO){
  const maxAge=dayName==="Mon"?3:1;
  return Number.isFinite(age)&&age>=0&&age<=maxAge;
 }
+async function quoteNikkeiViaReader(){
+ const pairs=[];
+ for(let page=1;page<=13;page++){
+  const target="http://finance.yahoo.co.jp/quote/998407.O/history?timeFrame=d&page="+page;
+  const r=await fetch("https://r.jina.ai/"+target,{headers:{"Accept":"text/plain"},signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw new Error("Reader proxy HTTP "+r.status);
+  const body=await r.text();
+  let found=0;
+  for(const line of body.split(/\\r?\\n/)){
+   const m=line.match(/^\\s*(20\\d{2})\\/(\\d{1,2})\\/(\\d{1,2})\\s*\\|\\s*[-\\d,.]+\\s*\\|\\s*[-\\d,.]+\\s*\\|\\s*[-\\d,.]+\\s*\\|\\s*([\\d,.]+)\\s*$/);
+   if(!m)continue;
+   const close=Number(m[4].replace(/,/g,""));
+   if(!Number.isFinite(close)||close<=0)continue;
+   pairs.push({t:Date.parse(m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0")+"T06:00:00Z")/1000,c:close});found++;
+  }
+  if(found===0)break;
+  if(pairs.length>=220)break;
+ }
+ const unique=[...new Map(pairs.map(v=>[v.t,v])).values()].sort((a,b)=>a.t-b.t);
+ if(unique.length<25)throw new Error("Reader Nikkei history insufficient: "+unique.length);
+ const c=unique.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-6),m=c.at(-22);
+ const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
+ const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
+ const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
+ const technical=buildTechnicalSeries(c);
+ const series=unique.map((v,i)=>({dateISO:new Date(v.t*1000).toISOString().slice(0,10),price:v.c,...technical.rows[i]}));
+ return {price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO,source:"Yahoo Finance Japan via text reader"};
+}
 async function quote(ticker){
  const now=Math.floor(Date.now()/1000),period1=now-370*86400,period2=now+86400;
  const hosts=criticalIndexTickers.has(ticker)?["query1.finance.yahoo.com","query2.finance.yahoo.com"]:["query1.finance.yahoo.com"];
@@ -171,6 +199,10 @@ if(!Array.isArray(earningsCalendar.events))earningsCalendar.events=[];
 const eventTickers=[...new Set(earningsCalendar.events.map(e=>e.symbol))];
 const quoteJobs=[...indicators.map(async ([id,t])=>[id,await quote(t)]),...assets.map(async a=>[a.id,await quote(a.ticker)]),...eventTickers.map(async ticker=>[ticker,await quote(ticker)])];
 const settled=await Promise.allSettled(quoteJobs),quotes={},errors=[];
+if(!quotes.nikkei){
+ try{quotes.nikkei=await quoteNikkeiViaReader();console.log("Nikkei recovered through reader proxy",quotes.nikkei.dateISO);}
+ catch(e){errors.push(String(e));}
+}
 for(const x of settled){if(x.status==="fulfilled")quotes[x.value[0]]=x.value[1];else errors.push(String(x.reason));}
 let signalNews=[];
 let xAttention={posts:0,authors:0,engagement:0};
