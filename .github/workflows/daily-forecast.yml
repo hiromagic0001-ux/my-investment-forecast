@@ -1,4 +1,4 @@
-name: Daily investment forecast
+name: Daily investment forecast # quote-provider retry enabled
 on:
   push:
     branches: [main, world-market-jp225-purple-only]
