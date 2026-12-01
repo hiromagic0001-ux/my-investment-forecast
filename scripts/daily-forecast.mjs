@@ -11,7 +11,7 @@ const assets = [
 ];
 const indicators = [
   ["us","^GSPC"],["nasdaq","^IXIC"],["semi","SOXX"],["nvda","NVDA"],
-  ["kospi","^KS11"],["shanghai","000001.SS"],["csi300","000300.SS"],["hangseng","^HSI"],
+  ["kospi","^KS11"],["shanghai","000001.SS"],["csi300","399300.SZ"],["hangseng","^HSI"],
   ["fx","JPY=X"],["dxy","DX-Y.NYB"],["rates","^TNX"],["oil","CL=F"],["brent","BZ=F"],["risk","^VIX"],["japan","1306.T"],["gold","GC=F"],["copper","HG=F"],["hyg","HYG"],["lqd","LQD"]
 ];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -74,6 +74,28 @@ function quoteDateIsFresh(dateISO){
  return Number.isFinite(age)&&age>=0&&age<=maxAge;
 }
 
+async function quoteNikkeiFred(){
+ const url="https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225";
+ const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"},signal:AbortSignal.timeout(20000)});
+ if(!r.ok)throw new Error("FRED Nikkei CSV HTTP "+r.status);
+ const csv=await r.text(),pairs=[];
+ for(const line of csv.split(/\r?\n/).slice(1)){
+  const m=line.match(/^(\d{4}-\d{2}-\d{2}),([0-9.]+)$/);
+  if(!m)continue;
+  const c=Number(m[2]);if(!Number.isFinite(c)||c<=0)continue;
+  pairs.push({t:Date.parse(m[1]+"T06:00:00Z")/1000,c});
+ }
+ if(pairs.length<25)throw new Error("FRED Nikkei history insufficient: "+pairs.length);
+ const c=pairs.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-6),m=c.at(-22);
+ const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
+ const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
+ const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
+ const technical=buildTechnicalSeries(c);
+ const series=pairs.map((v,i)=>({dateISO:new Date(v.t*1000).toISOString().slice(0,10),price:v.c,...technical.rows[i]}));
+ const result={price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO,source:"FRED NIKKEI225 (Nikkei Industry Research Institute)"};
+ if(!quoteDateIsFresh(result.dateISO))throw new Error("FRED Nikkei quote stale "+result.dateISO);
+ return result;
+}
 async function quote(ticker){
  const now=Math.floor(Date.now()/1000),period1=now-370*86400,period2=now+86400;
  const hosts=criticalIndexTickers.has(ticker)?["query1.finance.yahoo.com","query2.finance.yahoo.com"]:["query1.finance.yahoo.com"];
@@ -173,6 +195,10 @@ const eventTickers=[...new Set(earningsCalendar.events.map(e=>e.symbol))];
 const quoteJobs=[...indicators.map(async ([id,t])=>[id,await quote(t)]),...assets.map(async a=>[a.id,await quote(a.ticker)]),...eventTickers.map(async ticker=>[ticker,await quote(ticker)])];
 const settled=await Promise.allSettled(quoteJobs),quotes={},errors=[];
 for(const x of settled){if(x.status==="fulfilled")quotes[x.value[0]]=x.value[1];else errors.push(String(x.reason));}
+if(!quotes.nikkei){
+ try{quotes.nikkei=await quoteNikkeiFred();console.log("Nikkei recovered from FRED",quotes.nikkei.dateISO);}
+ catch(e){errors.push(String(e));console.log("FRED Nikkei fallback failed",String(e));}
+}
 let signalNews=[];
 let xAttention={posts:0,authors:0,engagement:0};
 function earningsRiskForAsset(assetId){
