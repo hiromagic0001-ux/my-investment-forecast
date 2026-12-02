@@ -74,7 +74,7 @@ async function refresh(){
 async function refreshLatest(){
  const btn=$("refresh");
  btn.disabled=true;
- $("status").textContent="12銘柄の最新株価を取得しています…";
+ $("status").textContent=stocks.length+"銘柄の最新株価を取得しています…";
  try{
   const res=await fetch("https://buy-watch-price-api.onrender.com/api/prices",{cache:"no-store"});
   const data=await res.json();
