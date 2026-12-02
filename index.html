@@ -130,7 +130,7 @@ header p{font-size:13px}
 <div id="macroLimitations" class="legend"></div></details>
 <details class="panel disclosure daily-scoreboard" id="dailyScoreboard"><summary><b>本日の予想・検証結果</b><span id="dailyScoreDate">記録を読み込み中</span></summary><div class="legend">各指数のカードをタップすると予想・実績の詳細を確認できます。</div><div id="dailyScoreBody" class="daily-score-grid"><div class="empty">予測記録を読み込んでいます…</div></div><div class="legend">予想は保存時点の数値を固定。実績は基準日より後の確定終値を取得した場合のみ表示します。</div></details><div id="priceForecastModal" class="forecast-modal" aria-hidden="true"><div class="forecast-modal-backdrop" data-close-forecast="1"></div><section class="forecast-dialog" role="dialog" aria-modal="true"><button type="button" class="forecast-close" id="closeForecastModal">×</button><div id="forecastModalContent"></div></section></div>
 <details class="panel disclosure" id="riskBrief"><summary>最重要リスク・市場全体の状況</summary><div id="riskBriefBody" class="legend">最新の指数価格とニュースを取得して評価します。</div></details>
-<details class="panel disclosure" id="asiaSessionPanel"><summary>アジア市場の場中監視｜中国市場開始後の影響</summary><div id="asiaSessionBody" class="legend">中国市場の5分足を待っています。午前10:30・午後14:00（日本時間）の開始後を監視します。</div></details>
+<details class="panel disclosure" id="asiaSessionPanel"><summary>アジア市場の場中監視｜中国市場開始後の影響</summary><div id="asiaSessionBody" class="legend">中国市場の開始後、平日5分間隔で5分足を自動取得します（午前10:30〜12:00・午後14:00〜15:00）。</div></details>
 <details class="panel disclosure" id="earningsPanel"><summary>米大型テック決算・織り込み済みリスク</summary><div class="legend">好決算でも売られる可能性を確認します。</div><div id="earningsBody"><div class="empty">決算日程を確認しています…</div></div></details>
 <details class="panel disclosure"><summary>テクニカル分析｜移動平均線・ボリンジャーバンド</summary><div class="legend">1年分の日足終値から5・25・75・200日移動平均線、20日ボリンジャーバンド（±2σ）を計算。</div><div id="technicalBody"><div class="empty">テクニカル指標を計算中…</div></div></details>
 <details class="panel disclosure"><summary>市場・金融環境（米国株・半導体・韓国・中国・香港・為替・金利・原油）</summary><div class="factorgrid" id="indicators"></div><div class="legend">直近取得可能な取引日ベース。未取得値は補完しません。</div></details>
@@ -647,7 +647,7 @@ function renderXSignals(data){
 function renderAsiaSession(data){
  const el=$('asiaSessionBody');if(!el)return;
  if(!data){el.innerHTML='<div class="empty">場中データはまだありません。中国市場の開始後に自動更新します。</div>';return;}
- const names={kospi:'韓国 KOSPI',shanghai:'上海総合',csi300:'CSI300連動ETF（ASHR）',hangseng:'香港ハンセン',nikkei:'日経225'};
+ const names={kospi:'韓国 KOSPI',shanghai:'上海総合',csi300:'CSI300指数',hangseng:'香港ハンセン',nikkei:'日経225'};
  const rows=Object.entries(data.indices||{}).map(([id,v])=>{
   const value=v?.price==null?'—':fmt(v.price),day=v?.dayChangePct==null?'—':pct(v.dayChangePct),open=v?.sinceOpenPct==null?'—':pct(v.sinceOpenPct);
   return '<div class="factor"><b>'+names[id]+'</b><span>現在 '+value+'｜前日比 '+day+'｜開始後 '+open+'</span></div>';
@@ -655,7 +655,8 @@ function renderAsiaSession(data){
  const pulse=data.pulsePct==null?'判定材料不足':pct(data.pulsePct);
  const adj=data.forecastAdjustments?.nikkei==null?'未反映':(data.forecastAdjustments.nikkei>0?'+':'')+Number(data.forecastAdjustments.nikkei).toFixed(1)+'ポイント';
  const time=data.updatedAt?new Date(data.updatedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}):'時刻不明';
- el.innerHTML='<div class="legend">更新 '+esc(time)+'｜監視時間帯 '+esc(data.sessionLabel||'中国市場の開始後')+'｜アジア加重変化 '+pulse+'｜日経予測への補正 '+adj+'</div><div class="factorgrid">'+(rows||'<div class="empty">指数データ未取得</div>')+'</div><div class="legend">補正は4指数の5分足が2指数以上取得できた場合だけ適用します。係数は暫定値で、過去データによる校正は未完了です。</div>';
+ const age=data.updatedAt?Date.now()-Date.parse(data.updatedAt):Infinity,stale=!Number.isFinite(age)||age>15*60*1000;
+ el.innerHTML='<div class="legend">更新 '+esc(time)+'｜監視時間帯 '+esc(data.sessionLabel||'中国市場の開始後')+'｜'+(stale?'⚠ 自動更新が15分以上停止しています':'5分間隔で自動監視中')+'｜アジア加重変化 '+pulse+'｜日経予測への補正 '+adj+'</div><div class="factorgrid">'+(rows||'<div class="empty">指数データ未取得</div>')+'</div><div class="legend">補正は4指数の5分足が2指数以上取得できた場合だけ適用します。係数は暫定値で、過去データによる校正は未完了です。</div>';
 }
 function renderMacroOutlook(m,md){
  if(!m||!Array.isArray(m.components)){
