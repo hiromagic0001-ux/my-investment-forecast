@@ -16,8 +16,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: daily-investment-forecast
-  cancel-in-progress: true
+  group: investment-market-snapshot
+  cancel-in-progress: false
 jobs:
   forecast:
     runs-on: ubuntu-latest
