@@ -1,0 +1,44 @@
+name: Hourly X news refresh
+on:
+  push:
+    branches: [world-market-jp225-purple-only]
+    paths:
+      - scripts/refresh-x-signals.mjs
+      - scripts/free-x-signals.mjs
+      - .github/workflows/x-news-refresh.yml
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: investment-market-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deployment branch
+        uses: actions/checkout@v4
+        with:
+          ref: world-market-jp225-purple-only
+          fetch-depth: 0
+      - name: Validate scripts
+        run: |
+          node --check scripts/free-x-signals.mjs
+          node --check scripts/refresh-x-signals.mjs
+      - name: Refresh X news without replacing forecast data
+        run: node scripts/refresh-x-signals.mjs
+      - name: Save fresh X data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-snapshot.json
+          if git diff --cached --quiet; then
+            echo "No X snapshot changes."
+          else
+            git commit -m "Refresh hourly X news snapshot"
+            git fetch origin world-market-jp225-purple-only
+            git rebase FETCH_HEAD
+            git push origin HEAD:world-market-jp225-purple-only
+          fi
