@@ -156,7 +156,9 @@ async function quote(ticker){
 
 const feeds=[
  ["rates","Federal Reserve interest rates inflation CPI Treasury yields"],
- ["tech","AI semiconductor chip demand Nvidia data center technology stocks"],
+ ["tech","AI semiconductor chip demand Nvidia data center technology stocks Jensen Huang testimony Congress export controls"],
+ ["buffett","Warren Buffett death obituary Berkshire Hathaway December 2026 official announcement"],
+ ["nvidia","Jensen Huang Nvidia latest news December 2026 Congress testimony"],
  ["ipo","Anthropic IPO index inclusion Nasdaq 100 S&P 500 passive inflows listing pricing demand"],
  ["ipo","Anthropic IPO valuation pricing range bookbuilding oversubscribed delay withdrawal investor demand"],
  ["japan","Japan economy BOJ yen Nikkei stocks"],
