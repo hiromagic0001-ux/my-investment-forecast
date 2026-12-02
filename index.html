@@ -718,7 +718,7 @@ async function update(){
   renderEarningsCalendar(latestEarningsCalendar,quotes);
   renderTechnicalDashboard(quotes);
   renderMarketSession(true);
-  $('indicators').innerHTML=indicators.map(x=>{const q=quotes[x.id];return '<div class="factor"><b>'+x.name+'</b><span>'+(q?fmt(q.price)+' ('+pct(q.week)+' / 5日)':'取得不可')+'</span></div>'}).join('');
+  $('indicators').innerHTML=indicators.map(x=>{const q=quotes[x.id],tone=!q||q.week==null?'neutral':q.week>0?'good':q.week<0?'bad':'neutral';return '<div class="factor"><b>'+x.name+'</b><span>'+(q?fmt(q.price)+' (<strong class="'+tone+'">'+pct(q.week)+'</strong> / 5日)':'取得不可')+'</span></div>'}).join('');
   $('news').innerHTML=renderNews(unique);
   $('xSignals').innerHTML=renderXSignals(snapshot.xSignals||null);
   const count=Object.keys(quotes).length,total=assets.length+indicators.length;
