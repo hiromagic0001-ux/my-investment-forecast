@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { fetchFreeXSignals } from "./free-x-signals.mjs";
 
-const path = "market-snapshot.json";
+// Hourly standalone refresh; preserve all other market snapshot fields.\nconst path = "market-snapshot.json";
 const snapshot = JSON.parse(await fs.readFile(path, "utf8"));
 if (!snapshot || typeof snapshot !== "object") throw new Error("Invalid market snapshot");
 
