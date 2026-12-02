@@ -138,10 +138,7 @@ header p{font-size:13px}
 <details class="panel disclosure" id="xSignalPanel"><summary>X速報・信頼性判定</summary><div class="legend">無料の検索インデックス経由の公開投稿。未確認投稿は方向予測に採用しません。</div><div id="xSignals"><div class="empty">X情報を確認しています…</div></div></details>
 
 <details class="panel disclosure" id="yearEndScenarios"><summary>2026年末までの株価シナリオ</summary>
- <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0">
-  <button id="refreshYearEndScenario" style="background:#26364a;color:#eef4ff;border:1px solid #49617e">年末シナリオを手動更新</button>
-  <span id="yearEndRefreshStatus" class="legend">最新市場データを使って再計算します。</span>
- </div>
+ <div id="yearEndRefreshStatus" class="legend" style="margin:10px 0">展開すると最新市場データを取得してシナリオを自動更新します。</div>
  <div id="yearEndScenarioBody" class="legend">年末シナリオを読み込んでいます…</div>
 </details>
 <details class="panel disclosure" id="usMarketReview"><summary>米国市場の予測検証</summary>
@@ -219,8 +216,11 @@ async function loadYearEndScenarios(){
  }catch(e){$('yearEndScenarioBody').textContent='年末シナリオを読み込めませんでした。';}
 }
 let dailyScoreDetailRecord=null;
+let yearEndRefreshInFlight=false;
 async function runYearEndScenarioRefresh(){
- const button=$('refreshYearEndScenario'),status=$('yearEndRefreshStatus');button.disabled=true;
+ const status=$('yearEndRefreshStatus');
+ if(yearEndRefreshInFlight)return;
+ yearEndRefreshInFlight=true;
  try{
   let token=localStorage.getItem('investmentRefreshSession')||'';
   const healthResponse=await fetch(REFRESH_API+'/health',{cache:'no-store'}),health=await healthResponse.json();
@@ -256,7 +256,7 @@ async function runYearEndScenarioRefresh(){
   await loadYearEndScenarios();
   status.textContent='更新完了｜最新データで再計算しました。';
  }catch(e){status.textContent='更新できませんでした：'+(e.message||e);console.error(e);}
- finally{button.disabled=false;}
+ finally{yearEndRefreshInFlight=false;}
 }
 function openDailyScoreDetail(index){
  const record=dailyScoreDetailRecord;
@@ -773,7 +773,7 @@ async function runFullRefresh(){
  }catch(e){$('status').textContent='一括更新：'+(e.message||e);console.error(e);}
  finally{button.disabled=false;}
 }
-$('refreshYearEndScenario').addEventListener('click',runYearEndScenarioRefresh);\n$('refresh').textContent='一括更新を実行';
+$('yearEndScenarios').addEventListener('toggle',()=>{if($('yearEndScenarios').open)runYearEndScenarioRefresh();});\n$('refresh').textContent='一括更新を実行';
 $('refresh').addEventListener('click',runFullRefresh);$('validateForecast').addEventListener('click',loadRemoteHistory);renderValidation();loadRemoteHistory();loadYearEndScenarios();loadUSMarketReview();renderMarketSession(true);update();setInterval(update,300000);
 </script></body></html>
 <!-- deploy-sync: 2026-11-13 risk model update -->
