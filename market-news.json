@@ -1,13 +1,101 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T03:42:55.135Z",
-  "status": "ok",
+  "generatedAt": "2026-12-02T05:32:03.322Z",
+  "status": "partial",
   "sources": {
     "queries": 18,
-    "succeeded": 18,
-    "failed": 0
+    "succeeded": 16,
+    "failed": 2
   },
   "items": [
+    {
+      "title": "How to Read the U.S. PPI Report - MEXC",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBjZy10N3liVWJjSlJUWi1lcHRvWmg4aTVtMmhfQ1hOUEp6ZEo3bVNlN0hCeWZBSjhhSlNScFVBZlBHS3M4MWRlZDZrTUZhOGNKMG0wdk5xR29Ja1Jjb0gweFAxMzRlRThHX00wTA?oc=5",
+      "date": "Wed, 02 Dec 2026 05:26:27 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "MEXC",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "US Job Openings Surge to Highest Level Since May 2024 – The Epoch Times - Prescott eNews",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObE85SVVFMkV6Y0tFX19KSTZ6M0g0bmxLTUZLSFFiUGNfV1R4Rk0tbzlMWHV6S0VyY3JuZzNKMEp0MmNuS2U0VDFqVTJFRzVDalhzTk1xYzVuX0tUd29jWENNSmhZNGlieGZFRndsbFc2ZkFWaUdsTEdpcmNiQjdqMG1XWFB6TWlsTDJEaE5CMjZhS1FNcl9tMHpLRkdwY3YtMVplYm9QeVk0cjA?oc=5",
+      "date": "Wed, 02 Dec 2026 05:12:58 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Prescott eNews",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "India bonds fall as Treasury selloff adds to caution before RBI decision - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPMTIxb3d4UTcyODdjbjBNUl9DeG91MmxzcUFObFB3X2FWemo3TUhmRDdTM2tXM3JxNFZnZFFBZGVMTlUwYVhJZ29QTU5WWG9Ia1RyX24wVWhLTnBNM0xUSjR6ZklycTg5Y3N4cFRVRzVJR28xbDFINERYbUtDOTlHanQ5Tk5EWW83b19relg0a2p3Yjl2Tjl4QUZ3ckVkb3ZoZDAtbjYxRDZHOGctcFZjbVBfajJTWWhFUUU4bUgzYjdEZURzOVpVOGo0UlV6R0x0cFFUYkZKTdIB3AFBVV95cUxOcmREV1c0WnkxdE1HVTJobmpwV29IUlpCZHk0M0JNMTl2T2wzdnBsNHRLWVQ4U0pudTgwNFNjb1oyejhKNy1sYlMxMVNraGRwd0FWakFkVk5keWpYcl9Sd1NNS0Fab1BtV0pDS3BkakxaUU5xZnJSSHpkYlBYRzdhZVQxVFg5YnhZOUlocHRfaTFlV3RuX0tnQVN4MGV4d2UtU3NQWnh0VXdGRDl1WUNEQ08tMUdFUjlPQnFqQlhmMWw1MzMtSlpjWlhMZnZ5ZHloazlOdEdYczVoVTJH?oc=5",
+      "date": "Wed, 02 Dec 2026 04:34:34 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "The Economic Times",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "United States Dollar Index steadies above 104.50 as traders await US jobs data | FXStreet - شبكة تواصل الإخبارية",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBRdDJOa005YlpZS095YTRrTkdoY1dmc2k5R05mbk1rZnJVb0pqcV9sN3N4cGVtOUJhZnlpSlpSb00wRlBuZWtuU2Nkc0hHQTZlU0RB?oc=5",
+      "date": "Wed, 02 Dec 2026 04:33:50 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "شبكة تواصل الإخبارية",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "The US warns of \"business risks\" in China. - Vietnam.vn",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBQVkJvSmE2c0luTEw0SVlYTjh4ODViOVFZcHlZQUFkX005OTZTcGR0Q2xTcWY4VUg4TzZqbmRmVXNSYkNzeFJEc3JySFlrdGF4elZ6b1FZejhRZW9HT3Zwa0xMZE5VN0NFTlVDelREdjZsaU1nN1kwV3pZZll1Zw?oc=5",
+      "date": "Wed, 02 Dec 2026 04:23:37 GMT",
+      "category": "trade",
+      "label": "貿易・政策",
+      "publisher": "Vietnam.vn",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Double blow coming for Nifty bulls? Why RBI rate call and Fed signals put December rally at risk - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQSXU3cVlfQTFtbjlEQkl2YnZjclVjemJVQ25qc1NJc0c5U3BpWC1TYW5XcVlRWWtVeVR6UmpnVllKNURDWWZTd2QwWEo5eFNyWWNsalZoMzZ0cGxvckNxMG5CcmJuSGNnRGxQQXNuWUFoWk13MUpSZU9vR0FMYllhR0ZDUlpXbHVGamhSYWFOV1RLT1lRRm1QdVlqejlIRzUwZVVha2VzM2hSR2IweTJGSEF5MW5Ea3pxMmMySGp2RXBfQVRMWFZYT1JnbnR1SEhCMjM4NW1SSXZLak5nTmo4ZDlrUlduelVXdUt0a0d1cC1WRTVzQTlLcllDYk5CZ9IBgwJBVV95cUxONHJBazYzVTV0V3hsWDlmWEdiZk1DQkJtRlpJaEpjSU0zM3JWN0UyN3B2S3NFQVNaa3V6b3FGZERrdlU5WkFyRDVaT05kSVoxeHVhUVZrdEpkX2Nqc2ViNVVfYWcwNXBiUFY1Smx2VThnN3pJV3Boa0s2bU9za082VmE5S0NTUEtCbmtVUmtVRElrM293ZGFkWXltQVh5U0c0eDZCVlYwNHo2OHZ4OTBiUEZCUTR0V29BYXd2T09YVElYRFR3MVhHMmh5WW4teTV0N3Vjc193d2s5SG4xenBZeVJFTktkZTdYNUJKZW1DRlAyX0VkcHoyMm9kN0MwV0hIUTQ0?oc=5",
+      "date": "Wed, 02 Dec 2026 04:04:42 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "The Economic Times",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Gold, silver prices today, 2 December Wed: Check 24K, 22K gold, 999 silver rates in Delhi, Kolkata, Mumbai and others - Livemint",
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNTk9XMTlya1JkM3h5cFJRTGcwa1hYeGhva2gxR1VjQUhwQTlEZWk0N2xzSEV3a1VFcThSRzY0X3ppal9Oa3gyMS1aN0NGUGgwSFMzSm9GWm5mLTFJRFpRTmM0R214ZzZZLVlseGdlMTZFMzB2dm5aOE4yUWx2ZG04QWpvdTF1X0M4WURoaVJzMi05dFlHWXloMmJjVlZkcTVrSWF2SWF5UDh1R3ltNkMya3VBNFpvZ0RHNGRWTTNVT19LWm1McjJPM2FmS3dGT25oeFJOWU9uMEZscm5tN2I0a0dFSlZSa2dGMXpsajFHZXo0QmY1V2RxLUZCX3AzbTF4QjRVbUl3bkFOQQ?oc=5",
+      "date": "Wed, 02 Dec 2026 03:52:47 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Livemint",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Asian stocks bounce while dollar climbs on hawkish Fed bets - The Straits Times",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZXM3Ym9NWmVHTGlmZkFXZGYwRWdYZ0VmMXdaQUlzbktQbnZoY0s2TjJmbVRUZE5ONE9PcDZ2Ui1JVHhtX0xNWi1yQmFzY2UweE81Vmc5Z0dwUGlMZDlDSUdfTTl1S0c4Qkh0M0ZNcVNwaXFpeldtLTBRZDItT3A2d3dza1Z4M1ZFcGt0czJEV0M3b19jMXBFY0hoTGxUZw?oc=5",
+      "date": "Wed, 02 Dec 2026 03:26:00 GMT",
+      "category": "fx",
+      "label": "為替",
+      "publisher": "The Straits Times",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
     {
       "title": "US Dollar Holds Near 21-Month High, Yen Weakens Towards 161 - BusinessToday Malaysia",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOWXlqbzdxSUVkYzFybV9JZjhheWMwM195VmpqdHl1RnJlOVhMdFFGMVlEOEd4Vlhfakw3OVU0eXZxNVpJcnV0SzdNMEpVRHpZODRhbS1rcGk1Zm12YjdVb2NmcXNCemhtRi1uRExmdk92dDlHR0VJc3JHMy1qenB3RG5oQS1hMHViMFhQRTdTVGN3VnlVcE9OdnlKVmtzV1pDMXBFS2pn?oc=5",
@@ -20,12 +108,12 @@
       "signalEligible": false
     },
     {
-      "title": "Dollar holds near 21-month high, yen faces rising intervention risk - شبكة تواصل الإخبارية",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBOeDY0Y2VROTh1aEpxYjdXMG5YU0NHMENMT1FpRGc1SWNqdmZJbEJzWkNvRzB3blhlS2FNd2pyaW55QnFCUWV4N0N5VVh6UWprWllZ?oc=5",
-      "date": "Wed, 02 Dec 2026 02:49:55 GMT",
-      "category": "fx",
-      "label": "為替",
-      "publisher": "شبكة تواصل الإخبارية",
+      "title": "The Fed’s alchemy - The Globe and Mail",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZHpuQnN5RXNVTGFQZnV3QU5CanhFVTNnTDBRQWhZeHNVUW81TFVSTWxVNERCM1praUlKRTUtZGdZNDduejlSblRPSzYteUdXaUlmWjI1NWxJRG1VTDd2cWEtZEJzSEthQURnS2VReGxjSEl0NS1xcnBMbno5Qi1EU1plLVFwbTNzTTByMXpBcWU2Zk5nMzRycnFmRGVNQUgxbm5CTUltZERtdw?oc=5",
+      "date": "Wed, 02 Dec 2026 03:14:50 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "The Globe and Mail",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -42,6 +130,17 @@
       "signalEligible": false
     },
     {
+      "title": "Under pressure ahead of the Fed meeting, what could cause gold prices to reverse course? - Vietnam.vn",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONWtzZTVUM0wyVHhuc0VGeHVOZC1qYWZWMHVqUDhzTDBiV0JFVldQU1lEZlJ4dkF4djFFb2gzZ3I1YTI4SlVjWHBjenNBNkxpcW5DVzNNaEhZZDdWajNmbDZPRUdsLW5henVjM1JCa1R4NC1fRnVHMHJXcm5SajVVRWRDbUlqWGtLMTFGaEdybXZ0MjV2Nl9Balc3MVE?oc=5",
+      "date": "Wed, 02 Dec 2026 02:37:41 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Vietnam.vn",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
       "title": "Dollar holds near 21-month high, yen faces rising intervention risk - Reuters",
       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOLTYtTmwwRm14WmRmZkZWMTZUTjBrd084OW51RFpUSmw1TVloc2ZCXzJmc1cwdDFEQ1RWQ3NidHZwQ3pwTVF4RDFjYlZ3RGt2OWF4V0pnaGdSSmhSUW5ZSUZXR1daelFmUHlXYkp0eWFyakdNWlFEUFVvWlUwNlNwMFNwUDlpSW9yUXRsR3BrUTdGeThsdHVEdkx2a0tGQ2hPaWgxZVlIeko1clQ0T0xJSw?oc=5",
       "date": "Wed, 02 Dec 2026 02:34:00 GMT",
@@ -53,6 +152,17 @@
       "signalEligible": false
     },
     {
+      "title": "Oil prices extend gains on shipping attacks in Strait of Hormuz - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcEVoM21IS29VaHgzLVJ1Z1VtWUdrOE5RcnVCN21JMkw3bUxESmwtdVZzYzNuYnladW1icDZjQlhCVWVSQjdSYndoNkQ3RUxYX0tCOGZnZnAwSWRHN1NabF9tQXNfTnluNWFPXzVfdnk5STlKcW5VcEQzRHE1WmNHT1F5NUVMZ2pPa3djcEhtcEZ1Z0k3QV9CaGZCeDg2NHd4dURQRlpHQXBsZw?oc=5",
+      "date": "Wed, 02 Dec 2026 02:21:00 GMT",
+      "category": "geo",
+      "label": "地政学",
+      "publisher": "Reuters",
+      "sourceWeight": 0.92,
+      "score": -0.38,
+      "signalEligible": true
+    },
+    {
       "title": "Gold price loses 3,600 USD/ounce mark, silver falls more than 1% - Laodong.vn",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUVZaVUNCakhpMFRJLVlDWXJsUFZlNFZfTlFBX3dQbDhxMkIyUmtfeXAzQXJNbkdtdWtGNmtzU3NURkh2Skd6WXhVS1VKSUxGQlkxQU5ONzVIVEZXZFR3LVhDdDFvOEVudE5BRHBoVnVOSGJjUlFZUzlYVTdZRm10S3JudzFiUkk1cWxkUGF2eFlaNVBDQ3BPS19zenQ?oc=5",
       "date": "Wed, 02 Dec 2026 02:14:21 GMT",
@@ -60,17 +170,6 @@
       "label": "金利・インフレ",
       "publisher": "Laodong.vn",
       "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Yen Plunges to Upper 160s per Dollar, Weakest in 4 Months; Finance Minister Katayama Warns of \"Decisive Action\" - BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYbTNWbzNLTHJiS1NxaHAxdjFiQm9jNzFqUFZULXpyaUVIUzZmd2RyTnp1QUMta1hqTTFIRktjbGVGNFo3bWd6Yy1URG56ZnhkN2JQQkN1Rm1nTzlTSTh3Q2lQOVpTVnFPZVJUQmxkZmxPYkJSMmc?oc=5",
-      "date": "Wed, 02 Dec 2026 02:06:00 GMT",
-      "category": "fx",
-      "label": "為替",
-      "publisher": "BigGo Finance",
-      "sourceWeight": 0.92,
       "score": 0,
       "signalEligible": false
     },
@@ -97,6 +196,17 @@
       "signalEligible": false
     },
     {
+      "title": "ECB Conference on Financial Stability and Macroprudential Policy 2026 - European Central Bank",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYk84YTBjV3Vxd0MyR1VqSC1SS1c1TXRXUlMyQjktTEg0em5GZFktZmJMTGd6bmNSM1UwZllEWDFKMFZ0ZWZTMFBEd1hsaGJST0UxYmh5bl9CbVB0MlhsN25uMUpoTmhid0duSlNxUWlqZUlEQzI3UDhGbFlhdko2Y29zQUhmaGxzd3pjUmJR?oc=5",
+      "date": "Wed, 02 Dec 2026 01:37:29 GMT",
+      "category": "global",
+      "label": "世界景気",
+      "publisher": "European Central Bank",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
       "title": "Xi’s Robot Curbs Show Trump That China Has Cards to Play - Bloomberg.com",
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTHVaQS14RHY0d1AyT3ZOdEg1aDJ6WmNCQWhkZnpuM1p1b0ZkbmVrMGlKanZIdUJSZVRudnA2c1M3U05aZjRZSjc0X3lkWm81clQ3dEJfVjBWeGIzZjR5ZkNJTkE2NW5hZjI1dmdFdDl4TTJHcE5yT3JCSldveVg1MHdLX3ZrNmtGVldTNDNPLUpWaS1iNnlCMGpzY0pUWERGOXduYzNFeVY2QWRVZ3oxTjJR?oc=5",
       "date": "Wed, 02 Dec 2026 00:50:00 GMT",
@@ -104,17 +214,6 @@
       "label": "貿易・政策",
       "publisher": "Bloomberg.com",
       "sourceWeight": 0.92,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "WTI steadies above $85.50 amid Middle East supply disrupted - FXStreet",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZ3NYQjEycWJQWGEzaV9BMjYtcTdVTVFiZXFWYTN3WlM0Q01qNU1jYTNyUEJjUDFNcVQzSGw2VXk3dmtCQWR5empiaFlGcTRWVnNHU1FyVGI5LWFaVzJJWjl4MkVYSjBkYW5fVTN3Q29pNU9BaklXQmpjblZleE94YUFSNEVLUTdocWt2eGFyS2Fxd2F1NWpmOHZHN2doaWZVTFE?oc=5",
-      "date": "Wed, 02 Dec 2026 00:26:59 GMT",
-      "category": "geo",
-      "label": "地政学",
-      "publisher": "FXStreet",
-      "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
     },
@@ -127,17 +226,6 @@
       "publisher": "재경일보",
       "sourceWeight": 0.55,
       "score": -0.38,
-      "signalEligible": false
-    },
-    {
-      "title": "NVDA Reportedly Weighs Lower-Memory Rubin Ultra GPU Designs To Ease HBM Bottleneck — Why Retail Is Watching Micron - Stocktwits",
-      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQUTZJX1J1SjZlTERCX2tUWmZQNmNRVjR0Sm5hSjZoVTREUGJQQ2tXZm4zekhpV0Q1aTJyWjVjS05lbmhGWHl6aThwUkd1MjZMUHItQVlWamJUV19wd3JtVUFUU0FQa1B4OGJHYzZ3ODdLLWI4Q2VDSEdtZDMxWFdteXNJTTJDaFlRN2ZMX1BtbU1LSWlaUVhISlF5Vmp5Z0Q2M2VraGtoODUtUWk0MVNoVTQ5bXNPNHRQcEFBWXBiaXFJTDRWMU9yUU5XSVBtRW80SDRreHdjajlSTGRXTFBGTENFakRkR2E5clVVemUzOExLODMtRGFIMU1ncFhlWF85emRmVHhKVjFlUQ?oc=5",
-      "date": "Wed, 02 Dec 2026 00:09:53 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "Stocktwits",
-      "sourceWeight": 0.55,
-      "score": 0,
       "signalEligible": false
     },
     {
@@ -163,17 +251,6 @@
       "signalEligible": false
     },
     {
-      "title": "The yen falls below the 160 threshold, hitting its lowest level since July, as warnings of intervention in Japan's foreign exchange market resurface. - 富途牛牛",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSHVWOFU0c2ZkcGNSUVh6aGMwU0JIYnYyVDZ4X2dyUW5Oc1NuMFRuUUdoa3p2Ri1SRlJWRzVxX2ktQzFPYXFUN3lmMk1yMFotYXNjQXJrazdnWUsyVnN1cTlLUzJWTFIxNHp5ejg0OThxMVdGYkZmWndZWXU0MkZoQjYydlNOMnpSV0wySXVtTThNczRPZmJKd20yYnh4QXNr?oc=5",
-      "date": "Tue, 01 Dec 2026 23:14:37 GMT",
-      "category": "fx",
-      "label": "為替",
-      "publisher": "富途牛牛",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
       "title": "China rejects US business-risk warning, says curbs hurt firms - The Business Times",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUDdPcVdCMHBjQk8zTU9odjhNazZPMFJ4VVF4aVJFV3d2NS13VGdkSHZiSGp6a05abEhOZHlhNVRNUHNOR1pUSUNtQVk3M3luZG9NckwxY2NpdTkwZkZVX05kNk5kVHhfWEpNeWQxVGRTYXRUeU1yUjR4OHoyaFVnc29VMjdCLWl1ZVI1dzhqQ3RLWEQ1SWliQ1ZJNmhGOERZWGxFaEMzTVd5cFE?oc=5",
       "date": "Tue, 01 Dec 2026 23:02:00 GMT",
@@ -182,6 +259,28 @@
       "publisher": "The Business Times",
       "sourceWeight": 0.55,
       "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "US Vows ‘Economic D-Day’ as Iran Threatens to Halt All Oil Exports - EnergyNow.com",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPR05zZW9mVXlDNVBRemVjOGpfNkRuZUlIaVNod0JjeHlCQmJUcmdhMjBCVEVweF9NTmRocjZKYi1UZkhfV2JXT1o4eUdmZ3RMU3pPY0dmVnJZbVRYdFFGUFpob2pNTUw3MHYxVTFyYThNdDNZNF9oY3lfaWZHdHd6OUFGMXhaN2dIU1A2bUhoQV8yUDN0U3JDb09qTQ?oc=5",
+      "date": "Tue, 01 Dec 2026 22:54:59 GMT",
+      "category": "geo",
+      "label": "地政学",
+      "publisher": "EnergyNow.com",
+      "sourceWeight": 0.55,
+      "score": -0.35,
+      "signalEligible": false
+    },
+    {
+      "title": "Why Restoring Normal Traffic Through Hormuz Won’t Be Easy - EnergyNow.com",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNQ3UyWnF3MTdUd2EzVmJSVUpsRjliMFlYNXhGaEt1dDRWeFdTZXJ5ZTBHSHBQZmJkdnVwWWpxQkd1VTgtSlluZ2NKRlZFZ01iSGgyWlcteERpdnZGRDlOVVlTUmpZUE9oZ2dKbFo1RWJvcnJ0NWMzMVFBWHk0ZE1CVVNTX21LU0J3NDUyTTRXVmQ?oc=5",
+      "date": "Tue, 01 Dec 2026 22:51:24 GMT",
+      "category": "geo",
+      "label": "地政学",
+      "publisher": "EnergyNow.com",
+      "sourceWeight": 0.55,
+      "score": -0.35,
       "signalEligible": false
     },
     {
@@ -215,6 +314,17 @@
       "publisher": "Oil & Gas 360",
       "sourceWeight": 0.55,
       "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "TEMPORARY DEAL - US Eases Russia Oil Sanctions to Tame Price Surge, Riling European Allies - EnergyNow",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZEwteXNCcjlLa1dveThnYmJJMnFFdWNySXl3T19HZThyeUw1Rk52ay1Vak55WFhYNmp4Mk4tbVBjMDBDdUVEVFR0dzFmTmc4MjFKY0NjQXo1eFBicmptSF8tR1NLRUlYQTVjTFZ3UjJSUTdxNExiYUdLNy1tX2pHQS1aS19UUTdVdXF3c3RiU0JmdU9nR1NNb0FycmlxYlZsU2Jhck5WeklVWmRQQjlnT2o0ZmJDQlVv?oc=5",
+      "date": "Tue, 01 Dec 2026 22:24:44 GMT",
+      "category": "geo",
+      "label": "地政学",
+      "publisher": "EnergyNow",
+      "sourceWeight": 0.55,
+      "score": -0.38,
       "signalEligible": false
     },
     {
@@ -252,17 +362,6 @@
     },
     {
       "title": "ECB Conference on Financial Stability and Macroprudential Policy 2026 - European Central Bank",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYk84YTBjV3Vxd0MyR1VqSC1SS1c1TXRXUlMyQjktTEg0em5GZFktZmJMTGd6bmNSM1UwZllEWDFKMFZ0ZWZTMFBEd1hsaGJST0UxYmh5bl9CbVB0MlhsN25uMUpoTmhid0duSlNxUWlqZUlEQzI3UDhGbFlhdko2Y29zQUhmaGxzd3pjUmJR?oc=5",
-      "date": "Tue, 01 Dec 2026 21:05:26 GMT",
-      "category": "global",
-      "label": "世界景気",
-      "publisher": "European Central Bank",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "ECB Conference on Financial Stability and Macroprudential Policy 2026 - European Central Bank",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUWlxOGl2cE5JVlRxb1F3NlNMY1kzckZGNU1abC0xU2ZaN09xMlh5eE9NRDJ0MmRXUURoaDBackVtM3JuZGhIVldWWld4Y0ZlWGFKTjBEVG1sa0tQMlpnQXdIa3hadVhRSEotOXlDRk96eGJKUDJsdm1sS1hkSGl4WmVFaEF4V1dRUGZOTVB3?oc=5",
       "date": "Tue, 01 Dec 2026 21:05:19 GMT",
       "category": "global",
@@ -284,34 +383,12 @@
       "signalEligible": false
     },
     {
-      "title": "Nvidia plunges after historic rally - Borneo Bulletin",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1xbXIxZ1IyQjlwMFI1MWZqUVZraVgtTmFCbXVvd183REwwMWRBbzBnR0pocGJwSndVUW1EWks1SnNGbXN6V3YybGtvRFE4TDRzNi04Q0lTdlhvVHAxME9na2VtS0kxVDhJWklfUlZjQnZRbUlN?oc=5",
-      "date": "Tue, 01 Dec 2026 21:01:46 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "Borneo Bulletin",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
       "title": "The Limits of “China-Light” Industrial Strategy: Rebuilding Allied Industrial Depth amid Supply Chain Weaponization - The SAIS Review of International Affairs",
       "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxON1I0dElvMklTWmtaeERweUxSb3E0OVlyZ3RrOEdFX0RUM0NoRm1hSUdNLTFrdnFtWnpENUV6MGExTW1oek1NZFJMd0gzM1l5eHhDMkRVOFdnbkhFN3VsbVpRY2tpN2poOGxKdDNTcklzSmdHa1BWSnlzVHRPZXMyOEJBV3ZnZy1nNnhYQXlBeUdtR1VwSjVaMXZBQUZJYnRqdFVvd01oRE1CUFNpV29vVDRpQ2xLa1huNzFMdEJVVVNTX0s0RzlycF9wdUdENUVXX3QwTkx4Q1BhamNMT1E?oc=5",
       "date": "Tue, 01 Dec 2026 20:21:47 GMT",
       "category": "trade",
       "label": "貿易・政策",
       "publisher": "The SAIS Review of International Affairs",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Western Digital Corp Stock (WDC) Moved Up by 3.29% on Dec 1: Facts Behind the Movement - TradingKey",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPajZ0QUYwTHIwTDVNT3FBMzNMc1NzcnVnVjdqTktIbzFWZVMzby1IV2hqdFNUTUJlQjlFZTliVDB1UXduUW5jX0UtTGotdjVzNlRSdXVFVExKOEJlT2hTM2RpOEVieGp1am1nZ0dCbGIyei1oYk13bEhpVHFkcktoZXhmTGpwbkpVLXc?oc=5",
-      "date": "Tue, 01 Dec 2026 20:15:33 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "TradingKey",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -361,6 +438,17 @@
       "signalEligible": false
     },
     {
+      "title": "Bitcoin Rallies Near $80K Shelf After CPI — Could Fed Rate Hike Trigger New Lows? - CoinMarketCap",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQT3hHX19HZGdDWDVIRS1GTm1fNXNsU2JXR2J5Nlh3U1ZYejFVaE9zR0F2Y3QydFlJbU03cTgyM29qdGxVZHQ5eEQwRUpoMlJjR2NOTlk0dXB6RG9BZFdaREI5WnU4ZVljdG9ncVJaVGtSSVNaMVYxSldKN0hhU0I1cUVLc2VpRGIzQzJCRWZMQ0VTRDlZLW1GeG10dXY1UHhLLTVQUg?oc=5",
+      "date": "Tue, 01 Dec 2026 18:36:39 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "CoinMarketCap",
+      "sourceWeight": 0.55,
+      "score": -0.38,
+      "signalEligible": false
+    },
+    {
       "title": "US Seeks Long-Term Settlement With Iran - Wisevoter",
       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBMeFJ0RzFOUzljR2NKcHhwT1FmenZHcHNyYVpSNHV2MTdpQ3ptTzZwaW5zLXc0MEtMTmZjM2I5dm92TnF5VGdCYTc1WVhmUG1SdlhKcDZpM2JCeGM5TzhER3poZ3pBOC1RMDNONzh1aUg0MDkycGxEMTF1UlFEdw?oc=5",
       "date": "Tue, 01 Dec 2026 18:35:16 GMT",
@@ -378,17 +466,6 @@
       "category": "rates",
       "label": "金利・インフレ",
       "publisher": "WRAL",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "IREN Stock Price Forecast — NASDAQ:IREN ($16.64) $22 Upside Target on Neocloud Rebound - TradingNEWS",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQbGVEeF9HeURaS05BV01MV3daVnBuc3ZnQjNObUtoV3FLVXZ0MkpqQ1ZaNDltZC1maHNtSWktZXU5MGpXcEtycmk0blFrUUp3UXdvQlZUdzd3X1FkREo3VHRpeTBydVBfTTZjcDYtUXBETHRiM1hNYjNqSVE5NUllTkNCNnpMWXRXSUtIU2hXSXZGYU9heEYzcndLRXptMUU5SUVLY0cyTWdHQjVoQldjckVTdFVBZGYxTWRreGNJd1RQeVBBVlZHM1Z1U0ZzQWM?oc=5",
-      "date": "Tue, 01 Dec 2026 18:22:17 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "TradingNEWS",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -427,17 +504,6 @@
       "signalEligible": false
     },
     {
-      "title": "The yen plunges to lows since July by surpassing 160 per dollar - Demócrata",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQanAyVUpma3hZVzFKREZmNFlSVWJHazlHUmE2U0U5bXV5bERubm14bkVJZXdSbHFOclQ0TXJtZ0huOV8xMm5EeW02eWJzV1VaQ3VUemxpN1RwYWNDRk5vb1VHNllIbWpCbF9UT0djczQ1QjR3NzJybG91VjhtcERrak01VnR6d3ZmVUQtVnJzUkR4OFVYbEVvMU41SE9oaWV2QTV2eFI1TdIBpwFBVV95cUxQanAyVUpma3hZVzFKREZmNFlSVWJHazlHUmE2U0U5bXV5bERubm14bkVJZXdSbHFOclQ0TXJtZ0huOV8xMm5EeW02eWJzV1VaQ3VUemxpN1RwYWNDRk5vb1VHNllIbWpCbF9UT0djczQ1QjR3NzJybG91VjhtcERrak01VnR6d3ZmVUQtVnJzUkR4OFVYbEVvMU41SE9oaWV2QTV2eFI1TQ?oc=5",
-      "date": "Tue, 01 Dec 2026 17:50:41 GMT",
-      "category": "fx",
-      "label": "為替",
-      "publisher": "Demócrata",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
       "title": "Gold prices outlook for December: Will fed rate hikes, US jobs data and $3,500 support level trigger the next move? - Livemint",
       "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPR253VkVicjF4U3BMMzhUR29hQnlmRmRWcWZ1ZHJwaWxjV3lzb083dkFYcHh1X3Y1NmV3RUVBeHpyRU5ORDdqS3VtYnFFeXp4Y1dvMWdwa00tdndmTU9lbkQ2b1RNZEpyaEFWU250YjlFX1dyb3NFZjVOR3RhdHRaWnFpSlZIZjlHWUNPazlrN19HS1hGcXM4M0xxNG81VjYwSEJ5TEV2VlU4dFRvOW1WRTFJcnNNX1JsMHBrTnZUWVZhQlRZbnlsbGlubkpOT0dLdXZfT0I2V3QySDd5cXUyM01fTjczakNVWWluMDhSaTJXRXZiOHpj0gH8AUFVX3lxTE9aa3YzeUtMZzJNWE9XZ19lNEtwaXpEYlpDYTBKUDE0SGVLbHMyWUpQRlEtNktueENEZmQzd1k3VmtYbXFpS0ZpbUUtalpTUFpqUDc1Tm5JeUwxNFJWQldwRGtRNjFFbXh3UGY3Mll6ZDlYaHJUa3NTeGNRUWowS0FnTGdKelBPcVhveWY5SXE1NnJSSVRzdVhEM1pSdk15NUxqazEydndtbFN2WktkMUNoVGFkZXRZRkhhUnZ6UDJTY1FrcV9ZbEhWei1RbHJJZWloelNTYlAtY2xTX2tvWm1JUUNuTW1iMWFkd0E5SlpER0ZKVkY2WklvR3B5Zg?oc=5",
       "date": "Tue, 01 Dec 2026 17:33:06 GMT",
@@ -446,17 +512,6 @@
       "publisher": "Livemint",
       "sourceWeight": 0.55,
       "score": -0.38,
-      "signalEligible": false
-    },
-    {
-      "title": "The Fourth Domino: America Becomes AI's Compute Gatekeeper - Counterpoint Research",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5nczl5MXlBMUkxYXhHQzRVN3kyYnJGbmNUYm1OSDhfdGFfOHNEdFpMN1dkLUViWGRWSlJ6ZEVRRUpsVXRPMXZLdUV1RzBkNGtjODNXZnlETUF1VVdOeW1uaExBa3Q1NkdrZFBubzZuMA?oc=5",
-      "date": "Tue, 01 Dec 2026 17:29:50 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "Counterpoint Research",
-      "sourceWeight": 0.55,
-      "score": 0,
       "signalEligible": false
     },
     {
@@ -482,12 +537,12 @@
       "signalEligible": false
     },
     {
-      "title": "Broadcom: The Bottom Is In, And There's Still Time To 'Buy' (NASDAQ:AVGO) - Seeking Alpha",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU1FKV3hSMFpEcUs1QUNOTnk1cnA2bVp5SGJ4S0dVZVM1X0NIM1oxWml1QVctcTNqbUxkV3hKVWVNYURKSi1ZZ29Ob2kyQjhIOVZPTlBqdm0zeDh2bXpuWGRZczJqTEJIOV9Pa19tSVZQZUdUS3A2ZU95T3VBVDg3UThocG5YLW4ydDRWVzNhOVN0Ui1PUGV5RFVwOA?oc=5",
-      "date": "Tue, 01 Dec 2026 16:53:53 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "Seeking Alpha",
+      "title": "Washington borrows. Main Street pays - Washington Examiner",
+      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxONXdTcjNBczRYNTZRc0FGU2N0SEpPNWRXV2QtR2pyMmhQcklZcl8zei1CMmZOZlJOcnRXTUphVUdPdVc4X2ZsR00tVjRlMEg3cWFMQnEzY0l5NXkwNzFrVGZ4RTdfRzdvdTZVNDlBVl9aZTJyMy03cWpqLWNTcnRiTlNod041MmJSTWJfUWpVSW8zV3MyZ290eTdaTXVILTBfb196SGNPQndvQWZGZFdZc1FjYkkxSjBPMmtqSEhsQTE2b1hKb3I1RmlVa0ZPYWJ5d1NUWUY5aEluNVIxUWpZdWlSYmk1ekZObFk4VEFwaXotYnNPU2oyaURCMA?oc=5",
+      "date": "Tue, 01 Dec 2026 17:00:00 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Washington Examiner",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -526,17 +581,6 @@
       "signalEligible": false
     },
     {
-      "title": "Brent Crude Surges Nearly 5% Poised to Return to $95: What Is Driving Oil Prices Higher Again? - TradingKey",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQXU0Mlp2V0JVbE92T1YzQWs4R0gwd0VkVjRtU3hheXgzQnlUdDV3MHFoZk1ZVFFUWHBPRDdfTEFNaUxIaXhIblV0UXI0RGttX3E1WUM2akR5cTBEelgzV0NxaHdyUVpwNkhFVWVZYkZ0Qy1PU0pQMUpQMGpOWnhQWko5MGFtc3JlZFdyVS1oWXFYbFREQ0pENDd6ZjNheTNmbGJKSmx6ZmFULTN1Slh2Y3dHOTdqWl8yVC0yUHZ3azFCSHUwWnFjU1F4U3BpNFdpOHR4MA?oc=5",
-      "date": "Tue, 01 Dec 2026 16:20:33 GMT",
-      "category": "geo",
-      "label": "地政学",
-      "publisher": "TradingKey",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
       "title": "Private industry nonfatal workplace injuries and illness down in 2025 for third consecutive year - Bureau of Labor Statistics (.gov)",
       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNV1B4RHVSRm1scW0yaUY0TGxnQVNIaUVIa0plVzJzUUU4VnlleWFfaUtsQzF6dHJCQmJhNFpHTEd2eUtRY3Q0c2NBTW1nTlJFQUFYZWtKei0xcjJNRnZWZWQ5Uzcza3haczI4WUlmclo0RjMxd1RfeFA3TWs1TUNzaHF2N0dMMWMzUEFxQWt0NVlJbXkzQUtTcjR0ZTdhZ1Q2NWtzR0h4WGNVRm80NGRJVlFTR0VmYXlOQno1NVZNSmFNRzZjMkZjNEZUaTBUd00?oc=5",
       "date": "Tue, 01 Dec 2026 16:17:18 GMT",
@@ -570,6 +614,17 @@
       "signalEligible": false
     },
     {
+      "title": "Opaque Oil Deals Around Hormuz Test the Petrodollar: Bousso - EnergyNow.com",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTlRUOGZHcENMZ1ZUQ05oMVJlNDRnMHRMZC12SEZOSUV4OWF1UVNnOGc4X2JnX080ZUllTGppb0RmRWszOXBrMEtmWEhlRzU2WS16Y1QyVkIzV0hJXzMyS0pBQU0zQkpaU0UtSlpjanlIbUt0UDVKc0xIYWlORE1rMndSaFNOaUthOFVHNmlsd0tEYXc?oc=5",
+      "date": "Tue, 01 Dec 2026 15:57:16 GMT",
+      "category": "geo",
+      "label": "地政学",
+      "publisher": "EnergyNow.com",
+      "sourceWeight": 0.55,
+      "score": -0.35,
+      "signalEligible": false
+    },
+    {
       "title": "US job openings hit 2-1/2-year high in October, but hiring weakens - The Economic Times",
       "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNcXVuYlN2eWRLTUxkUjNzbmVVd2laQWpiNkJULWg1RlZhY2FVaWREZ01vX216WkhrbjBGSkVPRHY3SVV0M0RsNERISUJ0bDcxbkNjelVHT2EwdDc0dHlLVWdvczN2US1OQjZldmNhRFNyYU82eTJJOE9rbkw1LXZhVjJJX2hYdnQ5R2pmWGZkamo0bnFzelZIcERERGNLZzJpM3FwV3dKWm5HZ1lYOHZFN0cwSG02SHhlQ2ZFVGdLYm1BRndMVDRwbHRpbG9XYmJ0UmhtendvMmZoQ2FzT21CQUg1enB4UWxVSEIzVGxnQQ?oc=5",
       "date": "Tue, 01 Dec 2026 15:57:02 GMT",
@@ -587,17 +642,6 @@
       "category": "rates",
       "label": "金利・インフレ",
       "publisher": "TradingView",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "China Business Advisory: Why Following US Law Could Put Companies at Risk - Diplomacy and Law",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9IMzlDNVI1NVJzOGwwVkJMLXl5X05XaG1QNW5UVl82cVBXcUhoRXFUQ0dtSzg4T1d1dGNmUm5CWGMwUTdfWGZOSmdFcUFTZTZZYktTT3pnVmFmR18tTk10VEtGTl91eWhkVTZ3cQ?oc=5",
-      "date": "Tue, 01 Dec 2026 15:43:36 GMT",
-      "category": "trade",
-      "label": "貿易・政策",
-      "publisher": "Diplomacy and Law",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -680,17 +724,6 @@
       "signalEligible": false
     },
     {
-      "title": "JOLTS Day Graphs: May 2019 Report Edition - Equitable Growth",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPd3FMQmlvTFRaV1kwVTlkaWx6RW00N3dvN05sVlNHVlhtQWFMMER3cUlid3ZzZDdERWNkNl9EQTlUODhGaFVlYmJOeTlzX3pQdURUNXNXWjEtbEdPVFBTdEtMTDZORTBNbU9NWFJYWktqVmhGSmJWRU1QMVBwSkI4TkdoalVBeFZKLTZ2aWJ0SzF0aGhTdVVr?oc=5",
-      "date": "Tue, 01 Dec 2026 14:13:57 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "Equitable Growth",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
       "title": "Equitable Growth’s Jobs Day Graphs: February 2019 Report Edition - Equitable Growth",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMXo3d0hBNFR0MDdGM2tGYzZGeUpwclJQYmJua2FVTm5xYTN0TnVsZkIxcXl3a2hwZEp0RHdUd0pSNGhmeG50ZERReG05SVlQWGFBcEFIU014WS1MYVp5M3VzSFFSMW80VnR0a1VSYXIwOUNFNzVmUkdmNnJra280TnlYMlA5em0zMVI4MHAzakoyX0FUazdaRENtSnZlRzJSZEc4Q1dvalIzR2VfS2hQanQ2TmY?oc=5",
       "date": "Tue, 01 Dec 2026 14:13:47 GMT",
@@ -724,6 +757,17 @@
       "signalEligible": false
     },
     {
+      "title": "U.S. 10-year Treasury yield reaches 5.008% as rates rise across maturi… - Rich Picks Daily",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeHY2U05RQWM3M19qS3R5aGVaM2FNT1kxYXBhN1FSTWxna0VVcGkzYWRjV0REQzZPOFEzR0xkMEMzaXZ1NEJfU0p6LXBhTXh6cVZrYnZHSnItbF9RNUNVOWtpcTJVdTdlSDVQTXY1N3BNWEN0Z1pBdWtGak96TEIyQUFtZ2Z4LWRBRzVpVDdIZ3ZLdVphZFNteQ?oc=5",
+      "date": "Tue, 01 Dec 2026 14:00:00 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Rich Picks Daily",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
       "title": "Gusto Small Business Jobs and Pay Report: Small Businesses Add 33,000 Jobs in November - Yahoo Finance UK",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNb2d0V2VuQ21maWhmRFBLbTVCNmVLNkVJcERDWTJSYWJHZnhkZV92U3VNWDhtWE9pUThhNWxTeDRWM3hydVpuLVlYWEVRMTdjdmVVcGZ2Wk5mSWFFdE5UTzFDbWpiNkNSZkg4MXZXeW5rVFU3VFhudGxJVkRHV0JkcHRQVEw?oc=5",
       "date": "Tue, 01 Dec 2026 13:00:00 GMT",
@@ -732,6 +776,17 @@
       "publisher": "Yahoo Finance UK",
       "sourceWeight": 0.92,
       "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Gold Price Outlook: How Much Of A Threat Are Further Fed Rate Hikes In 2027? - Outlook Money",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTnB0eGlQSFI2V1VfQzNtUS1sNDFnaVdpc2N1YUpjSnhXYmEtMWVETm9fX1N3ZzNpT3BNbTJqVS0tY0ltdEtwSGxac1VPRy00cVQ4aHpuRzZrSEdCbVFGVnZyUk1ETXBnS1VzbDJLM2JpZGRfM2owMmdsX05nRGZpUUVkT001NFN5OFV6ZDdlcUFDS0dhMmZKN9IBmAFBVV95cUxNTnB0eGlQSFI2V1VfQzNtUS1sNDFnaVdpc2N1YUpjSnhXYmEtMWVETm9fX1N3ZzNpT3BNbTJqVS0tY0ltdEtwSGxac1VPRy00cVQ4aHpuRzZrSEdCbVFGVnZyUk1ETXBnS1VzbDJLM2JpZGRfM2owMmdsX05nRGZpUUVkT001NFN5OFV6ZDdlcUFDS0dhMmZKNw?oc=5",
+      "date": "Tue, 01 Dec 2026 12:59:49 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Outlook Money",
+      "sourceWeight": 0.55,
+      "score": -0.38,
       "signalEligible": false
     },
     {
@@ -780,7 +835,7 @@
     },
     {
       "title": "South Korea eyes Arctic shipping corridor to bypass Suez Canal risks and secure vital global trade routes - Business Upturn",
-      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNNU94ck9hTG4tSVFXNTdNNWF5MUR0am5EZ3h2NG9Vc3dySEVBcEtHUFZGWHhjay1vdHBCdzgtQmxmdEdBbXlYLTAycURYek1xeFU5YW94WVpYZ0xWMENsVHJNUnduZzVjTWhrOUV2N05DWktKSXZRUVROOXUtaGlTWGRpRHpIbUdTMzlDODR2eWgwLWl0SUhDdTRweTNieUUtZWI5SGZLZFB1WUR5LWdlVmIyd1NXZjFjY1dVbkIwMmZSNDNfTFZmR2pIdE1feGU5NFgwTXMzV21NdEpobE1CX3g5d0c3WWNxV3FaYTF6SnRsOWVpMVdV?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTGw4MzNkVnRFM2RDeGdfNTBkWEZhaGExSlZwaVVLN09VNk9IMk5zNzVLVU5IUE5ZcHBRUnI3LXBsNDJUNmtRTHV2TWZORGZRS0RPTmZzTjFPNzlwN3BzTkdPQ2ZIa1B0YU05bU9Ra0pPSlIxaXAxSTZTT3l5MDVqdjBEQVVNS3BUZ0lTR2owNkhTTTRZZ2RFU0l4MHdUQ1B6RlAyLVZoMzNKSWdFeE1ra1FkYUl1N0EwRW9hSl91RmJkY3JxaXFQZkNjdGR3TUlPZ3FrVGFXT2JVR25wT2ZyNWxiaUYwdW1DOXdpUFhuUktDQQ?oc=5",
       "date": "Tue, 01 Dec 2026 11:48:21 GMT",
       "category": "geo",
       "label": "地政学",
@@ -790,23 +845,45 @@
       "signalEligible": false
     },
     {
-      "title": "IRGC says third oil tanker hits naval mine near Strait of Hormuz - Iran International",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1KbTJXeVFkdmdwSUtLdTI0Q3V6cjJJSDBBeWVZUWVNX3Rfc2lidVJ4TG1KTGVTM1NTQnRyS3ZfX09mNFJEeDc1cHlLWFBJaDQ1b0E?oc=5",
-      "date": "Tue, 01 Dec 2026 11:16:34 GMT",
-      "category": "geo",
-      "label": "地政学",
-      "publisher": "Iran International",
+      "title": "Treasury Yields Rise as Investors Await US Jobs Data - Demokratis.co.id",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9uYnIycVB6YWY0cjBUTGtTb0hZV1RMY2doUGVkTElFTWZRdHAtQkozR0FhNVZZNWwwOE1Yb09aQmh0d0o3ZWJ5Zlg4a2tHSnNnZUhfSzZwNS1aZExoMjV5V3JETUQwUTNrbzVOZ2hR?oc=5",
+      "date": "Tue, 01 Dec 2026 10:43:31 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Demokratis.co.id",
       "sourceWeight": 0.55,
-      "score": -0.35,
+      "score": 0,
       "signalEligible": false
     },
     {
-      "title": "Macroeconomic implications of immigration flows, 2025–2028: December 2026 update - Brookings",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNclVQUmNzYy1kM2kwaGZmUTlDRnZJakF4UEw1eHlERmxQNVpQb0t6bWRJUWkwc1FKLWIwVExVZkJzdElvUVF0aU1OeUtHTzRtbFJrdzF4eXFHWFFwTTBIc2NvOXBHdW9vVVJwTE9tREdFVnRQc1BRQ1h1a3VXUDhad2xVV04zd3RtVWVRck0tZVJ1Z0VmVnhaQkpwREZxQkJUR3NpYjYwbW5CcDFyaC1nSHVtV2U?oc=5",
-      "date": "Tue, 01 Dec 2026 11:06:51 GMT",
+      "title": "Treasury Yields Rise as Investors Await US Jobs Data - cwibc.co.id",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBBakpuWExoNFJ5a1E5Vl83X3pwSndETFhwbVA5MGR5OS1yTXZTVWZvX0hwSWN3bHZYUG15WnVQaThRSEVBb3ZwM1dyUm1SQjhKSV9XbWtSYTJQSndSdHl1Wlc0NA?oc=5",
+      "date": "Tue, 01 Dec 2026 10:41:18 GMT",
       "category": "rates",
       "label": "金利・インフレ",
-      "publisher": "Brookings",
+      "publisher": "cwibc.co.id",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Treasury Yields Rise as Investors Await US Jobs Data - Peradaban.id",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA2a3VITGFsSkxEaWhsV2tNYmp1c0lMVEZmc3NHU2x5V2EzazJmTGRIQUI3OE1zZUNCbDU5VmVXUFVDNW4zbnFZZld2WUZ3UUJVUl9LeHdfTzFaWHVyOU42V0N1eEpNbTlG?oc=5",
+      "date": "Tue, 01 Dec 2026 10:39:59 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Peradaban.id",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Treasury Yields Rise as Investors Await US Jobs Data - SuaraGarut.ID",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB1clEtY0tlVnhreTlWMFZZcWFkSFdoMV9VaEFmZUd3a0xzc1hZYzZIeTZUdkFjU255QnhrUE5ReE1lcHAyQk5pSzZsSWdGX2kzbV85YWh3TGQ1RDM5SlZVTTNmbTcxQQ?oc=5",
+      "date": "Tue, 01 Dec 2026 10:37:47 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "SuaraGarut.ID",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -845,17 +922,6 @@
       "signalEligible": true
     },
     {
-      "title": "US has an unusual advisory for businesses operating in China - NewsBytes",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbEVyNTZkMi0xTm55U1hhWjQ2VXJSRnR5M1dDSGw0VkVDUHlUcVpnSkNHZVR0QnZIRkE2bHlsVHl6NHZJcWpkVUhvOFhuV3doNG01QTZyZWEwMVRObmlMTzBvSjdXdEM2TC1DZWFXVEItaWdLWDgxVU81TjlheFVoSGFTNDZqUVY0QXBqTlg3YkNvdTV3WG1TcXItWHFXRUcyZkl1NWQ3azJyRFU?oc=5",
-      "date": "Tue, 01 Dec 2026 10:00:08 GMT",
-      "category": "trade",
-      "label": "貿易・政策",
-      "publisher": "NewsBytes",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
       "title": "Middle East latest: Iran's IRGC says three oil tankers hit naval mines off Oman - The National",
       "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQcjZXOW1HRWJFbm1lNVotV3lwMVh3dUFBd1JaTDB5bi1qYkVuZjg4SkVfTTZhNENMWXNYZjJrU3l4ZUNQc21FQTB2c1V6VUpqSndfQ1doZzEwXzJiMUJWVi1hWC0wYUR0OXk2LXJ1UmFQYXZNbWY0dFNITUdIV0h5V2pzUHlZNjA?oc=5",
       "date": "Tue, 01 Dec 2026 09:47:50 GMT",
@@ -873,6 +939,17 @@
       "category": "rates",
       "label": "金利・インフレ",
       "publisher": "BigGo Finance",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Eight-month high: Indian Rupee surges against US Dollar - www.tmgm.com",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQd002eW1Nc2RZTmlkbWc4Q0dhaEszQm9mbW1kNGhTdlVlVDZzaXpnTXg1NVF0SjJhd0d6RVN4OG5xcXFOczVlQUdEbVJtdVFLYU02dFU4eHZyYWU4Sl84NEQwT2QzUGlyMXdqT0M2OUt4WGdnOF9qbEtSQ2V0V0s5Y0NDWVJFRk5oY1AzMnhxS0M1QWlCSmNPeS1Hdkt2dHZGeklxUld3eWk3WnM0SGtNMW9VMVV0NG85aUpRVXlqTjZFcTJFQ0sydjY0Y3k?oc=5",
+      "date": "Tue, 01 Dec 2026 09:26:44 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "www.tmgm.com",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -900,14 +977,14 @@
       "signalEligible": false
     },
     {
-      "title": "100,000-GPU AI Network BoM, Cost & Value Chain - MLQ.ai",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPenAtcFJ3X3BnVjZfbWlpbDVjN1l6NkxWcHVTLVBjMkZNNEZsdW05OGExUVdGSWJiNVRjV0xoV3dnVjl5bHVBSXlucHp2OHNhRU9sYUxxOHlRSUZXWDJQYVFkYy1RdFRoWmFFM2dsZFI1bTg0emZ0dmF2MEc5bmtuYnJPUlphU1BSbkhvTVJLSDRRVzZyUk4xbTNrWTdSN3RkMWdfUGdSR21ZazhNNXZudjZ5S1ZUQl90SW53?oc=5",
-      "date": "Tue, 01 Dec 2026 09:04:34 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "MLQ.ai",
+      "title": "OPINION: Trump’s ‘Little War’ With Iran Just Got a Lot Bigger - EnergyNow.com",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdHowOEh3MDJSdVJ2TlQ3S1lYTHA3OEhUdGcwUTViaHRHdmJUc01CaUxGTTZ2Q0NXVXlQWFVZa19OUlFOeGRyRERtX2pxLXdJSFo5REhPamlVWWRkcUVNQjkzTE1CWktMY1QyY1BkQl9PLWlMU3RSWmNJRXZDS0l4bVNmVW1nUXJtMXVaTXZPdXF1dw?oc=5",
+      "date": "Tue, 01 Dec 2026 09:00:42 GMT",
+      "category": "geo",
+      "label": "地政学",
+      "publisher": "EnergyNow.com",
       "sourceWeight": 0.55,
-      "score": 0,
+      "score": -0.35,
       "signalEligible": false
     },
     {
@@ -922,14 +999,36 @@
       "signalEligible": false
     },
     {
-      "title": "AI Chip Stocks Diverge: Nvidia vs Micron vs Broadcom After November's Selloff - MEXC",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBCcEdEaDN0WURhN193R21EblBGanZpZHFSczBqZjhfWS1leFROMUJWcGpjaW5sbnRnV2ZOdGp4WUlfZWNmODNoTGJpajBYQ3pGM3BGaUVFMEVsUWR5Z1R3akJBZElrWWJSeXp5Q1A1VENjaUtZTkhIQ045QQ?oc=5",
-      "date": "Tue, 01 Dec 2026 08:42:26 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "MEXC",
+      "title": "Recovery in oil production drives prices down nearly 20% in November - Anadolu Ajansı",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNGlSdXVRYy1nQjFtS3RMTDJQZkVHYXNlQVZVaUFFVGJiVEpHQ2hhbU1KTE9zQjJ5LXdnc2JVRnhfRDZwQV9IVW85cno1RVJZNko2TGQ5MVRiMUlxdkRwUGRjeVVVVUpTMjFJX3NXZzlmSkNyRFg2N0RBWnVST0RmM2tzaGFSd19icUVhM3dWM1VxUjJjcmhVVXJsbk5DcGREWkhFSktjajBPNTlGa1HSAbYBQVVfeXFMTVJMZUVqVUptYnduaHFCQmUwRDFvbzE0Z1U3Y3lBYnV0YVRjc0Q2ekxZY2gxS2ltempHcXNnYjFSbktLUnJJaDYtUElqLWVvRm56V3h6Z3Rhc0pobmMtQ0lhdkRMQTA2aEVxZzJ6YTdXeGlab2J6STdkZEIzaVRJWUN0amU5VEswaEVpVGgzV29FOEliVjBjZndhU2c5bmZNWERfVDVHU0k5T0hDR3hSVTJhQmU1cFE?oc=5",
+      "date": "Tue, 01 Dec 2026 08:38:36 GMT",
+      "category": "geo",
+      "label": "地政学",
+      "publisher": "Anadolu Ajansı",
       "sourceWeight": 0.55,
       "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "World gold prices reverse direction, investors face a big test - Laodong.vn",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPM3h3Qy01REc5azlfUnZVWHhvWnM4NVJQZHlBY3RZLUlFMUdCZEc2M0Z3eHRRRVFkb28wbmZvcVVtU2ZuVVF3bUxIRGp2aVNNMDBZZ3JPbjNXMXlMQW12NC1hcF95bGo3UDQ3SW54Smg5Slc3QV9sN1hwMVhEYzhVdjlQY1gyaE5JeUpCZjVNMlFiMHVQODlXMk11VkotNFBoTXJNRnlpTnpOczlTRHVN?oc=5",
+      "date": "Tue, 01 Dec 2026 08:30:41 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Laodong.vn",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Fed rate hike bets underpin US Dollar as Japanese Yen retreats - www.tmgm.com",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRWNfMkNJdFJsVjFQUTd2V3EyR2lMMTFkcEJIc0RlaGdsLVBXa0FQaTRHNTBjZFdaV3NsNVZ0c3o0VkZFdF85THhUR3k1TXVHQ1dtUjJSNGtSVTVZM0NwYng3c3lZTEpISTVQU3BoZkFzc0lFYURBNjJlNHJXUXVYdWlTV25IMGFjd0Z5emdveVowREdWQ0dGTGNMMTB6N2pGTGdwaDlvazRKMmxEMGN3QUl1WnRrUF9iWTV0T0R5ekxDVTc0N3c?oc=5",
+      "date": "Tue, 01 Dec 2026 08:27:09 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "www.tmgm.com",
+      "sourceWeight": 0.55,
+      "score": -0.38,
       "signalEligible": false
     },
     {
@@ -1032,12 +1131,45 @@
       "signalEligible": false
     },
     {
+      "title": "Oil prices climb amid Middle East supply concerns - Anadolu Ajansı",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPc3o1QjY2eEY0Um4tVm1tblFQSm94emRoTTdKLW5Mckh0TjVZNDFwZTJqdlRUWTFNTEozdHo4RURUU0NqSV92MU5ud0tqQUdkMkg0VW14TzBjVUZ1VnRrdVVDTzhWaWxyRThrUERDekpGaDVqTldWRENMMXRlTk1XWkdMZ3NPYndxR05CVE84cWVGYjhQcVHSAZ4BQVVfeXFMTlBzUmEyeFNqYTR5U2xJODF0WWJPRC1FZzFlN3VGV3ltMHBXakFBLXhiajIzSVVMbzBkS0ExLUs3QTEyZHBXYWxhVW5TUWJ2cmV3YUxLYjZDd1RLX0pqb2Q5anhmQy1LRkNtbjh6aTYycFd2elJma0JaN0FhOGhmTmtwYkxPOEpoLTc2RTlDcV85cTNEcW1ER2VNQTFmcVE?oc=5",
+      "date": "Tue, 01 Dec 2026 07:25:07 GMT",
+      "category": "geo",
+      "label": "地政学",
+      "publisher": "Anadolu Ajansı",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Gold weekly forecast: Expert sees $3,550–$3,700 range amid December Fed hike concerns; check INR price calculations - Livemint",
+      "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNdU9YR2t4d1RiSWVwRVIyczQ4X3pmTF9iWXVYUER0QVd2ZC1VZjNYSEkxeGxBa3Itb05OQnYySWZiQzJqRm1DVmZkM2FpWTVrdklweWdDZFQ1NHdqTE84MUpHWVQ2WlVXcjR6OGdNUF9fNDhZekVqX201R0pNdWVIbzdKZVRZVi15V0dZLUIyUENHLXRuRlRhU0xJczEwQl9RR05tdEJVOEJqYk9tSldmeEw0OEwxbDRabW5HZFVWSmFza2ZCMzBsbnpzUzdKMW1VcmcyaWRBR2VXRmFQcEVSVmFSeUMtX1NFSzhDbFB1Tm9pS21PeDdtUV9UNkdJc0lBeGxZNzB3eWZWR0nSAZACQVVfeXFMUGVDOURBczhOem5TaVlaNTFVcUNYNHd0Tm9nWGhnNzluZTV4d0VvLUdnQTY5SDlxU0NxQzdpSUtkZTJ3aFZaSDE0akhpVFRndDlGWEVZXy0tY256OVRoY0tPaXdZYmR2cjVlN0JSTzdYWExPejI0TWs2cFdXLXZ6Nmw1OVFqdWpkbnQybmQ5bFlrWTh2UTRta2pNaUY3MDNweDBDNlpKMnlfanlPeU1CODFxNnRwYmVfZXRETnpXSGxBcVZ1angtSU5WaXVQc25DX0JVRTNOUFZDZktZYVBZek8tbi05Y3I1NzRkdFhRUGtuam9YY0Yta1VsQ2g1MmtzdGZ4cU5SZzlQRUVKMkpDN0E?oc=5",
+      "date": "Tue, 01 Dec 2026 07:17:45 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Livemint",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
       "title": "US Warns Companies in China Face Retaliation for Obeying US Law - Altcoin Buzz",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTW5BZlNqRnNFYUZVaWhmbUNWVEl3bEJNdlRadHk0MUR2cEU1NklSc2tXeVJjdWoySjhoUHhVRFNINEFoMDBxWFBhOXhwWktQeG9FTFZGR1NMQ0NqRWVfa19oY1UyVVJHNnlibTEzOENBVnpsWWVlajIzVVB0VENjeHIyQ2xQSVZXdkNIaVBuVGRzNDNJ?oc=5",
       "date": "Tue, 01 Dec 2026 07:00:16 GMT",
       "category": "trade",
       "label": "貿易・政策",
       "publisher": "Altcoin Buzz",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Gold Falls Below Rs 1.25 Lakh, Silver Also Declines - News Karnataka",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPNFBoMFRQeF9qc19ZRnUxZFlnbGozdklvQUllZEgzU1JHU0dZdUtSMUwyc1FZN2tGTHQ5LW1EME9JWUhtcFhwTlhERmJKZFAtd1V2SzJEeWVBa054VGJMT3pUNS1MNk1jTVktZFVldWRqRFRUTzJvazJZWnVXQTM5d1JGOThqMVdVaWx1VWZrZXhBOGdib1MwRERRdw?oc=5",
+      "date": "Tue, 01 Dec 2026 06:56:30 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "News Karnataka",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -1076,6 +1208,17 @@
       "signalEligible": false
     },
     {
+      "title": "Stock Market Today: ₹2.3 lakh crore wiped out! Sensex down 789 pts, Nifty below 26,000 after Nov rally | 5 reasons - Livemint",
+      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQZkZ1S3BHWDdET0JhS3VtV20xbVVCN2NpZnBoU2xtRlAySDdMOC1MVk1tY3lYOEdvZmlaVXZvLXVhMzY4ck5xNTgzQTFJY0ZQNGU2bDRaaE0xWnZic25oN1JFcnVrTmFpV2ZUMEJqS1BhXzBhdUpLVFZlN0VrR3YwYUlhMjhmbzFtOXJxNkFiX0pzRWtNdzZpOGowWmREMEphNEJOVUZZdDV4SWFOYlpjM1UycmtiMlNack5nQ3VIZHpWYzlyYTZFazVPc1ViYmJKeF9ES29rY2MwZnFRbDRnZURHaWs2VW5sbHdxRTI4VW9MZDB4SW9vSGh6T3c0OW9UU3NDUVFuQUR5LUtlWXfSAZMCQVVfeXFMUHNpTEQ5RmhmZVIzSGNRMmFTZ1ViaDlURUZxX2ZpMDFhNXF6X1lVTnlhWTQ5eTE1RUpWdGZUYkc2T0hjR2NIN3UzdmxVVjI0NDdFdm5wLThBYmRLXzctOHJkMkUzWUQ4TklPbW9rbjlOcmQwbTNkRV9Nc1B3OWpqRk1USXJDM1hXOXRYSHJoYktnVWJOUzdpeDBxeXlKRVNzdmtLdGN3bDkxLTRWVEM2ak5Kb09hV05Ed3g2cWhCZ2FnRXhTRzhkejI3RGd2WVkzRnRjTk5UY1FBT0dFdTFyOV9TTUhoOW1JeUtBclVUZm93amV4Y1JhYjhfdWItUGJCaEtzeWl2RTM4cTRPaEdoRThfUzg?oc=5",
+      "date": "Tue, 01 Dec 2026 06:39:37 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Livemint",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
       "title": "Fed rate hike bets bolster US Dollar as Japanese Yen loses ground - www.tmgm.com",
       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNZk1WZzF5MTFab3JPbjdfazZ5cXRCNHpuLTBJU0swZlBNUGg5MFV6cDRWM1VMSDNCelJsWHZTMGdHc1o1WTFfZmFqc2Zvdl9qOXExRS1xeXZVWTRuMjA4MFlEWUxkbXgwQjFrbk40SkVMd3kzMlBsVFpXbnBoTFFPYWptT2ZwM0Y0dXFfNVVaVURFdjhXZW1PM3pWRWZiNFJDc2lqd2lVbDh3ZXlfaEhLVEJySDM0YzJaRU9idDkxSG1Ia2o1UkxqUw?oc=5",
       "date": "Tue, 01 Dec 2026 06:31:45 GMT",
@@ -1109,14 +1252,25 @@
       "signalEligible": false
     },
     {
-      "title": "Goldman sees AI spending hitting $1.4 trillion by end-2027, nearly 4% of the US economy - investingLive",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNX0Q3Q3lRVGNkWG0xbnByQ2M2V1VGRllDY2gza1g3NUVYOG5BaFN2YlRNWEhDdEQtQUMwSlluS1lDMjU3bGIzenFsZDJKZW5pM1pKOWdnbktmWGdRTVZBSGxMYm5qNm9VcEdXZklVMzdmbUpwUmhzdExGLWQ3YTZIeTBLOFNzVVFmeTB6MU5sb3lYS0dMcmI5MnpHS1I3czA3aTRJU0VnQXEtNEctcDE2Q0dTeGppQUtRa1E?oc=5",
-      "date": "Tue, 01 Dec 2026 05:40:15 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "investingLive",
+      "title": "Gold and Silver Prices Today : Gold Falls ₹1,110, Silver Slips; Check City-Wise Rates - India Infoline",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNX291XzAtQnBiM0l5SXl0UmdJNW9UZUdzRXA4WDJLOVlFTkF2TGNtSjRvR0FYYk1TOUVkczJRZllpcWQxNUFJcnZ1SlhmVFhRRTc3OTVXMjBjN3lTWS02bnVwOGdVT0VYR1pHWGRxNVFmZHVTTm5fdW9vNDE5OHVuMDVXRkxPYmVaOG9YcHdpbVlsUDJJbWVRSU1RU1cxczJNdUFoaWZjWGgzTWZXcEsxMDkweURBS0lfSmRv?oc=5",
+      "date": "Tue, 01 Dec 2026 06:16:30 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "India Infoline",
       "sourceWeight": 0.55,
       "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Gold, silver prices today: Crash or recovery? Fed rate hike fears trigger decline; what's next? Kitco shares targets - Livemint",
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQOWhGZ1d6RFg1dmlDZmo4aHRBeTZKRHpYY2x6WlFtUlFPSTl2dFJtRC1jQlpHdktzbzh3RjY5Q25RaXhLaWJmYmEtcm5jVHA4ZEhHLTNvTHEzbGFobFBWQlFJbGlHa0ZaQWNrMEN3MUR3TDBSSVpTSUlvNDV5OW55QjFsX0RnSF9zNzc2WjRqUFlQMzJ3cDJkZXB3QnlNTVk5cjdkTWFGSDlfVmpwdlk0TlVKMUxFcFBCc1U4c2JDUEdJZzdhRnY0RjFiVHR5d05hQzFOQVNYUDZKZWpySW5Hc2hGSXpaTlFjaGhHRGlaY0x6MEV0YW5sVFdHSGtGQzhjUmhGRtIBigJBVV95cUxPU0pLbHNIS0Fwa3lYMTFpLUVvUzM0QkVQeGw0TTdGM216RUYydDE0djg4R1pkdDA0d0V4dm1KbHBERGlqbW4ydXlDdjBvanRQSmVGdUREOXREMWxvWDF5QVNKNHdzMndnc1dTc2ZyWUEtaU42dmlYdGlwMi16aVJnSmRjOEZnRnlMdDV0SUpvQUxaRkNBaXZ0N2k4cjdyRHRHRDF3emJCbTJ5M2FLV2xOQzJCLVNBZDlWb2NyR2ViRm9RQll4c1dRaGtFZ29JbU1aVEJxdnBYTF94U1RpZDBIRnlTdVRjUHdTN3ZwWFRFWjhRNWVJV01rWjNOdEpwaS1keURDRFJyQTNQZw?oc=5",
+      "date": "Tue, 01 Dec 2026 06:07:57 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Livemint",
+      "sourceWeight": 0.55,
+      "score": -0.38,
       "signalEligible": false
     },
     {
@@ -1142,12 +1296,12 @@
       "signalEligible": false
     },
     {
-      "title": "Record profits, crashing stocks: Why South Korea became the epicentre of the AI unwind and what’s next for - The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxNd1NlRWdoX091Vm5hS0ZDN05xQzVYNGR3SW80c0h2Mllwc3ptV3pmcVVLejFXek55RURKaWlUWUNlMjlJRUx6ZU9rbnRMMi10SjdyVnNUeDQ0a3R6bUFNV1VTOUZKSDZLV0FxOUNNakwzYlM3dUxjMFRMMHQwMExjUnlwTXZ3TnJqWksxMXplTnFxWV9PeVVxRVg0RmN5NWw1eUgxd2pXSlFRTE1sT2tDNFR6VHo1d29tblJNdGw0UXJUaXo0RUtGQmJPYXFreGhqUjlHay1GcUd4UFZpbHI1eFVFejhxMkZSSFk4RjBUM0ljcl9ES1B4MjM2R1JzNkEtNTQ5aTBwYk1UMDN5cnJra1dYX29UZDRScTNFZmdR0gGjAkFVX3lxTE9uMm91a25GNXJhamxrNlFCLU5XZGNyZkRiZkRTZVphWDBaTGRVOTlqaUo3UG1xWHpWMkN2ay1kN3R0dVdZSU9lN09XWXR1bURtQW5yUjVDT1M4a2otcG1uN3BSZ1h5TERmRV9ZZmZzSFNsZTZZYkhKWnlqSnFrd1JLOVJEV3g3YTBmYWJIYk5sVlJZMHpUc2RQMmNFWXhYQUh6Rk50ZWdmVHg1VWRIaU9famE4RFJyZ2h5bUkzOEhNZEMxb3EtQk4zWk1TNGpLdDF1c3lBMDBKWlZHTmdSdHFhZEpVYkU2R2xXblhMOG0xSmhkNTJpMk1qM0ZodUFmQkdOS3FIV3JocHd5QzdpNHVvVW80cXppTUdPMTJBQmhyZEhsNA?oc=5",
-      "date": "Tue, 01 Dec 2026 04:56:54 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "The Economic Times",
+      "title": "US Warns Companies of Rising Business Risks in China - BeritaJejaring.co.id",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5SNEk5NWpYdXBxWVhJTXNqNjFZQjhIRV8zTTZmcFF3WXh3Q1dpUllPNUkxYW5Ea1VKaTduVTh0dGZZeHduNnZNWHlvYkhRaHY5REZuVVAyMmE3QmRNdmJJNTlIT1NRQ3RGUWpCNG1R?oc=5",
+      "date": "Tue, 01 Dec 2026 04:49:28 GMT",
+      "category": "trade",
+      "label": "貿易・政策",
+      "publisher": "BeritaJejaring.co.id",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -1208,17 +1362,6 @@
       "signalEligible": false
     },
     {
-      "title": "Strait of Hormuz attacks intensify as shipping risks rise and war threat persists - Traders Union",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPS2NweHBIM0s5cTVYVV9kd2JNS2gwYTl2WUJybzN0Q0Fqb0VkZXJzYnpyWHVSV1hpZi0xal9tQncwR2hGUGhDRVJpN1pmaVBZd2tYbHJ2cGRiYmgwYVpEbGc0UGktQXhWVWlhNzVUYjEtVks0Ymo4dHRfeTdQMGVKbTAyRXlXbXJkdTJkQUtVTU1DdTVTemdUZ1o3NHFWdw?oc=5",
-      "date": "Tue, 01 Dec 2026 03:55:28 GMT",
-      "category": "geo",
-      "label": "地政学",
-      "publisher": "Traders Union",
-      "sourceWeight": 0.55,
-      "score": -0.38,
-      "signalEligible": false
-    },
-    {
       "title": "WTI slips towards $82.00 as supply rises - www.tmgm.com",
       "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcnNUYUlfWWZ6a2FsYTFnRkxsazJrMFBDZnFpYXQ0MUNmVFlpM2ZES0RhanFSemNBVWEwQUlvR3F1WHM3UnFiVEtiZTJPZnlZYXB5bUVDclhxTEVZWnp2aVVVMjZqMWpfd2U1bzlMS2VRLUlka1ZaVE1mbVp2NkJRNGVka0tHa29vZnVqVFlqRjZoaU5yVmpDazZZcW5pcng0WFVfRmZZNzNsUmJrVmd2LQ?oc=5",
       "date": "Tue, 01 Dec 2026 03:35:32 GMT",
@@ -1274,17 +1417,6 @@
       "signalEligible": false
     },
     {
-      "title": "Market News Today Australia: Gold Retreats From $3,700, US Dollar Surges as AI Stocks Rally - Mitrade",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQlVFdTE5WlZieU02VzBHYVJpRFRId2VNbUw1Um0wNFNMQndwY1VROUhtYnV1NV9Cb1RWLXFPR3pRSXBRRFZ3WVJTWXhvRmNZTUxRS1lkem1xQTEwblNLa21qR01rZlE1SnY4dUxDLUxySXdQVXZ5UmhwZzFPZ3FtbFVSS1BsSjVVZEdfRmZ2ci0yWG9jZU9HYjR3bHFlZ0lodkkwYWQ4aXBIZw?oc=5",
-      "date": "Tue, 01 Dec 2026 03:16:15 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "Mitrade",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
       "title": "Gold Price Forecast: ETF Outflows and US Jobs Data - www.equiti.com",
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNSThfS1dYQ1pfNEd0ZlprQVZkTXB0S3RFRk1SbkJOSjJneGsyLU9SNVhlVWVvMi1ad1ZacnNJcWZDdlFMR3oxcU1NemFTZ2ZOUmxtZFI3UVhRNjRqNVNBX0FoX0VQRTJGVEVhTnAyMWpkVTlKc25Mbmx1WTFBaWQ0c2JjZFlIbWoxbS1SQzZuQUtnaU1ScEQxdUFB?oc=5",
       "date": "Tue, 01 Dec 2026 03:15:51 GMT",
@@ -1302,6 +1434,17 @@
       "category": "oil",
       "label": "原油・エネルギー",
       "publisher": "www.tmgm.com",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Asia stocks pause, dollar supported as AI, Fed risks in focus - Investify",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZlM3MWpIZ3RqTFF5NER2ZS1Tb3dhRXJrY3MwTWxmell5dnZmV21GYkg1d3EzelRMb2RSeXg3S0RYNVZFam9Qd29tbmJUSklrUVVLNjJfNnMxRDZ4bWRKX0NLY0RMNTZQM0dYVHRxRk9DZURta1JOM29oZmxSaFRYM1BTbUJOQXBvZWJnN3hiN0Y1bXNWOGVwTUhKbmJWVVYtNzdjWQ?oc=5",
+      "date": "Tue, 01 Dec 2026 03:00:43 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Investify",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -1384,17 +1527,6 @@
       "signalEligible": false
     },
     {
-      "title": "Can Japanese Yen hold near 160.00 against bullish USD as BoJ doubts offset intervention risks? - www.tmgm.com",
-      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTXNTVGNvM202RGdaWTNmN2d6UXhCYmtRWk5TZktjdjhrVUZSQXBqcHdDWkl6eHJ1OFEwTXljaVNMeUJDS2Y4bXVyNFRtdG1nVFVfbVpMcnFBSnFiT2pnU0NBYVRMQTBkVVBsZVcwZkZKY1dDY2VwVUVuODctZERESmpGQmRtTG5tX0ExS21tNi0yRnJrU3EyNkhRU3FzUXZQRjBSM3RaM3BCak9hY2ZmX1E0d2JKZHdBNzFVOFFBZmdOSWttMWUyclIyLWlBYWxTTVZxMU5CUnFpRk40b2hiSnVDY05Yc0tycGc?oc=5",
-      "date": "Tue, 01 Dec 2026 01:39:05 GMT",
-      "category": "fx",
-      "label": "為替",
-      "publisher": "www.tmgm.com",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
       "title": "US Warns of Growing Risks for American Firms in China - Bloomberg.com",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb1RWX1VFX2t2UXZKNWVWZWpOeTNCR1BmdEJpRldxVW1NSkpoWGo4ZHlDZ1dlc0VRZGZRV1p5a29KTHpHbmRreVpMVUlRVHJGaml3Qm1tb0RTU0RiNkRyc3djLWROSFZSeFpxMzlDbVlUWElCTkFTb0tYZmRpekluNVBIbUVhSHRhNUU4TnVoQkR5NHpUQVR2Y2RPcWxJR3JSZnJIMkNiZ1kza3hLWnVZOTBybVkxdw?oc=5",
       "date": "Tue, 01 Dec 2026 01:25:00 GMT",
@@ -1406,23 +1538,34 @@
       "signalEligible": false
     },
     {
-      "title": "SG Morning Brief｜STI Sheds 7.1% in November as US AI Bounces - Longbridge",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UbVBEWURSWVpVcEZsdnBoWWVwNFlpdkdaWWhIWmlhckpEQWRNNVpvNkN6WF9vYkllYnE4aWYtN0VldGlmdWExN2p3MVBvTjcxSlE?oc=5",
-      "date": "Tue, 01 Dec 2026 01:23:58 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "Longbridge",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
       "title": "Japanese Yen holds near 160.00 vs bullish USD as BoJ doubts counter intervention risks - FXStreet",
       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPNVR4MVp0VzJxU3NHOW5La2x5dm5TYWZzdmdfclhJYk5WVDg2QUtCNUJVd0o0UnNXRUFDTU9vZnpYV2xRSVlGM1ZNZU9SM3h4akJNaTR6Y3VxSnRBSlB0eWl0NElZc2J3WjdxVzFRdUgxX2hrYXdpOFdKVWxPNGQ0Y2psckNNTXRsblc2WVY4V2c1SWZyVm1fTDhsb2Rva1lYTjNzOEdqVEhjTHdGR1h0NUxOdjNkcS1Wb2VaV29kSW0xODVKWW5z?oc=5",
       "date": "Tue, 01 Dec 2026 01:23:09 GMT",
       "category": "fx",
       "label": "為替",
       "publisher": "FXStreet",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "US Dollar Today: Greenback Near 20-Month High as Mexican Peso Weakens and Fed Rate Decision Looms - Aktualita.co",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1SSEVZMThobGtKbGRCRC12YnNhc0RadlpXNzdxdlJlUUszWVJ1QjkyZjNybmJWT05vbG14M0steENiU1lDNXEzMUVISFowYVZ5VWdQbkYzMm8wV2lyS0Q4SzhuMy1ESGUtdUsyOVBFaXRkSzh1X0VGNDdRQQ?oc=5",
+      "date": "Tue, 01 Dec 2026 01:12:23 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Aktualita.co",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
+      "title": "Fed raises interest rates in December: Why are markets worried? - Vietnam.vn",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMV91Ymt4Z2RjWloyQ2hLZGpxNkZXRUJfYVF1U2VESGFUZnZ5b3VhTklmRjhubzZYYUY5SHJlUGs1VUZ6VjVKSU1mYjkzel9uQ1F2eE15WlJ4azhrUi1rSkZKWWItcnZYQ18yS25KZ05wZUZmVlRSQTNfVG44d3RnTTdPVHE?oc=5",
+      "date": "Tue, 01 Dec 2026 01:08:02 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Vietnam.vn",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -1461,6 +1604,17 @@
       "signalEligible": false
     },
     {
+      "title": "Could the AI surge force more rate hikes? Wall Street warns: Beware the \"Fed Call\"! - Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUFBfY1ItOE05V3BsSWp5NTR4czBwNF9NMlk1UHp0Q3VtVHVEWG1SbU1jS0NZV01xSDVTWWJFQkczM0lLTHQ3eThkU2NjWEZzM0xFTTYzNjEyLVhjNm90RXR0MXpEWFZnNVBkX1I5eGJmTjhyUC05MEN3NUF3Vm5tbWtpczhPcTk5akxxU0NCR0FMallURGFMOWdwQnM?oc=5",
+      "date": "Tue, 01 Dec 2026 00:36:49 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "Moomoo",
+      "sourceWeight": 0.55,
+      "score": -0.38,
+      "signalEligible": false
+    },
+    {
       "title": "U.S. raises alert on business risks in China ahead of Huang hearing - Aju Press",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBvRGpJQWRKUFFUT2h4bFIzOWVOUFBYMFBrZ2pzZFBUV3FNZk9RaVM3dV9oVzhyU2ZVckVMUDJMVnI5UFBNX3lZeVNIWm1zWjFEeVVmMGdEQnhpYUE?oc=5",
       "date": "Tue, 01 Dec 2026 00:28:38 GMT",
@@ -1489,17 +1643,6 @@
       "category": "trade",
       "label": "貿易・政策",
       "publisher": "联合早报",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "U.S. Debt Refinancing Wall Raises Stakes for the Fed's Inflation Fight - StoneX",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWUVrZWRZSlFSYUlkSTd6YnotUnBpWFRqRl9xNHRJQkdhS25aa1FPLWs3UDRKYy1jZVBvWDNsNlVJQU9jcVVIWV9JWjFWOTFHMnY2Q09LMkxReE1qeFJWLW5GUlNPTHR5c3Z0aDRXYWRaVUhfZHhyYWpuSUdIVjg4Z2FmdVhGa3N5MU5WWjkxalhQUThqRTJnU2tQNlQzRll2aHJPeXdfcDY?oc=5",
-      "date": "Tue, 01 Dec 2026 00:14:01 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "StoneX",
       "sourceWeight": 0.55,
       "score": 0,
       "signalEligible": false
@@ -1604,6 +1747,17 @@
       "signalEligible": false
     },
     {
+      "title": "The Limits of American Power: How Iran Is Changing the Strategic Game in the Middle East - Modern Diplomacy",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQS3JMdDV1bzRGdXhaaUo5Wl9aVXdTWEdKbEJrMDJSakhVN2VaYVRmZUZzd0YtdlZENlFfZTJUNGduY1EydW80S2NqQnFvQXhnWU1XX1ppVUt2b3pmQ3ZCY3A3bDcySHBKUEhUSmJOMVNFSTlpTG9FdThRNEM2X1Z4NWZFckRtMHh3OTVLVmphbnRFT01qeExBX2ZLNlc0aml4SFZhTFF3NV9uWmVyUU90UTJZZ1VMd09Zak1qV0xWV1dDLTJU?oc=5",
+      "date": "Mon, 30 Nov 2026 23:00:16 GMT",
+      "category": "geo",
+      "label": "地政学",
+      "publisher": "Modern Diplomacy",
+      "sourceWeight": 0.55,
+      "score": -0.35,
+      "signalEligible": false
+    },
+    {
       "title": "US Warns Companies of Rising Business Risks in China - SuaraGarut.ID",
       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBNRTEzLVNCc28tN1ZVQ2VtNDFSVjQ1UnBvOHg5bUJYTXpFZ2VIeTZVei1oRjdhMW1yZ1RMajVzaDBjTWdweVhSbjVheFNkUmNsenVSNHdrS1VDWG04Q2h6eXljaEQ2WFU?oc=5",
       "date": "Mon, 30 Nov 2026 23:00:00 GMT",
@@ -1656,6 +1810,17 @@
       "publisher": "Beinsure",
       "sourceWeight": 0.55,
       "score": -0.35,
+      "signalEligible": false
+    },
+    {
+      "title": "US bond markets: 2-year treasury yield rises, benchmark 10-year drops, 30-year dips. What does this mean f - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxPRUpZMGtZcjhJNnh1YjJDRzJ2MW5WS1c5aE5yclp5b1A5T0xwRHh3OEdUQVZoaUs4d0tVeGc1NnlxZGtzTEtFZENWb1J5aXc0OU83RURiUDRMQ0IwMGNvaGhjQ3JPZE5PWUFkRzJjU0ZjMkc1M1dxU3hhbG5SdVc2OHZTR3pjZEFnWmxWWTlZX0xMajUxRnJZY18xLTFqLV9xNDllNDRfR3Y5Y2s1NklrR3VkcmFST0hsb3VaMXl4cjZxT3lJNWtqamZGR1hXVno2OUpBdU1KQVBwdW1mN1pGZlIzMmZDUUpzQmR6QU9sdGtYTXNaNkJXSkhsRVdJeDBIRlN1YXB6c1VTTUdPcnBZOTNGTXpzR01YWXIzM0tQVXhfUF9CSG1IMFVNT0FBVTdYU041ZdIBugJBVV95cUxNQjNJRi1TckctdGF4Q2ZZcHRBTU15Mk5SYlQtV0VKWWltdW1CM0QySFh5aDVsb29nUnJBZFhjYjZPSGN0ZEI4anNEbkhTLWJwbzZJX1kyaWhzZ0xzeGpVWjhJQ2dZc082SUlja3hXUEY5NTU5QTdqVWowdldYZVExLTNXTWl1UXk3QklZS2d3LW4xbk44M2tvR1hOMERCYk5wT1lRMDF2VjRfVF9IUHJlemFLc3M4bmV0UzJJUFBfZ0RXdEwwVzZMMVprc2tWUlZiRE5uNWhYMVlud19xNHhzM3RFWGJEVXFXa1JNNzJVZG55YTJYRUFaZVptWUhLZHQwTERFYk9ycWJZYjJkZDczMzJ4OVdiUnZ1c2dQUjBBdnFiRWZEN0dVM2U4OTZiZGl3Ujg3c3IzMDdMZw?oc=5",
+      "date": "Mon, 30 Nov 2026 22:25:33 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "The Economic Times",
+      "sourceWeight": 0.55,
+      "score": 0,
       "signalEligible": false
     },
     {
@@ -1780,6 +1945,17 @@
       "signalEligible": false
     },
     {
+      "title": "U.S. Debt Refinancing Wall Raises Stakes for the Fed's Inflation Fight - StoneX",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUktyd3kzRGZYM0FuSzVJU05uTDIxY0hkTWY1dkIzb1hEWXU4LXh2SU44QzdOSXVfc2lUam1ROWR6YXg2RXVmWXRveVpYSHFMUXZvYkFqUk91Wlo1aWFyOURWWDFzbWxfYTRmTDFqVzllbHF3a0dSNmZzWlZoWElRUHVnNDFKWi1TRWhvM3dtaWtEY2FxLWJOOEprTXpYZDVLRlJQN2xqeGF2RENK?oc=5",
+      "date": "Mon, 30 Nov 2026 19:54:34 GMT",
+      "category": "rates",
+      "label": "金利・インフレ",
+      "publisher": "StoneX",
+      "sourceWeight": 0.55,
+      "score": 0,
+      "signalEligible": false
+    },
+    {
       "title": "Both Escape Routes Under Fire: Hormuz Mines and Houthi Threats to Saudi Red Sea Ports - Energy News Beat",
       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxORnd5NlE1RmF5N2FocnpjZThqOXpGZUgzMV9iaVh3MWw4NTRTRndIQk1qYzE5WGp5WkFlVF80R2R5MURQVDZxOGZpZUd0TXlROUM5dTQzc1pyVlpkRFg2R3UzcFFobG1kXzEzQXlPczlHanNmSGp0QnpsV2tEMmNsVE50X2l2VHhfR0dQeEk5ZUp1QW1YTDc3UmdHV2Q5LUFVb0QyUjNzLUF6dVVPMWJGTk1LTVB3MWRlaU9LeG13?oc=5",
       "date": "Mon, 30 Nov 2026 19:45:16 GMT",
@@ -1810,182 +1986,6 @@
       "publisher": "BigGo Finance",
       "sourceWeight": 0.55,
       "score": -0.38,
-      "signalEligible": false
-    },
-    {
-      "title": "Can $486B in US Bank Losses Trigger a Bitcoin and Stock Market Crash? - The Crypto Times",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQQjI0ZHQwSnNQQjE2eDZTeVlvTUxOaFJBRFNrdEV6TEM0UUNfT2Y1SlFadGwwREhQVlRoQ0JCcWVpRWNmUUMtWXUzNk1HNzQ0Q1QzQTdjRkdHMVNuTXdkUEVLMnFnRDQ3VFplRXdwODBxVzVCTlhrbHlxSnRTNzdEdjhzNXlFU1VzalFFRmlQZUF2dXdFZmUwekNyenZrdWFwUHg2MmI5QQ?oc=5",
-      "date": "Mon, 30 Nov 2026 18:11:07 GMT",
-      "category": "credit",
-      "label": "金融システム",
-      "publisher": "The Crypto Times",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Google Lost $500B in a Day. Why I Wouldn’t Sell.｜The Prof G Pod - BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqZzBnOTA1WmJoRzZXWU0tdWIxQTZqeEZBZjlVOWlFUnBMaUVURVZtcmVlc09rTktNLUFuQzl5OE1NTlVMVW8tbS1objBtSUJHZ01nbEY4TllGX3Ewb2RJ?oc=5",
-      "date": "Mon, 30 Nov 2026 17:32:51 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "BigGo Finance",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Iran Warns of ‘Biggest Economic Crisis of the Century’ if US Resumes War - ColombiaOne.com",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSDJfSHo3NUlZc1dtRVo4Mm5fUUFMWnBlblVrbE1ZNVlteVdkY0lqUnBtMlFWNlVlaFNBaFd1Mi1xWWV3cGxGTFRSUnU1VW5DbHFTRXRUSjk5Z2E2aERVeW1GOG4td21zTWh1Qzh5STRka1IzZ2EyV3R5Z0wxdzFrcndUUQ?oc=5",
-      "date": "Mon, 30 Nov 2026 17:30:00 GMT",
-      "category": "geo",
-      "label": "地政学",
-      "publisher": "ColombiaOne.com",
-      "sourceWeight": 0.55,
-      "score": -0.35,
-      "signalEligible": false
-    },
-    {
-      "title": "Oil Prices Rise on Iran, Houthi Supply Risks - Wisevoter",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQT3FlUVZOZmNSNTJhbWE0TnJNc2FqTEcyWGwta09lSFAwM2hUTnFHZTZuUjJsSWRnb3hhcEZKbXdfZDNxVkl4U3FjWUFSMjZqRmd6TVpGWGUtQmRJVnkzS0F6TkFQb2oxeE81eE1TbUJQLWNUZkQ5S2dKVHBDbnZTeV8tUlRVZw?oc=5",
-      "date": "Mon, 30 Nov 2026 17:23:26 GMT",
-      "category": "oil",
-      "label": "原油・エネルギー",
-      "publisher": "Wisevoter",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Arista Networks Inc Stock (ANET) Moved Up by 5.34% on Nov 30: A Full Analysis - TradingKey",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOenZoNy1ZbzluZlJvYi1DQVdhcEpRbEVGejljRk1YODFlUEd1NkxYLVpBVFRDd3FYUmJkUWFZalBMY2xyMHQ5Ni1JM2ZyS2xJOGllMXlwVEgzNy1TaTZ6MzRtVjBXZ3hZVGpwOTN3RkdubE9tNmV2RDdMM2tlNkxocXRyVFBIRlJGSllZ?oc=5",
-      "date": "Mon, 30 Nov 2026 17:15:30 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "TradingKey",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "USDCAD caught between hourly moving averages ahead of Friday’s jobs reports - investingLive",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQjJ6ME8wR1ZHU25veVlzVV95aXFybURtZFVxTjVmX0UtY2tmUnA5dE5zNElPUkx0X1lmWXVKbjRuc1Fqd2cwZjNWdDR4eWFUQTlFeEktWnc1anlEajUySUJmQnZrUTVHM0tJMmZDUlQ0OE9rM2RoX3Z0WjdfM2pzQjY1MlQ2MjBLczB1enBKLUxOaFJWcnlCUi1XRTF0d1NuNGRVUGpEYVJDYy04SXlmQ3hqcmQ1TEZxVWt6ZVRB?oc=5",
-      "date": "Mon, 30 Nov 2026 16:40:10 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "investingLive",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "US dollar forecast: JOLTS, ISM and NFP set the tone for January hike - FOREX.com",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQT3VaemJWVTR4bGlrUzgtYjQ5RXZfTWIycTNvd1JCZ2xyYmJRQ0N6MU9waUV3bVNFSjdaSnI1UWkwYVRQZ3FJeGc2clh5UmtmN2F4ckpBOC02UHFtRW1vYXBDS2REYzIyUW54Vlg0YzJZZDJhLTllLWM2TVNNRWVlMUh2eXRqUEMyczJ6NW16bWhvanBfanluSW95ZHM4NjFaVjFHSXU2ZW1ORUV4R3JB?oc=5",
-      "date": "Mon, 30 Nov 2026 16:39:21 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "FOREX.com",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "US Treasury yields mixed as investors await November jobs report and key economic data ahead of Fed rate decision | Hindustan Times - Hindustan Times",
-      "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOZGpiRHBBUnZBUTZjaFpSLWRvYUpBSnVONDB0c3g0QlFCMFJWZ3Q5M1R4M2hibnFWaDR0cVl2S0hhdHJCZnJQelo0VWFqQ1pIZVcxSV9Za29zbTlvZWNmSExNT3owc1NuWWN5VEVJYzNsOTJMUG1wTzFKMmY4a282QzRKZE5QVTRJQXIxZU45cHZGUzVtU0N3SmpkUUFTQ1Z3TFpQUWotblJJYUptQmdqc0pOazUzRUpHX2NiQl9UeTM3Q1JOcUFmLVFKdF9CNXl5aFlMSWNaQzdLN250akNEdV9rSVM2Y0xOWS03ODJtRjBWMjJhcE03OU1JZ1RQc09hTHRwMzhKdHd2ZWhvNjl4SjZR0gGXAkFVX3lxTE81N2psQ3lmMTdEMEc5STNuaVllR3NfSmlXVHV3aFp6aHNad2JSMkc3S0RfTUdxTDNabkZRd2ZaRWJRV0YwSGdvdkp1bnNMQlhlaWtGSzlWRnVQdzcxM2xXN3RMVmJxNTlZVzRGOFRVTEdIejhISUJycUJEU1kyUUQyaUo5dWxUQ0pwZXN5WWpiSFRiWVEwUDk0eFBRTTE5Z1ZhcEV2MnJwUjBfdXVjMEgyYm0zUm1JVDlNSDdMX2pkLXVZcTltazlNZ2g2MHpPc05CdEtweUg2NkpiVG5URXdCQk1Idld5OWRrZjBFaEx0YXBKNi1VZk8zTlNWUFA2WGJYcTFyOUpiMG94ZHpOUm95UnlUVjF6Yw?oc=5",
-      "date": "Mon, 30 Nov 2026 16:34:43 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "Hindustan Times",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Gold and the Fed Rate Hike: What to Watch in the 1-4 December Data - Discovery Alert",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQQkxkV2x6cWFvQUNRMVNINTN3WW51dG5qanNGNERkcUpjV3o4NkdOOUxGY1lCMm0wY2UyZmNkQktCa0VPUnZYbEtVUC1hcmxncnpWV25KOGhQYlpLel9SNGduN1FXNGQzd2dBTnVQcGpWRjNRSkI0UUVOSFFTMlI5Qg?oc=5",
-      "date": "Mon, 30 Nov 2026 16:28:02 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "Discovery Alert",
-      "sourceWeight": 0.55,
-      "score": -0.38,
-      "signalEligible": false
-    },
-    {
-      "title": "Is AI Capex A Bubble? Follow The Money (NASDAQ:SOXX) - Seeking Alpha",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE41c051c2dQNzRLVzRxdW84M0llVmI5bWthRzM4SkY1Y2UyZkV0VTNaME5JQXVJLTNPUFZQUFZ2cDgzNjJ1UkVXYS0zYkhLOEF4YV9mSlZUaS1mN1JIdGFlamRjUzJocjJ6LXhJZFlrc0F0dWFoek5odnBQSHE?oc=5",
-      "date": "Mon, 30 Nov 2026 16:25:26 GMT",
-      "category": "tech",
-      "label": "AI・半導体",
-      "publisher": "Seeking Alpha",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Euro to Dollar Weekly Forecast: Strong US Jobs Could Extend Losses - CurrencyNews.co.uk",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOc2c0dm5iODBIT1B5UlJiLTdmVHVWNm9GdkQ3Q0hBclo1bEtCb2FiaTlfTndJbXF4N0Ywb0NpeWkwRUV6QmE0NWtQMU13UlNnYWlILVEwaTNzWGNOWmRhQlV4Z201RTNub1l3S2pTWDl0NUZGb2dTUno4MFhsVDU4dXp6Q05Ua0lUZ1d4UzVMbEczdUkxZkROMXdrNGM0OVBmQ19qVWFGd05qYUhVTUluT2FERTZLdmFBVkVaSEZXVFNDMms?oc=5",
-      "date": "Mon, 30 Nov 2026 16:16:02 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "CurrencyNews.co.uk",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Week ahead: Wall Street faces jobs test as Nvidia returns to Washington - Proactive financial news",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVm5GM2Q0NDhKWjVjVnhnUjl3ZjhpX0lPM2tqR2RfQ0c0WWtlQ3F1OTEzS25lWm5VMXZnWU1nd0RSd053NHlSaXRIT3JJbkt3bWtpeUkwV1F1Y0JSaHZtTGluRjFZS0RjU0JxNWtWYWphNTNSQUliSWN3QnUxZFRsdk9qd2NmY0NxWF9JUUNINVBKS2lKUlYybFBVcDd3VWdwMmFtVVV5cmExcE5vYTZuaHpSdWVfWGNvaHVfaC1DM1pfNmx6ZERCM3E4UWJ3aDlCeTVVSmhJQmw?oc=5",
-      "date": "Mon, 30 Nov 2026 16:09:00 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "Proactive financial news",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "26.6 percent of workers were required to drive on the job in 2025 - Bureau of Labor Statistics (.gov)",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaThqT0E1ODNlQU5yNFQwaThzcEZIcm1YYTNUVUtINnhxUnNnZnY3ckU4WHRkdjMwck1HVjJJQjhhTUJnNHlyMm1fT2E3MHpCdTlUcVNKQnY0N3FTcVRTWU1GSXdJVEZKbGluamxjYU5aclFUQmdMVVd0Y2lIbDhDZ0JqMzlPMS1iVU9ESnV6MU9LaFhVNERCNktMVFhXRUZzTHpIanF3?oc=5",
-      "date": "Mon, 30 Nov 2026 16:07:14 GMT",
-      "category": "global",
-      "label": "世界景気",
-      "publisher": "Bureau of Labor Statistics (.gov)",
-      "sourceWeight": 0.92,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "How oil continues to drive global geopolitics - bdglobaltimes.com",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxONnE1V2tJOTUtMzdzS1JRNnN3bjBKd0RuMnJWTlZNX0tuTEg2M2pZeFBMVEhMUFJ4cnVuUmVWcHFnU005RXVsRTRNamtFeDl1N1dhNUdXY0JkTTNnRG5RUDVhMGNoY19Zd0lqSmJ6MjJmNmc0LVlfeWd1T2p6ck9TUQ?oc=5",
-      "date": "Mon, 30 Nov 2026 16:04:25 GMT",
-      "category": "geo",
-      "label": "地政学",
-      "publisher": "bdglobaltimes.com",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Gold Price Today: XAU/USD Slips to $3,622 Ahead of US Jobs Data - Markets.com",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1lVTR0OFdnMkV5VWZpbEVvanNZbnBGSDcxS0xRWHpzZjNCR3pfYk14N013TkFheFJjWGNkRm9QRkZuX05pQU80T3BuSU5wTFNFbUtxbjNRbEZNdW1Mc2ZjZ2prWXhDQ0dYUEtEYVBn?oc=5",
-      "date": "Mon, 30 Nov 2026 16:03:00 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "Markets.com",
-      "sourceWeight": 0.55,
-      "score": 0,
-      "signalEligible": false
-    },
-    {
-      "title": "Gold Price Forecast This Week: Can XAU/USD Reclaim $3,700 Before US Jobs Data? - Markets.com",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9UVldKR2tpMmR4MDJZcGk4RnFiaDVXWVFxMWJ6T3NIVm5DemhBYjhSa0VYclZfb1lhR2VQRU9iSFpHQXRodGItV0N5SkRDOFpYRW9EakxzZ0xnTUFKTnhYcW00QnVwMVRDalp2TUM2ZnREYngtNmtkcg?oc=5",
-      "date": "Mon, 30 Nov 2026 16:02:00 GMT",
-      "category": "rates",
-      "label": "金利・インフレ",
-      "publisher": "Markets.com",
-      "sourceWeight": 0.55,
-      "score": 0,
       "signalEligible": false
     }
   ]
