@@ -37,10 +37,9 @@ const macro=snapshot.macroOutlook||{};
 const macroScore=Number(macro.score||0);
 const outlook=macro.scenarios||[];
 const probability=(id,fallback)=>{const row=outlook.find(x=>x.id===id);return Number.isFinite(Number(row?.probability))?Number(row.probability):fallback;};
-let probs=[probability("soft",50),probability("stag",25),probability("slow",25)];
-const ptotal=probs.reduce((a,b)=>a+b,0)||100;
-probs=probs.map(v=>Math.round(v/ptotal*100));
-probs[0]+=100-probs.reduce((a,b)=>a+b,0);
+const softWeight=Math.max(0,Math.min(100,probability("soft",50)));
+const strongProbability=Math.round(50*softWeight/100);
+const probs=[50,strongProbability,50-strongProbability];
 const definitions=[
  {name:"基本シナリオ",probability:probs[0],path:"最新の市場トレンドとマクロ環境を踏まえ、年末まで方向感を探りながら推移する想定。",center:macroScore*.22,conditions:["主要市場のトレンドが急激に崩れない","米長期金利・原油が急騰しない","為替と企業業績の見通しが大きく変化しない"]},
  {name:"強気シナリオ",probability:probs[1],path:"景気・リスク選好が改善し、金利圧力が和らぐ場合の上振れ想定。",center:.95+Math.max(0,macroScore)*.25,conditions:["米国株・半導体株の上昇基調が続く","金利上昇が一服し、金融環境が安定する","主要企業の業績見通しが維持・改善する"]},
