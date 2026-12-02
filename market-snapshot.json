@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T06:03:11.939Z",
+  "generatedAt": "2026-12-02T06:03:45.914Z",
   "date": "2026-12-02",
   "status": "ok",
   "quotes": {
@@ -64667,7 +64667,10 @@
         }
       ],
       "modelVersion": "2.4.0",
-      "source": "GitHub Actions server-side model"
+      "source": "GitHub Actions server-side model",
+      "baseProbability": 60.8,
+      "intradayAdjustmentPct": 0,
+      "intradaySignal": 0.256
     },
     {
       "id": "nikkei",
@@ -64719,7 +64722,7 @@
           }
         ]
       },
-      "probability": 58.2,
+      "probability": 58.8,
       "direction": "上昇",
       "probs": [
         58.2
@@ -64841,7 +64844,10 @@
         }
       ],
       "modelVersion": "2.4.0",
-      "source": "GitHub Actions server-side model"
+      "source": "GitHub Actions server-side model",
+      "baseProbability": 58.2,
+      "intradayAdjustmentPct": 0.62,
+      "intradaySignal": 0.256
     },
     {
       "id": "topix",
@@ -64893,7 +64899,7 @@
           }
         ]
       },
-      "probability": 58.3,
+      "probability": 58.7,
       "direction": "上昇",
       "probs": [
         58.3
@@ -64999,7 +65005,10 @@
         }
       ],
       "modelVersion": "2.4.0",
-      "source": "GitHub Actions server-side model"
+      "source": "GitHub Actions server-side model",
+      "baseProbability": 58.3,
+      "intradayAdjustmentPct": 0.4,
+      "intradaySignal": 0.256
     }
   ],
   "macroOutlook": {
@@ -68643,5 +68652,69 @@
     "errors": [],
     "note": "発表予定日は変更される場合があります。Nasdaq掲載情報を取得できない日は「決算なし」と判断しません。"
   },
-  "source": "server-side GitHub Actions market collector"
+  "source": "server-side GitHub Actions market collector",
+  "dailyGeneratedAt": "2026-12-02T06:03:11.939Z",
+  "intradayUpdatedAt": "2026-12-02T06:03:45.914Z",
+  "asiaIntraday": {
+    "date": "2026-12-02",
+    "session": "afternoon",
+    "sessionLabel": "午後 14:00 再開後",
+    "updatedAt": "2026-12-02T06:03:45.914Z",
+    "indices": {
+      "kospi": {
+        "price": 5346.3701171875,
+        "dayChangePct": 1.1692531324627442,
+        "sinceOpenPct": 0.14385880928733386,
+        "sourceTime": "2026-12-02T05:40:00.000Z",
+        "previousClose": 5284.58,
+        "barsSinceOpen": 9,
+        "weight": 0.18
+      },
+      "shanghai": {
+        "price": 3673.453369140625,
+        "dayChangePct": -0.028211557505253282,
+        "sinceOpenPct": 0.2210843698106313,
+        "sourceTime": "2026-12-02T05:48:45.000Z",
+        "previousClose": 3674.49,
+        "barsSinceOpen": 11,
+        "weight": 0.18
+      },
+      "csi300": {
+        "price": 4082.531982421875,
+        "dayChangePct": 0.006471462305213116,
+        "sinceOpenPct": 0.18535012102847137,
+        "sourceTime": "2026-12-02T05:48:45.000Z",
+        "previousClose": 4082.2678,
+        "barsSinceOpen": 11,
+        "weight": 0.34
+      },
+      "hangseng": {
+        "price": 22639.310546875,
+        "dayChangePct": -1.1487418485617296,
+        "sinceOpenPct": 0.4259426568536062,
+        "sourceTime": "2026-12-02T05:48:44.000Z",
+        "previousClose": 22902.4,
+        "barsSinceOpen": 11,
+        "weight": 0.3
+      },
+      "nikkei": {
+        "price": 60623.19140625,
+        "dayChangePct": 0.4429419952663993,
+        "sinceOpenPct": 0.05349024320429052,
+        "sourceTime": "2026-12-02T05:48:35.000Z",
+        "previousClose": 60355.85,
+        "barsSinceOpen": 11,
+        "weight": 0
+      }
+    },
+    "pulsePct": 0.25649161044339586,
+    "forecastAdjustments": {
+      "nikkei": 0.6155798650641501,
+      "topix": 0.40012691229169756,
+      "fang": 0
+    },
+    "validIndexCount": 4,
+    "errors": [],
+    "note": "5分足の開始後変化による暫定補正。"
+  }
 }
