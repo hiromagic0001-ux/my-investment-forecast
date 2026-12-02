@@ -649,7 +649,7 @@ function renderMacroOutlook(m,md){
   const valueLabel=(v>0?"+":"")+(v*100).toFixed(0);
   return '<div class="signal-card '+state+'"><b>'+esc(x.label)+'</b><span>'+esc(x.detail)+'</span><em class="signal-pill '+state+'">'+stateLabel+'｜影響スコア '+valueLabel+'</em></div>';
  }).join('');
- $('macroLimitations').innerHTML='<b>読み方・注意：</b>'+(m.limitations||[]).map(esc).join('／')+'｜プラス・マイナスは市場モデル上の株価への影響方向であり、必ず上昇・下落するという意味ではありません。';
+ $('macroLimitations').innerHTML='';
  $('macroOfficial').innerHTML=(md?.signals||[]).map(x=>{
   const v=Number(x.value)||0,state=v>.12?"positive":v<-.12?"negative":"neutral-card";
   const stateLabel=state==="positive"?"プラス":state==="negative"?"マイナス":"中立";
