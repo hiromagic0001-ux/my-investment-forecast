@@ -4,6 +4,7 @@ const now=new Date(),jst=new Date(now.getTime()+9*60*60*1000),date=jst.toISOStri
 const session=jstMinutes>=630&&jstMinutes<750?"morning":jstMinutes>=840&&jstMinutes<960?"afternoon":null;
 if(!session){console.log("Outside China opening-monitor windows.");process.exit(0);}
 const openClock=session==="morning"?"10:30":"14:00",openAt=Date.parse(date+"T"+openClock+":00+09:00");
+// Use only same-day 5-minute bars; never carry a prior session into today.
 const specs=[["kospi","^KS11",.18],["shanghai","000001.SS",.18],["csi300","000300.SS",.34],["hangseng","^HSI",.30],["nikkei","^N225",0]];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 async function getBars(id,ticker){
