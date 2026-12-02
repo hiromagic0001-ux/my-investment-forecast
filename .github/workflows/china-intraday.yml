@@ -1,0 +1,38 @@
+name: China market intraday monitor
+on:
+  schedule:
+    # JST 10:30-11:55 (UTC 01:30-02:55), weekdays
+    - cron: "30-59/5 1 * * 1-5"
+    - cron: "*/5 2 * * 1-5"
+    # JST 14:00-14:55 (UTC 05:00-05:55), weekdays
+    - cron: "*/5 5 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: china-market-intraday
+  cancel-in-progress: true
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deployment branch
+        uses: actions/checkout@v4
+        with:
+          ref: world-market-jp225-purple-only
+          fetch-depth: 0
+      - name: Validate intraday script
+        run: node --check scripts/china-intraday.mjs
+      - name: Fetch China-session 5-minute bars and update forecast
+        run: node scripts/china-intraday.mjs
+      - name: Save latest intraday snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-snapshot.json
+          if git diff --cached --quiet; then
+            echo "No valid intraday update; keeping the previous snapshot."
+          else
+            git commit -m "Update Asia intraday market monitor"
+            git push origin HEAD:world-market-jp225-purple-only
+          fi
