@@ -1,7 +1,8 @@
 const SEARCHES = [
  {category:"geo",query:'site:x.com (Iran OR Hormuz OR Houthi OR tanker OR airstrike OR ceasefire OR イラン OR ホルムズ)'},
  {category:"oil",query:'site:x.com (WTI OR Brent OR crude OR OPEC OR oil supply OR 原油 OR 石油供給)'},
- {category:"tech",query:'site:x.com (NVIDIA OR semiconductor OR AI data center OR chip OR 半導体 OR エヌビディア)'}
+ {category:"tech",query:'site:x.com (NVIDIA OR semiconductor OR AI data center OR chip OR 半導体 OR エヌビディア OR Jensen Huang OR ジェンセン・ファン)'},
+ {category:"buffett",query:'site:x.com ("Warren Buffett" OR バフェット OR Berkshire Hathaway OR バークシャー) (death OR dies OR passed OR obituary OR 訃報 OR 死去)' }
 ];
 const OFFICIAL=["CENTCOM","USNavy","WhiteHouse","StateDept","EIAgov","IEA","OPECSecretariat","NVIDIA"];
 const MEDIA=["Reuters","ReutersBiz","Bloomberg","business"];
@@ -58,5 +59,5 @@ export async function fetchFreeXSignals(rssNews=[]){
  }
  unique.sort((a,b)=>(b.verifiedForSignal-a.verifiedForSignal)||(b.trustScore-a.trustScore)||Date.parse(b.createdAt)-Date.parse(a.createdAt));
  const authors=new Set(unique.map(p=>p.author).filter(Boolean));
- return {status:errors.length?"partial":"free-indexed",reason:errors.join(" | "),posts:unique.slice(0,30),attention:{posts:unique.length,authors:authors.size,engagement:0,crediblePosts:unique.filter(p=>p.verifiedForSignal).length,coordinationFlags:unique.filter(p=>p.coordinationFlag).length},usage:{maxPosts:30,maxDisplay:30,requests:SEARCHES.length,searchHits:unique.length,estimatedUsd:0,method:"Google News RSSの公開検索インデックス。X公式API不使用。"}};
+ return {generatedAt:new Date().toISOString(),status:errors.length?"partial":"free-indexed",reason:errors.join(" | "),posts:unique.slice(0,30),attention:{posts:unique.length,authors:authors.size,engagement:0,crediblePosts:unique.filter(p=>p.verifiedForSignal).length,coordinationFlags:unique.filter(p=>p.coordinationFlag).length},usage:{maxPosts:30,maxDisplay:30,requests:SEARCHES.length,searchHits:unique.length,estimatedUsd:0,method:"Google News RSSの公開検索インデックス。X公式API不使用。"}};
 }
