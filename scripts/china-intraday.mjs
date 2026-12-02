@@ -11,7 +11,7 @@ async function getBars(id,ticker){
  const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"},signal:AbortSignal.timeout(15000)});
  if(!r.ok)throw Error(id+" Yahoo HTTP "+r.status);
  const result=(await r.json()).chart?.result?.[0];if(!result)throw Error(id+" 5-minute data unavailable");
- const q=result.indicators?.quote?.[0]||{},bars=(result.timestamp||[]).map((t,i)=>({time:t*1000,open:q.open?.[i]??null,close:q.close?.[i]??null})).filter(x=>Number.isFinite(x.close));
+ const q=result.indicators?.quote?.[0]||{},bars=(result.timestamp||[]).map((t,i)=>({time:t*1000,open:q.open?.[i]??null,close:q.close?.[i]??null})).filter(x=>Number.isFinite(x.close)&&new Date(x.time).toLocaleDateString("en-CA",{timeZone:"Asia/Tokyo"})===date);
  if(!bars.length)throw Error(id+" has no bars");
  const last=bars.at(-1),after=bars.filter(x=>x.time>=openAt),first=after[0],meta=result.meta||{};
  const p=Number(meta.chartPreviousClose??meta.previousClose),fallback=Number(snapshot.quotes?.[id]?.price),base=Number.isFinite(p)&&p>0?p:Number.isFinite(fallback)&&fallback>0?fallback:null;
@@ -22,6 +22,7 @@ const settled=await Promise.allSettled(specs.map(async([id,ticker,weight])=>[id,
 const indices={},errors=[];for(const x of settled){if(x.status==="fulfilled")indices[x.value[0]]=x.value[1];else errors.push(String(x.reason?.message||x.reason));}
 const usable=specs.filter(x=>x[0]!=="nikkei").map(([id])=>({weight:indices[id]?.weight,value:indices[id]?.sinceOpenPct})).filter(x=>Number.isFinite(x.value));
 let pulsePct=null,adjustments={nikkei:0,topix:0,fang:0};
+if(usable.length<2){console.log(JSON.stringify({date,session,validIndexCount:usable.length,errors,skipped:"2指数以上の当日5分足が取得できないため、前回の有効データを保持"}));process.exit(0);}
 if(usable.length>=2){
  const total=usable.reduce((s,x)=>s+x.weight,0);pulsePct=usable.reduce((s,x)=>s+x.value*x.weight,0)/total;
  const n=clamp(pulsePct*2.4,-3,3);adjustments={nikkei:n,topix:n*.65,fang:0};
