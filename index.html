@@ -138,7 +138,10 @@ header p{font-size:13px}
 <details class="panel disclosure" id="xSignalPanel"><summary>X速報・信頼性判定</summary><div class="legend">無料の検索インデックス経由の公開投稿。未確認投稿は方向予測に採用しません。</div><div id="xSignals"><div class="empty">X情報を確認しています…</div></div></details>
 
 <details class="panel disclosure" id="yearEndScenarios"><summary>2026年末までの株価シナリオ</summary>
- 
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0">
+  <button id="refreshYearEndScenario" style="background:#26364a;color:#eef4ff;border:1px solid #49617e">年末シナリオを手動更新</button>
+  <span id="yearEndRefreshStatus" class="legend">最新市場データを使って再計算します。</span>
+ </div>
  <div id="yearEndScenarioBody" class="legend">年末シナリオを読み込んでいます…</div>
 </details>
 <details class="panel disclosure" id="usMarketReview"><summary>米国市場の予測検証</summary>
@@ -216,6 +219,45 @@ async function loadYearEndScenarios(){
  }catch(e){$('yearEndScenarioBody').textContent='年末シナリオを読み込めませんでした。';}
 }
 let dailyScoreDetailRecord=null;
+async function runYearEndScenarioRefresh(){
+ const button=$('refreshYearEndScenario'),status=$('yearEndRefreshStatus');button.disabled=true;
+ try{
+  let token=localStorage.getItem('investmentRefreshSession')||'';
+  const healthResponse=await fetch(REFRESH_API+'/health',{cache:'no-store'}),health=await healthResponse.json();
+  if(!healthResponse.ok||!health.ok)throw Error('更新APIに接続できません。');
+  if(health.authRequired&&!token){
+   const pin=window.prompt('更新用の暗証番号を入力してください。認証はこのブラウザで30日間有効です。');
+   if(!pin)throw Error('更新をキャンセルしました。');
+   const login=await fetch(REFRESH_API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin})});
+   const lj=await login.json();if(!login.ok)throw Error(lj.error||'ログインできません');
+   token=lj.token;localStorage.setItem('investmentRefreshSession',token);
+  }
+  const authHeaders=token?{'Authorization':'Bearer '+token}:{};
+  status.textContent='年末シナリオを再計算しています…';
+  const start=await fetch(REFRESH_API+'/api/year-end-refresh',{method:'POST',headers:{...authHeaders,'Content-Type':'application/json'},body:'{}'});
+  const sj=await start.json();
+  if(start.status===401){localStorage.removeItem('investmentRefreshSession');throw Error(sj.error||'再ログインしてください');}
+  if(start.status===409)status.textContent='更新処理はすでに実行中です。完了を確認します…';
+  else if(!start.ok)throw Error(sj.error||'更新を開始できません');
+  let finished=false;
+  for(let i=0;i<90;i++){
+   await new Promise(resolve=>setTimeout(resolve,5000));
+   const response=await fetch(REFRESH_API+'/api/year-end-status',{headers:authHeaders,cache:'no-store'});
+   const state=await response.json();
+   if(response.status===401){localStorage.removeItem('investmentRefreshSession');throw Error(state.error||'再ログインしてください');}
+   if(!response.ok)throw Error(state.error||'更新状況を確認できません');
+   if(state.status==='completed'){
+    if(state.conclusion!=='success')throw Error('再計算に失敗しました。市場データまたは指数価格の取得状況を確認してください。');
+    finished=true;break;
+   }
+   status.textContent='年末シナリオ更新中… '+(state.status==='in_progress'?'最新価格・マクロ環境を再評価':'実行待ち');
+  }
+  if(!finished)throw Error('更新処理が継続中です。しばらくしてから再読込してください。');
+  await loadYearEndScenarios();
+  status.textContent='更新完了｜最新データで再計算しました。';
+ }catch(e){status.textContent='更新できませんでした：'+(e.message||e);console.error(e);}
+ finally{button.disabled=false;}
+}
 function openDailyScoreDetail(index){
  const record=dailyScoreDetailRecord;
  const list=record?(Array.isArray(record.results)&&record.results.length?record.results:(Array.isArray(record.forecasts)?record.forecasts:[])) : [];
@@ -731,7 +773,7 @@ async function runFullRefresh(){
  }catch(e){$('status').textContent='一括更新：'+(e.message||e);console.error(e);}
  finally{button.disabled=false;}
 }
-$('refresh').textContent='一括更新を実行';
+$('refreshYearEndScenario').addEventListener('click',runYearEndScenarioRefresh);\n$('refresh').textContent='一括更新を実行';
 $('refresh').addEventListener('click',runFullRefresh);$('validateForecast').addEventListener('click',loadRemoteHistory);renderValidation();loadRemoteHistory();loadYearEndScenarios();loadUSMarketReview();renderMarketSession(true);update();setInterval(update,300000);
 </script></body></html>
 <!-- deploy-sync: 2026-11-13 risk model update -->
