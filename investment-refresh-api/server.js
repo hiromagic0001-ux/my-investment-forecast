@@ -38,6 +38,10 @@ async function gh(path,method="GET",data){
  if(!r.ok)throw new Error("GitHub API "+r.status+": "+(parsed.message||raw.slice(0,180)));
  return parsed;
 }
+async function latestYearEndRun(){
+ const data=await gh("/repos/"+REPO+"/actions/workflows/year-end-scenarios.yml/runs?branch="+encodeURIComponent(REF)+"&event=workflow_dispatch&per_page=5");
+ return (data.workflow_runs||[]).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))[0]||null;
+}
 async function latestRun(){
  const data=await gh("/repos/"+REPO+"/actions/workflows/"+WORKFLOW+"/runs?branch="+encodeURIComponent(REF)+"&event=workflow_dispatch&per_page=5");
  return (data.workflow_runs||[]).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))[0]||null;
@@ -65,6 +69,20 @@ const server=http.createServer(async(req,res)=>{
   if(req.headers.origin!==ORIGIN)return json(res,403,{error:"Origin not allowed"});
   if(AUTH_REQUIRED&&!validToken(req))return json(res,401,{error:"ログイン期限が切れました。もう一度暗証番号を入力してください（30日間有効）。"});
   if(!GITHUB_TOKEN||GITHUB_TOKEN==="CHANGE_ME")return json(res,503,{error:"GitHub連携設定が未完了です。"});
+  if(pathname==="/api/year-end-refresh"&&req.method==="POST"){
+   try{
+    const current=await gh("/repos/"+REPO+"/actions/workflows/year-end-scenarios.yml/runs?branch="+encodeURIComponent(REF)+"&per_page=10");
+    const active=(current.workflow_runs||[]).find(x=>["queued","in_progress","waiting","requested"].includes(x.status));
+    if(active)return json(res,409,{error:"年末シナリオ更新はすでに実行中です。",runId:active.id});
+    await gh("/repos/"+REPO+"/actions/workflows/year-end-scenarios.yml/dispatches","POST",{ref:REF});
+    return json(res,202,{accepted:true,message:"年末シナリオ更新を開始しました。"});
+   }catch(e){return json(res,502,{error:e.message});}
+  }
+  if(pathname==="/api/year-end-status"&&req.method==="GET"){
+   try{const run=await latestYearEndRun();if(!run)return json(res,200,{status:"not_found"});
+    return json(res,200,{status:run.status,conclusion:run.conclusion,runId:run.id,htmlUrl:run.html_url,createdAt:run.created_at,updatedAt:run.updated_at});
+   }catch(e){return json(res,502,{error:e.message});}
+  }
   if(pathname==="/api/refresh"&&req.method==="POST"){
    if(Date.now()-lastDispatchAt<60*1000)return json(res,429,{error:"更新開始の間隔を1分以上空けてください。"});
    try{
