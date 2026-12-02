@@ -67919,23 +67919,9 @@
     }
   ],
   "xSignals": {
+    "generatedAt": "2026-12-02T06:24:45.668Z",
     "status": "free-indexed",
     "reason": "",
-    "attention": {
-      "posts": 315,
-      "authors": 12,
-      "engagement": 0,
-      "crediblePosts": 0,
-      "coordinationFlags": 115
-    },
-    "usage": {
-      "maxPosts": 30,
-      "maxDisplay": 30,
-      "requests": 4,
-      "searchHits": 315,
-      "estimatedUsd": 0,
-      "method": "Google News RSSの公開検索インデックス。X公式API不使用。"
-    },
     "posts": [
       {
         "id": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5PVFlWbnlyek5HNWNqaE9RUnczdUdJcVhtSVZWZVFTSzRta1dOSmxaZ2E3aEZ1UnV4Q2JCeWxjQ3Bidw?oc=5",
@@ -68627,7 +68613,22 @@
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
       }
-    ]
+    ],
+    "attention": {
+      "posts": 317,
+      "authors": 12,
+      "engagement": 0,
+      "crediblePosts": 0,
+      "coordinationFlags": 115
+    },
+    "usage": {
+      "maxPosts": 30,
+      "maxDisplay": 30,
+      "requests": 4,
+      "searchHits": 317,
+      "estimatedUsd": 0,
+      "method": "Google News RSSの公開検索インデックス。X公式API不使用。"
+    }
   },
   "earningsCalendar": {
     "asOfDate": "2026-12-02",
@@ -68719,5 +68720,8 @@
     "errors": [],
     "note": "5分足の開始後変化による暫定補正。"
   },
-  "source": "server-side GitHub Actions market collector"
+  "source": "server-side GitHub Actions market collector",
+  "xSignalsLastSuccessAt": "2026-12-02T06:24:45.668Z",
+  "xSignalsRefreshError": null,
+  "xSignalsRefreshAttemptAt": "2026-12-02T06:24:44.046Z"
 }
