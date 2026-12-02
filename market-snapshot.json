@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T06:03:45.914Z",
+  "generatedAt": "2026-12-02T06:04:10.591Z",
   "date": "2026-12-02",
   "status": "ok",
   "quotes": {
@@ -64670,7 +64670,7 @@
       "source": "GitHub Actions server-side model",
       "baseProbability": 60.8,
       "intradayAdjustmentPct": 0,
-      "intradaySignal": 0.256
+      "intradaySignal": 0.265
     },
     {
       "id": "nikkei",
@@ -64846,8 +64846,8 @@
       "modelVersion": "2.4.0",
       "source": "GitHub Actions server-side model",
       "baseProbability": 58.2,
-      "intradayAdjustmentPct": 0.62,
-      "intradaySignal": 0.256
+      "intradayAdjustmentPct": 0.64,
+      "intradaySignal": 0.265
     },
     {
       "id": "topix",
@@ -65007,8 +65007,8 @@
       "modelVersion": "2.4.0",
       "source": "GitHub Actions server-side model",
       "baseProbability": 58.3,
-      "intradayAdjustmentPct": 0.4,
-      "intradaySignal": 0.256
+      "intradayAdjustmentPct": 0.41,
+      "intradaySignal": 0.265
     }
   ],
   "macroOutlook": {
@@ -68654,63 +68654,63 @@
   },
   "source": "server-side GitHub Actions market collector",
   "dailyGeneratedAt": "2026-12-02T06:03:11.939Z",
-  "intradayUpdatedAt": "2026-12-02T06:03:45.914Z",
+  "intradayUpdatedAt": "2026-12-02T06:04:10.591Z",
   "asiaIntraday": {
     "date": "2026-12-02",
     "session": "afternoon",
     "sessionLabel": "午後 14:00 再開後",
-    "updatedAt": "2026-12-02T06:03:45.914Z",
+    "updatedAt": "2026-12-02T06:04:10.591Z",
     "indices": {
       "kospi": {
-        "price": 5346.3701171875,
-        "dayChangePct": 1.1692531324627442,
-        "sinceOpenPct": 0.14385880928733386,
+        "price": 5352.490234375,
+        "dayChangePct": 1.2850639856904378,
+        "sinceOpenPct": 0.25849586921533607,
         "sourceTime": "2026-12-02T05:40:00.000Z",
         "previousClose": 5284.58,
         "barsSinceOpen": 9,
         "weight": 0.18
       },
       "shanghai": {
-        "price": 3673.453369140625,
-        "dayChangePct": -0.028211557505253282,
-        "sinceOpenPct": 0.2210843698106313,
-        "sourceTime": "2026-12-02T05:48:45.000Z",
+        "price": 3672.85009765625,
+        "dayChangePct": -0.04462938649308912,
+        "sinceOpenPct": 0.20462560029381738,
+        "sourceTime": "2026-12-02T05:49:10.000Z",
         "previousClose": 3674.49,
         "barsSinceOpen": 11,
         "weight": 0.18
       },
       "csi300": {
-        "price": 4082.531982421875,
-        "dayChangePct": 0.006471462305213116,
-        "sinceOpenPct": 0.18535012102847137,
-        "sourceTime": "2026-12-02T05:48:45.000Z",
+        "price": 4081.755615234375,
+        "dayChangePct": -0.012546574372829244,
+        "sinceOpenPct": 0.16629806734289598,
+        "sourceTime": "2026-12-02T05:49:10.000Z",
         "previousClose": 4082.2678,
         "barsSinceOpen": 11,
         "weight": 0.34
       },
       "hangseng": {
-        "price": 22639.310546875,
-        "dayChangePct": -1.1487418485617296,
-        "sinceOpenPct": 0.4259426568536062,
-        "sourceTime": "2026-12-02T05:48:44.000Z",
+        "price": 22637.279296875,
+        "dayChangePct": -1.1576110063792555,
+        "sinceOpenPct": 0.41693221479091047,
+        "sourceTime": "2026-12-02T05:49:08.000Z",
         "previousClose": 22902.4,
         "barsSinceOpen": 11,
         "weight": 0.3
       },
       "nikkei": {
-        "price": 60623.19140625,
-        "dayChangePct": 0.4429419952663993,
-        "sinceOpenPct": 0.05349024320429052,
-        "sourceTime": "2026-12-02T05:48:35.000Z",
+        "price": 60637.421875,
+        "dayChangePct": 0.4665196082898282,
+        "sinceOpenPct": 0.07697643773161289,
+        "sourceTime": "2026-12-02T05:49:10.000Z",
         "previousClose": 60355.85,
         "barsSinceOpen": 11,
         "weight": 0
       }
     },
-    "pulsePct": 0.25649161044339586,
+    "pulsePct": 0.2649828718455054,
     "forecastAdjustments": {
-      "nikkei": 0.6155798650641501,
-      "topix": 0.40012691229169756,
+      "nikkei": 0.6359588924292129,
+      "topix": 0.4133732800789884,
       "fang": 0
     },
     "validIndexCount": 4,
