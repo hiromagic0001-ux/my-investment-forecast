@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 const file="market-snapshot.json",snapshot=JSON.parse(await fs.readFile(file,"utf8"));
-const now=new Date(),jst=new Date(now.getTime()+9*60*60*1000),date=jst.toISOString().slice(0,10),hour=jst.getUTCHours();
-const session=hour>=10&&hour<12?"morning":hour>=14&&hour<15?"afternoon":null;
+const now=new Date(),jst=new Date(now.getTime()+9*60*60*1000),date=jst.toISOString().slice(0,10),hour=jst.getUTCHours(),minute=jst.getUTCMinutes(),jstMinutes=hour*60+minute;
+const session=jstMinutes>=630&&jstMinutes<750?"morning":jstMinutes>=840&&jstMinutes<960?"afternoon":null;
 if(!session){console.log("Outside China opening-monitor windows.");process.exit(0);}
 const openClock=session==="morning"?"10:30":"14:00",openAt=Date.parse(date+"T"+openClock+":00+09:00");
 const specs=[["kospi","^KS11",.18],["shanghai","000001.SS",.18],["csi300","000300.SS",.34],["hangseng","^HSI",.30],["nikkei","^N225",0]];
