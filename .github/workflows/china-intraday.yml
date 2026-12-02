@@ -12,8 +12,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: china-market-intraday
-  cancel-in-progress: true
+  group: investment-market-snapshot
+  cancel-in-progress: false
 jobs:
   monitor:
     runs-on: ubuntu-latest
