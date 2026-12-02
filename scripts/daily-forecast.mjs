@@ -17,6 +17,8 @@ const indicators = [
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const jstDate=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const dayName=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",weekday:"short"}).format(new Date());
+let previousAsiaIntraday=null;
+try{const previous=JSON.parse(await fs.readFile("market-snapshot.json","utf8"));if(previous.asiaIntraday?.date===jstDate&&Number(previous.asiaIntraday.validIndexCount)>=2)previousAsiaIntraday=previous.asiaIntraday;}catch{}
 // Always publish a fresh, explicit degraded-state heartbeat before external providers run.
 // The completed snapshot below replaces this placeholder when collection succeeds.
 await fs.writeFile("market-snapshot.json",JSON.stringify({
@@ -434,6 +436,10 @@ function buildMacroOutlook(){
  return {generatedAt:new Date().toISOString(),model:"Market Regime v1.0",regime,regimeKey,score:Number(score.toFixed(3)),quality:Number(Math.min(1,used/.92).toFixed(2)),coverage:components.length,components,scenarios,allocation,catalysts,limitations:["市場価格を使った先行シグナルであり、GDP・CPI・PMI・信用スプレッド等の確定マクロ統計を直接代替しません","シナリオ比率は暫定モデル値で、統計的に校正された発生確率ではありません","データ不足時は信頼度を下げ、売買指示ではなく判断材料として表示します"]};
 }
 const liveResults=assets.map(forecast);
+if(previousAsiaIntraday){
+ const adjustments=previousAsiaIntraday.forecastAdjustments||{};
+ for(const f of liveResults){const base=Number(f.probability),adj=Number(adjustments[f.id]||0);f.baseProbability=base;f.intradayAdjustmentPct=Number(adj.toFixed(2));f.probability=Number(clamp(base+adj,28,72).toFixed(1));f.direction=f.probability>=50?"上昇":"下落";f.intradaySignal=Number(previousAsiaIntraday.pulsePct.toFixed(3));}
+}
 const macroOutlook=buildMacroOutlook();
 const marketSnapshot={
  schemaVersion:1,
@@ -447,6 +453,7 @@ const marketSnapshot={
  news:signalNews,
  xSignals:{status:xSignals.status,reason:xSignals.reason,attention:xSignals.attention,usage:xSignals.usage,posts:xSignals.posts},
  earningsCalendar,
+ asiaIntraday:previousAsiaIntraday,
  source:"server-side GitHub Actions market collector"
 };
 await fs.writeFile("market-snapshot.json",JSON.stringify(marketSnapshot,null,2)+"\n");
