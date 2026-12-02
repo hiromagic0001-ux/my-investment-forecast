@@ -28,9 +28,9 @@
 .signal-pill.positive{background:#123c32;color:#54e0ad}.signal-pill.negative{background:#481d26;color:#ff777d}
 .signal-pill.caution-card{background:#493b17;color:#ffdc78}.signal-pill.neutral-card{background:#293545;color:#c0cad7}
 .macro-dashboard h4{font-size:13px;color:#dce5f1;margin:14px 0 7px}
-.macro-bar{height:5px;border-radius:8px;background:#253246;overflow:hidden;margin-top:7px}
+.macro-bar{display:block;width:100%;max-width:100%;height:5px;box-sizing:border-box;border-radius:8px;background:#253246;overflow:hidden;margin-top:7px}.macro-bar i{display:block;max-width:100%;height:100%;box-sizing:border-box;border-radius:8px}#macroScenario{grid-template-columns:repeat(3,minmax(0,1fr))}
 .macro-bar i{display:block;height:100%;border-radius:8px}
-@media(max-width:720px){.macro-direction{font-size:20px}.macro-hero{padding:11px}.macro-count b{font-size:17px}.signal-card{padding:9px}.signal-card b{font-size:11px}.signal-card span{font-size:10px}}
+@media(max-width:720px){#macroScenario{grid-template-columns:minmax(0,1fr)}.macro-direction{font-size:20px}.macro-hero{padding:11px}.macro-count b{font-size:17px}.signal-card{padding:9px}.signal-card b{font-size:11px}.signal-card span{font-size:10px}}
 
 @media(max-width:720px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.card,.panel{padding:9px}.card h2{font-size:11px}.price{font-size:17px;margin:7px 0 2px}.change{font-size:9px}.probrow{grid-template-columns:1fr;gap:4px;margin-top:8px}.prob{padding:5px 3px}.prob b{font-size:14px}.prob small{font-size:8px}.confidence{font-size:9px}.card-detail>summary{font-size:9px}.factorgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{align-items:flex-start}}
 
