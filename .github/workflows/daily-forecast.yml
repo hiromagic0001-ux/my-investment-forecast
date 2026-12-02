@@ -6,6 +6,10 @@ on:
       - forecast-history.json
       - market-snapshot.json
       - market-signals.json
+      - scripts/free-x-signals.mjs
+      - scripts/refresh-x-signals.mjs
+      - .github/workflows/x-news-refresh.yml
+      - .github/workflows/daily-forecast.yml
       - earnings-calendar.json
   schedule:
     # 07:00 JST Monday-Friday = 22:00 UTC Sunday-Thursday
