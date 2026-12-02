@@ -773,7 +773,8 @@ async function runFullRefresh(){
  }catch(e){$('status').textContent='一括更新：'+(e.message||e);console.error(e);}
  finally{button.disabled=false;}
 }
-$('yearEndScenarios').addEventListener('toggle',()=>{if($('yearEndScenarios').open)runYearEndScenarioRefresh();});\n$('refresh').textContent='一括更新を実行';
+$('yearEndScenarios').addEventListener('toggle',()=>{if($('yearEndScenarios').open)runYearEndScenarioRefresh();});
+$('refresh').textContent='一括更新を実行';
 $('refresh').addEventListener('click',runFullRefresh);$('validateForecast').addEventListener('click',loadRemoteHistory);renderValidation();loadRemoteHistory();loadYearEndScenarios();loadUSMarketReview();renderMarketSession(true);update();setInterval(update,300000);
 </script></body></html>
 <!-- deploy-sync: 2026-11-13 risk model update -->
