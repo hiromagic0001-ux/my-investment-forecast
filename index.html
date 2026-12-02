@@ -113,21 +113,21 @@ header p{font-size:13px}
 <header><h1>AI INVESTMENT FORECAST</h1><p>世界経済の変化を先読みし、資産配分の判断材料を提供</p></header>
 <div style="max-width:1000px;margin:0 auto 12px"><a href="./buy-watch.html" style="display:block;text-align:center;padding:13px;border:1px solid #9a7be8;border-radius:10px;background:#211a38;color:#e8d9ff;text-decoration:none;font-weight:800">📈 指定銘柄｜株価・チャート・買い水準を監視</a></div>
 <div class="bar"><span id="status">市場データを確認しています…</span><button id="refresh">一括更新を実行</button></div>
-<section class="panel macro-dashboard" id="macroOutlook">
-<h3>世界経済の先行シグナル｜投資判断ダッシュボード</h3>
-<p class="macro-guide">色の意味：<b class="good">グリーン＝株価にプラス</b> ／ <b class="bad">レッド＝株価にマイナス</b> ／ <b class="caution">イエロー＝注意</b> ／ <b class="neutral">グレー＝中立</b></p>
-<div id="macroRegime" class="empty">サーバーのマクロ分析を読み込んでいます…</div>
-<details class="disclosure macro-fold"><summary><b>シナリオの見通し</b></summary><div id="macroScenario" class="factorgrid"></div></details>
-<details class="disclosure macro-fold"><summary><b>資産別の影響</b></summary><div id="macroAllocation" class="factorgrid" style="margin-top:8px"></div></details>
-<details class="disclosure macro-fold"><summary><b>各指標の方向（株価への影響）</b></summary><div id="macroDrivers" class="factorgrid" style="margin-top:8px"></div></details>
-<details class="disclosure macro-fold"><summary><b>公式マクロ統計（FRED・OECD）</b></summary><div id="macroOfficial" class="factorgrid"></div></details>
-<div id="macroLimitations" class="legend"></div></section>
 <div class="forecast-heading" id="marketSessionHeading"><b id="marketSessionTitle">日本市場｜翌営業日の予測</b><span id="marketSessionNote">市場時間に合わせて日本市場・米国市場を自動切替</span></div>
 <div class="cards" id="forecasts">
 <article class="card forecast-loading"><h2>NYSE FANG+（参考）</h2><div class="price">予測を計算中</div><div class="change">市場価格・ニュースを取得しています</div><div class="probrow"><div class="prob"><small>翌営業日</small><b>—</b></div></div></article>
 <article class="card forecast-loading"><h2>日経225</h2><div class="price">予測を計算中</div><div class="change">市場価格・ニュースを取得しています</div><div class="probrow"><div class="prob"><small>翌営業日</small><b>—</b></div></div></article>
 <article class="card forecast-loading"><h2>TOPIX（1306連動ETF参考）</h2><div class="price">予測を計算中</div><div class="change">市場価格・ニュースを取得しています</div><div class="probrow"><div class="prob"><small>翌営業日</small><b>—</b></div></div></article>
 </div>
+<details class="panel disclosure macro-dashboard macro-fold" id="macroOutlook"><summary><b>世界経済の先行シグナル｜投資判断ダッシュボード</b></summary>
+
+<p class="macro-guide">色の意味：<b class="good">グリーン＝株価にプラス</b> ／ <b class="bad">レッド＝株価にマイナス</b> ／ <b class="caution">イエロー＝注意</b> ／ <b class="neutral">グレー＝中立</b></p>
+<div id="macroRegime" class="empty">サーバーのマクロ分析を読み込んでいます…</div>
+<details class="disclosure macro-fold"><summary><b>シナリオの見通し</b></summary><div id="macroScenario" class="factorgrid"></div></details>
+<details class="disclosure macro-fold"><summary><b>資産別の影響</b></summary><div id="macroAllocation" class="factorgrid" style="margin-top:8px"></div></details>
+<details class="disclosure macro-fold"><summary><b>各指標の方向（株価への影響）</b></summary><div id="macroDrivers" class="factorgrid" style="margin-top:8px"></div></details>
+<details class="disclosure macro-fold"><summary><b>公式マクロ統計（FRED・OECD）</b></summary><div id="macroOfficial" class="factorgrid"></div></details>
+<div id="macroLimitations" class="legend"></div></details>
 <details class="panel disclosure daily-scoreboard" id="dailyScoreboard"><summary><b>本日の予想・検証結果</b><span id="dailyScoreDate">記録を読み込み中</span></summary><div class="legend">各指数のカードをタップすると予想・実績の詳細を確認できます。</div><div id="dailyScoreBody" class="daily-score-grid"><div class="empty">予測記録を読み込んでいます…</div></div><div class="legend">予想は保存時点の数値を固定。実績は基準日より後の確定終値を取得した場合のみ表示します。</div></details><div id="priceForecastModal" class="forecast-modal" aria-hidden="true"><div class="forecast-modal-backdrop" data-close-forecast="1"></div><section class="forecast-dialog" role="dialog" aria-modal="true"><button type="button" class="forecast-close" id="closeForecastModal">×</button><div id="forecastModalContent"></div></section></div>
 <details class="panel disclosure" id="riskBrief"><summary>最重要リスク・市場全体の状況</summary><div id="riskBriefBody" class="legend">最新の指数価格とニュースを取得して評価します。</div></details>
 <details class="panel disclosure" id="asiaSessionPanel"><summary>アジア市場の場中監視｜中国市場開始後の影響</summary><div id="asiaSessionBody" class="legend">中国市場の5分足を待っています。午前10:30・午後14:00（日本時間）の開始後を監視します。</div></details>
