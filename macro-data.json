@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "FRED public data export (one request per series) + OECD Key Short-Term Economic Indicators",
-  "generatedAt": "2026-12-02T06:21:38.431Z",
+  "generatedAt": "2026-12-02T18:03:59.883Z",
   "status": "ok",
   "seriesCount": 15,
   "signalCount": 13,
@@ -65,20 +65,20 @@
     {
       "id": "macro_hy",
       "label": "ハイイールド債信用スプレッド",
-      "value": 0.3,
-      "detail": "スプレッド 3.60%",
+      "value": 0.33000000000000007,
+      "detail": "スプレッド 3.51%",
       "source": "FRED",
       "seriesId": "BAMLH0A0HYM2",
-      "observationDate": "2026-11-30"
+      "observationDate": "2026-12-01"
     },
     {
       "id": "macro_nfci",
       "label": "米国金融環境指数",
-      "value": 0.6342857142857143,
-      "detail": "指数 -0.444",
+      "value": 0.5814285714285714,
+      "detail": "指数 -0.407",
       "source": "FRED",
       "seriesId": "NFCI",
-      "observationDate": "2026-11-20"
+      "observationDate": "2026-11-27"
     },
     {
       "id": "macro_10y",
@@ -223,8 +223,8 @@
       "frequency": "daily",
       "category": "credit",
       "latest": {
-        "date": "2026-11-30",
-        "value": 3.6
+        "date": "2026-12-01",
+        "value": 3.51
       }
     },
     {
@@ -233,8 +233,8 @@
       "frequency": "weekly",
       "category": "credit",
       "latest": {
-        "date": "2026-11-20",
-        "value": -0.444
+        "date": "2026-11-27",
+        "value": -0.407
       }
     },
     {

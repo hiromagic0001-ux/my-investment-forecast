@@ -1,6 +1,6 @@
 {
   "asOfDate": "2026-12-02",
-  "generatedAt": "2026-12-02T12:23:28.891Z",
+  "generatedAt": "2026-12-02T18:04:17.824Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
@@ -13,7 +13,7 @@
       "symbol": "CRM",
       "name": "Salesforce, Inc.",
       "reportTime": "time-after-hours",
-      "marketCap": 159299879000,
+      "marketCap": 160065274000,
       "epsForecast": 2.41,
       "actualEPS": null,
       "surprise": null,
