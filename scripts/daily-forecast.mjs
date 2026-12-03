@@ -437,7 +437,7 @@ function buildMacroOutlook(){
  const catalysts=signalNews.filter(n=>Math.abs(Number(n.score||0))>=.3).slice(0,5).map(n=>({title:n.title,category:n.category,score:n.score,link:n.link}));
  return {generatedAt:new Date().toISOString(),model:"Market Regime v1.0",regime,regimeKey,score:Number(score.toFixed(3)),quality:Number(Math.min(1,used/.92).toFixed(2)),coverage:components.length,components,scenarios,allocation,catalysts,limitations:["市場価格を使った先行シグナルであり、GDP・CPI・PMI・信用スプレッド等の確定マクロ統計を直接代替しません","シナリオ比率は暫定モデル値で、統計的に校正された発生確率ではありません","データ不足時は信頼度を下げ、売買指示ではなく判断材料として表示します"]};
 }
-const liveResults=assets.map(forecast);
+const liveResults=assets.map(forecast).filter(f=>f&&typeof f==='object'&&typeof f.id==='string');
 if(previousAsiaIntraday){
  const adjustments=previousAsiaIntraday.forecastAdjustments||{};
  for(const f of liveResults){const base=Number(f.probability),adj=Number(adjustments[f.id]||0);f.baseProbability=base;f.intradayAdjustmentPct=Number(adj.toFixed(2));f.probability=Number(clamp(base+adj,28,72).toFixed(1));f.direction=f.probability>=50?"上昇":"下落";f.intradaySignal=Number(previousAsiaIntraday.pulsePct.toFixed(3));}
