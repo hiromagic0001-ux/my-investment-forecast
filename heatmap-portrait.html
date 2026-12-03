@@ -77,7 +77,7 @@ const HOLDINGS=new Set(["1343","1414","1514","1605","1928","2003","2124","2914",
 const PORTFOLIO_CODES=new Set(["9986","2659","3333","9989","4097","4206","4958","8725","6785","7723","2169","9757","4641","3817","3901","4674","6345","9381","5982"]);
 const tiles=document.getElementById('tiles');
 const statusEl=document.getElementById('status');
-const nf=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1});
+const nf=new Intl.NumberFormat('ja-JP',{minimumFractionDigits:2,maximumFractionDigits:2});
 const priceFmt=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:2});
 const els=new Map();
 for(const s of STOCKS){
