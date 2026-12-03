@@ -104,6 +104,7 @@ function setQuote(s,q){
  price.textContent='¥'+priceFmt.format(q.price);
  const sign=q.pct>0?'+':q.pct<0?'−':'';
  change.textContent=sign+nf.format(Math.abs(q.pct))+'%';
+ el.title='株価時刻：'+(q.asOf?new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(q.asOf*1000)):'不明')+'\n前日終値：¥'+priceFmt.format(q.previousClose);
  if(q.pct>0.015){
   const strength=Math.min(1,Math.max(0,(q.pct-0.015)/4.985));
   const base=mixColor('#174d39','#20e68a',strength);
@@ -124,31 +125,23 @@ function setQuote(s,q){
 }
 async function getQuote(s){
  const ticker=encodeURIComponent(s.code+'.T');
- const url='https://query1.finance.yahoo.com/v8/finance/chart/'+ticker+'?range=5d&interval=1d&events=div%2Csplits';
+ const url='https://query1.finance.yahoo.com/v8/finance/chart/'+ticker+'?range=1d&interval=1m&events=div%2Csplits&_='+Date.now();
  const res=await fetch('https://proxy.cors.dev/'+url,{cache:'no-store',credentials:'omit'});
  if(!res.ok)throw new Error('HTTP '+res.status);
  const json=await res.json();
  const r=json?.chart?.result?.[0]; if(!r)throw new Error('No data');
  const meta=r.meta||{};
  const q=r.indicators?.quote?.[0]||{};
- const timestamps=Array.isArray(r.timestamp)?r.timestamp:[];
- const rawCloses=Array.isArray(q.close)?q.close:[];
- const bars=timestamps.map((time,i)=>({time,close:rawCloses[i]}))
-  .filter(x=>Number.isFinite(x.time)&&Number.isFinite(x.close)&&x.close>0);
- const price=Number.isFinite(meta.regularMarketPrice)?meta.regularMarketPrice:bars.at(-1)?.close;
+ const closes=Array.isArray(q.close)?q.close:[];
+ const intraday=closes.filter(v=>Number.isFinite(v)&&v>0);
+ const price=Number.isFinite(meta.regularMarketPrice)&&meta.regularMarketPrice>0?meta.regularMarketPrice:intraday.at(-1);
+ const prev=Number.isFinite(meta.chartPreviousClose)&&meta.chartPreviousClose>0?meta.chartPreviousClose:meta.previousClose;
  if(!Number.isFinite(price)||price<=0)throw new Error('No valid market price');
+ if(!Number.isFinite(prev)||prev<=0)throw new Error('No authoritative previous close');
  if(!Number.isFinite(meta.regularMarketTime))throw new Error('No market timestamp');
- if(bars.length<2)throw new Error('Not enough daily closes');
- const tokyoDate=seconds=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(seconds*1000));
- const latestBar=bars.at(-1);
- const marketDate=tokyoDate(meta.regularMarketTime);
- const latestBarDate=tokyoDate(latestBar.time);
- const prevBar=latestBarDate===marketDate?bars.at(-2):latestBar;
- const prev=prevBar?.close;
- if(!Number.isFinite(prev)||prev<=0)throw new Error('No verified previous-session close');
  const pct=(price-prev)/prev*100;
  if(!Number.isFinite(pct))throw new Error('Invalid percentage change');
- return {price,previousClose:prev,pct};
+ return {price,previousClose:prev,pct,asOf:meta.regularMarketTime};
 }
 async function load(){
  const button=document.getElementById('refresh');button.disabled=true;
