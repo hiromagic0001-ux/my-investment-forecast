@@ -1,11 +1,11 @@
 {
-  "asOfDate": "2026-12-02",
-  "generatedAt": "2026-12-03T01:28:37.322Z",
+  "asOfDate": "2026-12-03",
+  "generatedAt": "2026-12-03T07:57:59.016Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
-    "from": "2026-11-30",
-    "to": "2026-12-08"
+    "from": "2026-12-01",
+    "to": "2026-12-09"
   },
   "events": [
     {
@@ -15,12 +15,26 @@
       "reportTime": "time-after-hours",
       "marketCap": 160065274000,
       "epsForecast": 2.41,
-      "actualEPS": null,
+      "actualEPS": 2.66,
       "surprise": null,
       "estimateCount": 13,
       "fiscalQuarter": "Oct/2026",
       "source": "Nasdaq earnings calendar",
       "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/crm/earnings"
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "reportTime": "time-after-hours",
+      "marketCap": 1631913120000,
+      "epsForecast": 3.45,
+      "actualEPS": null,
+      "surprise": null,
+      "estimateCount": 10,
+      "fiscalQuarter": "Oct/2026",
+      "source": "Nasdaq earnings calendar",
+      "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/avgo/earnings"
     }
   ],
   "errors": [],
