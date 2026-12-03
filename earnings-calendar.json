@@ -1,6 +1,6 @@
 {
   "asOfDate": "2026-12-03",
-  "generatedAt": "2026-12-03T09:23:27.416Z",
+  "generatedAt": "2026-12-03T22:02:53.180Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
@@ -12,22 +12,30 @@
       "date": "2026-12-02",
       "symbol": "CRM",
       "name": "Salesforce, Inc.",
-      "reportTime": "time-after-hours",
-      "marketCap": 160065274000,
+      "reportTime": "time-not-supplied",
+      "marketCap": 158320509000,
       "epsForecast": 2.41,
-      "actualEPS": 2.66,
-      "surprise": null,
+      "actualEPS": 3.08,
+      "surprise": 27.8,
       "estimateCount": 13,
       "fiscalQuarter": "Oct/2026",
       "source": "Nasdaq earnings calendar",
-      "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/crm/earnings"
+      "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/crm/earnings",
+      "reaction": {
+        "responseDate": "2026-12-02",
+        "stockPct": -1.0900356399296207,
+        "marketPct": -0.4477451139291655,
+        "excessPct": -0.6422905260004552,
+        "surprisePct": 27.800829875518662,
+        "label": "EPS上振れでも指数比で売られた"
+      }
     },
     {
       "date": "2026-12-09",
       "symbol": "AVGO",
       "name": "Broadcom Inc.",
       "reportTime": "time-after-hours",
-      "marketCap": 1631913120000,
+      "marketCap": 1624752650000,
       "epsForecast": 3.45,
       "actualEPS": null,
       "surprise": null,

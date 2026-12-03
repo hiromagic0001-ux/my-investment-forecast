@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "FRED public data export (one request per series) + OECD Key Short-Term Economic Indicators",
-  "generatedAt": "2026-12-02T18:03:59.883Z",
+  "generatedAt": "2026-12-03T22:02:33.794Z",
   "status": "ok",
   "seriesCount": 15,
   "signalCount": 13,
@@ -29,11 +29,11 @@
     {
       "id": "macro_claims",
       "label": "新規失業保険申請の4週変化",
-      "value": 0.20512820512820515,
-      "detail": "4週 -3.1%",
+      "value": 0.3490401396160562,
+      "detail": "4週 -5.2%",
       "source": "FRED",
       "seriesId": "ICSA",
-      "observationDate": "2026-11-21"
+      "observationDate": "2026-11-28"
     },
     {
       "id": "macro_indpro",
@@ -56,20 +56,20 @@
     {
       "id": "macro_curve",
       "label": "米国イールドカーブ",
-      "value": 0.12666666666666668,
-      "detail": "10年-2年 0.19pt",
+      "value": 0.13999999999999999,
+      "detail": "10年-2年 0.21pt",
       "source": "FRED",
       "seriesId": "T10Y2Y",
-      "observationDate": "2026-11-30"
+      "observationDate": "2026-12-02"
     },
     {
       "id": "macro_hy",
       "label": "ハイイールド債信用スプレッド",
-      "value": 0.33000000000000007,
-      "detail": "スプレッド 3.51%",
+      "value": 0.34,
+      "detail": "スプレッド 3.48%",
       "source": "FRED",
       "seriesId": "BAMLH0A0HYM2",
-      "observationDate": "2026-12-01"
+      "observationDate": "2026-12-02"
     },
     {
       "id": "macro_nfci",
@@ -83,11 +83,11 @@
     {
       "id": "macro_10y",
       "label": "米国10年金利の約3か月変化",
-      "value": -0.1166666666666664,
-      "detail": "約3か月 +0.14pt",
+      "value": -0.2416666666666667,
+      "detail": "約3か月 +0.29pt",
       "source": "FRED",
       "seriesId": "DGS10",
-      "observationDate": "2026-11-30"
+      "observationDate": "2026-12-02"
     },
     {
       "id": "macro_cli_JPN",
@@ -173,8 +173,8 @@
       "frequency": "weekly",
       "category": "labor",
       "latest": {
-        "date": "2026-11-21",
-        "value": 189000
+        "date": "2026-11-28",
+        "value": 181000
       }
     },
     {
@@ -203,8 +203,8 @@
       "frequency": "daily",
       "category": "rates",
       "latest": {
-        "date": "2026-11-30",
-        "value": 0.19
+        "date": "2026-12-02",
+        "value": 0.21
       }
     },
     {
@@ -213,8 +213,8 @@
       "frequency": "daily",
       "category": "rates",
       "latest": {
-        "date": "2026-11-30",
-        "value": 4.93
+        "date": "2026-12-02",
+        "value": 5.07
       }
     },
     {
@@ -223,8 +223,8 @@
       "frequency": "daily",
       "category": "credit",
       "latest": {
-        "date": "2026-12-01",
-        "value": 3.51
+        "date": "2026-12-02",
+        "value": 3.48
       }
     },
     {
