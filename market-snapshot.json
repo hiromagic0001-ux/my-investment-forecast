@@ -70936,23 +70936,9 @@
     }
   ],
   "xSignals": {
+    "generatedAt": "2026-12-03T09:08:05.889Z",
     "status": "free-indexed",
     "reason": "",
-    "attention": {
-      "posts": 326,
-      "authors": 18,
-      "engagement": 0,
-      "crediblePosts": 1,
-      "coordinationFlags": 113
-    },
-    "usage": {
-      "maxPosts": 30,
-      "maxDisplay": 30,
-      "requests": 4,
-      "searchHits": 326,
-      "estimatedUsd": 0,
-      "method": "Google News RSSの公開検索インデックス。X公式API不使用。"
-    },
     "posts": [
       {
         "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1qSjFRNnNIeGg1UUNlQXJIYUhHY3BjR1pGRDlfUTQxcDc5azJTMEZQQUpBWU1HRHFnTXd6LTVVNEVZZnNhbGlJUFNvdnpnOW1hVlpxeXFURWx2NmlTdGc5YnVITEp1dw?oc=5",
@@ -71154,29 +71140,6 @@
         "engagement": 0,
         "independentPosts": 0,
         "copyClusterPosts": 2,
-        "coordinationFlag": false,
-        "verifiedForSignal": false,
-        "confidence": "検索掲載のみ・未確認",
-        "trustScore": 0.35,
-        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
-        "rssCorroborated": false
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE43SjNodnVENjdrd1Y3VTI3YWMwRWswR2lCdWtuLVVFcnljenFIYTgzR042LVF5ajVxNGlhSlhrTC12Q0J0WDRiSlo4OFpMMVFfcjM2ZUhXNTZ6LWFa?oc=5",
-        "title": "バフェットが遺した投資の知恵…年率19.7％、市場を圧倒した「投資の神様」はなぜ、インデックスを勧めたのか 【オルカン思考の先へ】《代田 秀雄》 @hideoshirota81 12月2日の朝、ウォーレン・バフェット氏の訃報に接しました。バークシャー・ハザウェイの発表によると、米国時間 - X",
-        "author": "hideoshirota81",
-        "createdAt": "Thu, 03 Dec 2026 04:10:41 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE43SjNodnVENjdrd1Y3VTI3YWMwRWswR2lCdWtuLVVFcnljenFIYTgzR042LVF5ajVxNGlhSlhrTC12Q0J0WDRiSlo4OFpMMVFfcjM2ZUhXNTZ6LWFa?oc=5",
-        "category": "buffett",
-        "sourceClass": "X関連検索結果・投稿者未確認",
-        "sourceScore": 0.35,
-        "officialUrl": false,
-        "trustedUrl": false,
-        "impactScore": 0,
-        "eventType": "半導体・AI関連",
-        "engagement": 0,
-        "independentPosts": 0,
-        "copyClusterPosts": 0,
         "coordinationFlag": false,
         "verifiedForSignal": false,
         "confidence": "検索掲載のみ・未確認",
@@ -71613,7 +71576,7 @@
         "eventType": "半導体・AI関連",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 1,
+        "copyClusterPosts": 0,
         "coordinationFlag": false,
         "verifiedForSignal": false,
         "confidence": "検索掲載のみ・未確認",
@@ -71643,8 +71606,46 @@
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9PanNhOXUxcFo3NDdzVW82QWNIcmFicXlvVFU4WFZtYU80dmlOT0ZrYWQ0ZkpuQUNjTkcxSDZnaXlibFdPSDZuRzFMbXVra1hKMVNVRTIyMTE1Z3YyYm56NlJ3?oc=5",
+        "title": "自身の死が株価に与える影響についてバフェットが2017年に語っていた予測とは逆の結果となった。 →バークシャーの株価が時間外取引で下落、バフェット死去を受け https://t.co/74Az4ctcAC - X",
+        "author": "X",
+        "createdAt": "Thu, 03 Dec 2026 00:00:39 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9PanNhOXUxcFo3NDdzVW82QWNIcmFicXlvVFU4WFZtYU80dmlOT0ZrYWQ0ZkpuQUNjTkcxSDZnaXlibFdPSDZuRzFMbXVra1hKMVNVRTIyMTE1Z3YyYm56NlJ3?oc=5",
+        "category": "buffett",
+        "sourceClass": "X関連検索結果・投稿者未確認",
+        "sourceScore": 0.35,
+        "officialUrl": false,
+        "trustedUrl": false,
+        "impactScore": 0,
+        "eventType": "半導体・AI関連",
+        "engagement": 0,
+        "independentPosts": 0,
+        "copyClusterPosts": 0,
+        "coordinationFlag": false,
+        "verifiedForSignal": false,
+        "confidence": "検索掲載のみ・未確認",
+        "trustScore": 0.35,
+        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
+        "rssCorroborated": false
       }
-    ]
+    ],
+    "attention": {
+      "posts": 324,
+      "authors": 16,
+      "engagement": 0,
+      "crediblePosts": 1,
+      "coordinationFlags": 109
+    },
+    "usage": {
+      "maxPosts": 30,
+      "maxDisplay": 30,
+      "requests": 4,
+      "searchHits": 324,
+      "estimatedUsd": 0,
+      "method": "Google News RSSの公開検索インデックス。X公式API不使用。"
+    }
   },
   "earningsCalendar": {
     "asOfDate": "2026-12-03",
@@ -71689,5 +71690,8 @@
     "note": "発表予定日は変更される場合があります。Nasdaq掲載情報を取得できない日は「決算なし」と判断しません。"
   },
   "asiaIntraday": null,
-  "source": "server-side GitHub Actions market collector"
+  "source": "server-side GitHub Actions market collector",
+  "xSignalsLastSuccessAt": "2026-12-03T09:08:05.889Z",
+  "xSignalsRefreshError": null,
+  "xSignalsRefreshAttemptAt": "2026-12-03T09:08:03.979Z"
 }
