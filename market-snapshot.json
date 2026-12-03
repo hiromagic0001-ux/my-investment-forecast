@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T08:51:17.568Z",
+  "generatedAt": "2026-12-03T08:54:12.787Z",
   "date": "2026-12-03",
   "status": "ok",
   "quotes": {
@@ -22399,22 +22399,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "fx": {
-      "price": 160.61199951171875,
-      "day": -0.06098388280384448,
-      "week": 0.8774319040044221,
-      "month": 1.3523184031773772,
-      "vol": 5.108900591693246,
-      "avg60": 158.05720011393228,
+      "price": 160.66200256347656,
+      "day": -0.029870044418633945,
+      "week": 0.9088378977285982,
+      "month": 1.3838722424813765,
+      "vol": 5.10541106672451,
+      "avg60": 158.05803349812825,
       "technical": {
-        "sma5": 159.9550018310547,
-        "sma25": 159.05583923339844,
-        "sma75": 157.99877360026042,
-        "sma200": 159.06532524108886,
-        "bbMiddle": 159.30869979858397,
-        "bbUpper": 160.82311992844464,
-        "bbLower": 157.7942796687233,
-        "bbPercentB": 0.9302966156606376,
-        "bbWidth": 1.9012397085348989,
+        "sma5": 159.96500244140626,
+        "sma25": 159.05783935546876,
+        "sma75": 157.9994403076172,
+        "sma200": 159.06557525634764,
+        "bbMiddle": 159.3111999511719,
+        "bbUpper": 160.83435817437692,
+        "bbLower": 157.78804172796686,
+        "bbPercentB": 0.9434216326726441,
+        "bbWidth": 1.912179713255403,
         "bbWidthPercentile": 0.45,
         "squeeze": false,
         "bbState": "上限寄り",
@@ -25308,36 +25308,36 @@
         },
         {
           "dateISO": "2026-12-03",
-          "price": 160.61199951171875,
-          "sma5": 159.9550018310547,
-          "sma25": 159.05583923339844,
-          "sma75": 157.99877360026042,
-          "sma200": 159.06532524108886,
-          "bbMiddle": 159.30869979858397,
-          "bbUpper": 160.82311992844464,
-          "bbLower": 157.7942796687233
+          "price": 160.66200256347656,
+          "sma5": 159.96500244140626,
+          "sma25": 159.05783935546876,
+          "sma75": 157.9994403076172,
+          "sma200": 159.06557525634764,
+          "bbMiddle": 159.3111999511719,
+          "bbUpper": 160.83435817437692,
+          "bbLower": 157.78804172796686
         }
       ],
       "dateISO": "2026-12-03",
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "dxy": {
-      "price": 105.0250015258789,
-      "day": 0.17646432129969636,
-      "week": 1.307035189414596,
-      "month": 3.0970832376881807,
-      "vol": 6.014354850310022,
-      "avg60": 102.1215835571289,
+      "price": 104.99600219726562,
+      "day": 0.14880376270922646,
+      "week": 1.27906245947782,
+      "month": 3.0686162426637242,
+      "vol": 6.00494608717003,
+      "avg60": 102.12110023498535,
       "technical": {
-        "sma5": 104.59700012207031,
-        "sma25": 103.18660064697265,
-        "sma75": 101.52273345947266,
-        "sma200": 100.29877521514892,
-        "bbMiddle": 103.53075065612794,
-        "bbUpper": 105.45800634963874,
-        "bbLower": 101.60349496261713,
-        "bbPercentB": 0.8876628500261313,
-        "bbWidth": 3.723059441367487,
+        "sma5": 104.59120025634766,
+        "sma25": 103.18544067382813,
+        "sma75": 101.5223468017578,
+        "sma200": 100.29863021850586,
+        "bbMiddle": 103.52930068969727,
+        "bbUpper": 105.45209588991234,
+        "bbLower": 101.60650548948219,
+        "bbPercentB": 0.8813982652453832,
+        "bbWidth": 3.7144947129086994,
         "bbWidthPercentile": 0.8666666666666667,
         "squeeze": false,
         "bbState": "上限寄り",
@@ -28143,14 +28143,14 @@
         },
         {
           "dateISO": "2026-12-03",
-          "price": 105.0250015258789,
-          "sma5": 104.59700012207031,
-          "sma25": 103.18660064697265,
-          "sma75": 101.52273345947266,
-          "sma200": 100.29877521514892,
-          "bbMiddle": 103.53075065612794,
-          "bbUpper": 105.45800634963874,
-          "bbLower": 101.60349496261713
+          "price": 104.99600219726562,
+          "sma5": 104.59120025634766,
+          "sma25": 103.18544067382813,
+          "sma75": 101.5223468017578,
+          "sma200": 100.29863021850586,
+          "bbMiddle": 103.52930068969727,
+          "bbUpper": 105.45209588991234,
+          "bbLower": 101.60650548948219
         }
       ],
       "dateISO": "2026-12-03",
@@ -30981,22 +30981,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "oil": {
-      "price": 86.37000274658203,
-      "day": -0.71272000507282,
-      "week": 3.2146300568785646,
-      "month": -10.11551041913794,
-      "vol": 37.682643455361365,
-      "avg60": 93.01883379618327,
+      "price": 86.48999786376953,
+      "day": -0.574778724311531,
+      "week": 3.358027662937224,
+      "month": -9.99063257361743,
+      "vol": 37.65264935412208,
+      "avg60": 93.02083371480306,
       "technical": {
-        "sma5": 85.05000152587891,
-        "sma25": 87.92760040283203,
-        "sma75": 91.96306732177734,
-        "sma200": 89.1002501296997,
-        "bbMiddle": 85.57000045776367,
-        "bbUpper": 91.08948089244385,
-        "bbLower": 80.0505200230835,
-        "bbPercentB": 0.5724707966887392,
-        "bbWidth": 12.900503459514473,
+        "sma5": 85.07400054931641,
+        "sma25": 87.93240020751954,
+        "sma75": 91.96466725667318,
+        "sma200": 89.10085010528564,
+        "bbMiddle": 85.57600021362305,
+        "bbUpper": 91.09920567725776,
+        "bbLower": 80.05279474998834,
+        "bbPercentB": 0.5827415941851456,
+        "bbWidth": 12.90830478135728,
         "bbWidthPercentile": 0.03333333333333333,
         "squeeze": true,
         "bbState": "バンド内",
@@ -33802,36 +33802,36 @@
         },
         {
           "dateISO": "2026-12-03",
-          "price": 86.37000274658203,
-          "sma5": 85.05000152587891,
-          "sma25": 87.92760040283203,
-          "sma75": 91.96306732177734,
-          "sma200": 89.1002501296997,
-          "bbMiddle": 85.57000045776367,
-          "bbUpper": 91.08948089244385,
-          "bbLower": 80.0505200230835
+          "price": 86.48999786376953,
+          "sma5": 85.07400054931641,
+          "sma25": 87.93240020751954,
+          "sma75": 91.96466725667318,
+          "sma200": 89.10085010528564,
+          "bbMiddle": 85.57600021362305,
+          "bbUpper": 91.09920567725776,
+          "bbLower": 80.05279474998834
         }
       ],
       "dateISO": "2026-12-03",
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "brent": {
-      "price": 91.83000183105469,
-      "day": -3.6714569734329294,
-      "week": -2.9383772977089606,
-      "month": -11.361000788051657,
-      "vol": 39.77968275353106,
-      "avg60": 102.13649991353353,
+      "price": 91.91999816894531,
+      "day": -3.5770519213380814,
+      "week": -2.8432538040930155,
+      "month": -11.274131734754222,
+      "vol": 39.66497972279202,
+      "avg60": 102.13799985249837,
       "technical": {
-        "sma5": 94.61000213623046,
-        "sma25": 96.44440032958984,
-        "sma75": 100.36373301188151,
-        "sma200": 95.59894996643067,
-        "bbMiddle": 93.78000068664551,
-        "bbUpper": 98.39909542835906,
-        "bbLower": 89.16090594493195,
-        "bbPercentB": 0.28891980305350634,
-        "bbWidth": 9.850916416918567,
+        "sma5": 94.6280014038086,
+        "sma25": 96.44800018310546,
+        "sma75": 100.36493296305339,
+        "sma200": 95.59939994812012,
+        "bbMiddle": 93.78450050354004,
+        "bbUpper": 98.39615725630543,
+        "bbLower": 89.17284375077466,
+        "bbPercentB": 0.29784896897663926,
+        "bbWidth": 9.834581893606844,
         "bbWidthPercentile": 0.15,
         "squeeze": true,
         "bbState": "バンド内",
@@ -36637,43 +36637,43 @@
         },
         {
           "dateISO": "2026-12-03",
-          "price": 91.83000183105469,
-          "sma5": 94.61000213623046,
-          "sma25": 96.44440032958984,
-          "sma75": 100.36373301188151,
-          "sma200": 95.59894996643067,
-          "bbMiddle": 93.78000068664551,
-          "bbUpper": 98.39909542835906,
-          "bbLower": 89.16090594493195
+          "price": 91.91999816894531,
+          "sma5": 94.6280014038086,
+          "sma25": 96.44800018310546,
+          "sma75": 100.36493296305339,
+          "sma200": 95.59939994812012,
+          "bbMiddle": 93.78450050354004,
+          "bbUpper": 98.39615725630543,
+          "bbLower": 89.17284375077466
         }
       ],
       "dateISO": "2026-12-03",
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "risk": {
-      "price": 18.829999923706055,
-      "day": 2.4483176468256485,
-      "week": -29.73880425464016,
-      "month": 13.365437879460163,
-      "vol": 208.59988587805,
-      "avg60": 19.131833346684775,
+      "price": 18.889999389648438,
+      "day": 2.774756540633949,
+      "week": -29.514925644004187,
+      "month": 13.726662826706647,
+      "vol": 208.64941672509948,
+      "avg60": 19.132833337783815,
       "technical": {
-        "sma5": 20.447999572753908,
-        "sma25": 22.970799865722658,
-        "sma75": 18.388266677856446,
-        "sma200": 18.825100016593932,
-        "bbMiddle": 23.40399980545044,
-        "bbUpper": 32.50102232115225,
-        "bbLower": 14.306977289748632,
-        "bbPercentB": 0.2485990677801727,
-        "bbWidth": 77.73904111538447,
+        "sma5": 20.45999946594238,
+        "sma25": 22.97319984436035,
+        "sma75": 18.389066670735676,
+        "sma200": 18.825400013923645,
+        "bbMiddle": 23.406999778747558,
+        "bbUpper": 32.498024342511485,
+        "bbLower": 14.315975214983629,
+        "bbPercentB": 0.25156813418459406,
+        "bbWidth": 77.67782842479576,
         "bbWidthPercentile": 0.9,
         "squeeze": false,
         "bbState": "バンド内",
         "trend": "方向感が弱い",
         "crossState": "5日線＜25日線",
         "midCross": "25日線＞75日線",
-        "score": -0.11
+        "score": -0.039999999999999994
       },
       "series": [
         {
@@ -39505,14 +39505,14 @@
         },
         {
           "dateISO": "2026-12-03",
-          "price": 18.829999923706055,
-          "sma5": 20.447999572753908,
-          "sma25": 22.970799865722658,
-          "sma75": 18.388266677856446,
-          "sma200": 18.825100016593932,
-          "bbMiddle": 23.40399980545044,
-          "bbUpper": 32.50102232115225,
-          "bbLower": 14.306977289748632
+          "price": 18.889999389648438,
+          "sma5": 20.45999946594238,
+          "sma25": 22.97319984436035,
+          "sma75": 18.389066670735676,
+          "sma200": 18.825400013923645,
+          "bbMiddle": 23.406999778747558,
+          "bbUpper": 32.498024342511485,
+          "bbLower": 14.315975214983629
         }
       ],
       "dateISO": "2026-12-03",
@@ -42255,22 +42255,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "gold": {
-      "price": 3677,
-      "day": -0.06794401413235951,
-      "week": 3.993437106792075,
-      "month": -6.684598235500916,
-      "vol": 32.74094264622068,
-      "avg60": 4056.6333129882814,
+      "price": 3680.300048828125,
+      "day": 0.021743411553876157,
+      "week": 4.0867695572291085,
+      "month": -6.600849151400034,
+      "vol": 32.74014470031619,
+      "avg60": 4056.6883138020835,
       "technical": {
-        "sma5": 3657.92001953125,
-        "sma25": 3828.687978515625,
-        "sma75": 4155.2466438802085,
-        "sma200": 4389.3799975585935,
-        "bbMiddle": 3790.1949829101563,
-        "bbUpper": 4173.553573831651,
-        "bbLower": 3406.836391988661,
-        "bbPercentB": 0.3523640977523621,
-        "bbWidth": 20.228964084963664,
+        "sma5": 3658.580029296875,
+        "sma25": 3828.81998046875,
+        "sma75": 4155.29064453125,
+        "sma200": 4389.396497802734,
+        "bbMiddle": 3790.3599853515625,
+        "bbUpper": 4173.526344530267,
+        "bbLower": 3407.1936261728574,
+        "bbPercentB": 0.3563810028112274,
+        "bbWidth": 20.217940283219065,
         "bbWidthPercentile": 0.95,
         "squeeze": false,
         "bbState": "バンド内",
@@ -45076,36 +45076,36 @@
         },
         {
           "dateISO": "2026-12-03",
-          "price": 3677,
-          "sma5": 3657.92001953125,
-          "sma25": 3828.687978515625,
-          "sma75": 4155.2466438802085,
-          "sma200": 4389.3799975585935,
-          "bbMiddle": 3790.1949829101563,
-          "bbUpper": 4173.553573831651,
-          "bbLower": 3406.836391988661
+          "price": 3680.300048828125,
+          "sma5": 3658.580029296875,
+          "sma25": 3828.81998046875,
+          "sma75": 4155.29064453125,
+          "sma200": 4389.396497802734,
+          "bbMiddle": 3790.3599853515625,
+          "bbUpper": 4173.526344530267,
+          "bbLower": 3407.1936261728574
         }
       ],
       "dateISO": "2026-12-03",
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "copper": {
-      "price": 5.646500110626221,
-      "day": 1.0288044953226105,
-      "week": 5.888422518946723,
-      "month": -11.476050417278305,
-      "vol": 36.28532726001082,
-      "avg60": 6.306100010871887,
+      "price": 5.6479997634887695,
+      "day": 1.0556367157942281,
+      "week": 5.916545404420948,
+      "month": -11.452539358782786,
+      "vol": 36.2948869086272,
+      "avg60": 6.306125005086263,
       "technical": {
-        "sma5": 5.543700122833252,
-        "sma25": 5.947660007476807,
-        "sma75": 6.363500010172526,
-        "sma200": 6.210772500038147,
-        "bbMiddle": 5.816350030899048,
-        "bbUpper": 6.493173073055497,
-        "bbLower": 5.139526988742598,
-        "bbPercentB": 0.3745241298732515,
-        "bbWidth": 23.273119346698994,
+        "sma5": 5.544000053405762,
+        "sma25": 5.947719993591309,
+        "sma75": 6.363520005544027,
+        "sma200": 6.21077999830246,
+        "bbMiddle": 5.816425013542175,
+        "bbUpper": 6.493173099116423,
+        "bbLower": 5.139676927967927,
+        "bbPercentB": 0.3755628175065394,
+        "bbWidth": 23.270241909716006,
         "bbWidthPercentile": 0.9,
         "squeeze": false,
         "bbState": "バンド内",
@@ -47911,14 +47911,14 @@
         },
         {
           "dateISO": "2026-12-03",
-          "price": 5.646500110626221,
-          "sma5": 5.543700122833252,
-          "sma25": 5.947660007476807,
-          "sma75": 6.363500010172526,
-          "sma200": 6.210772500038147,
-          "bbMiddle": 5.816350030899048,
-          "bbUpper": 6.493173073055497,
-          "bbLower": 5.139526988742598
+          "price": 5.6479997634887695,
+          "sma5": 5.544000053405762,
+          "sma25": 5.947719993591309,
+          "sma75": 6.363520005544027,
+          "sma200": 6.21077999830246,
+          "bbMiddle": 5.816425013542175,
+          "bbUpper": 6.493173099116423,
+          "bbLower": 5.139676927967927
         }
       ],
       "dateISO": "2026-12-03",
@@ -67544,7 +67544,7 @@
         "score": -0.53
       },
       "fxInterventionRisk": {
-        "score": 0.95,
+        "score": 1,
         "label": "非常に高い"
       },
       "earningsRisk": {
@@ -67568,10 +67568,10 @@
           }
         ]
       },
-      "probability": 56.9,
+      "probability": 56.8,
       "direction": "上昇",
       "probs": [
-        56.9
+        56.8
       ],
       "rangeLow": 16224.337345496875,
       "rangeHigh": 17815.482967003125,
@@ -67580,7 +67580,7 @@
       "actualDate": null,
       "hit": null,
       "quality": 0.9558528000000001,
-      "score": 0.4156410707161966,
+      "score": 0.4147456421410574,
       "coverage": 1,
       "newsCoverage": 0.8999999999999999,
       "missingFeeds": [
@@ -67713,7 +67713,7 @@
         "score": 0.11
       },
       "fxInterventionRisk": {
-        "score": 0.95,
+        "score": 1,
         "label": "非常に高い"
       },
       "earningsRisk": {
@@ -67737,10 +67737,10 @@
           }
         ]
       },
-      "probability": 59.2,
+      "probability": 59.1,
       "direction": "上昇",
       "probs": [
-        59.2
+        59.1
       ],
       "rangeLow": 59257.643257373835,
       "rangeHigh": 63962.153617626165,
@@ -67748,8 +67748,8 @@
       "actualUp": null,
       "actualDate": null,
       "hit": null,
-      "quality": 0.8859861964800002,
-      "score": 0.6036738582448296,
+      "quality": 0.8821507584000001,
+      "score": 0.5955810523512954,
       "coverage": 1,
       "newsCoverage": 0.8999999999999999,
       "missingFeeds": [
@@ -67800,7 +67800,7 @@
         },
         {
           "name": "下落要因 2",
-          "value": -0.11399999999999999
+          "value": -0.12
         },
         {
           "name": "下落要因 3",
@@ -67890,7 +67890,7 @@
         "score": 0.31000000000000005
       },
       "fxInterventionRisk": {
-        "score": 0.95,
+        "score": 1,
         "label": "非常に高い"
       },
       "earningsRisk": {
@@ -67914,10 +67914,10 @@
           }
         ]
       },
-      "probability": 60.2,
+      "probability": 60.1,
       "direction": "上昇",
       "probs": [
-        60.2
+        60.1
       ],
       "rangeLow": 404.85467477754224,
       "rangeHigh": 432.74530080839526,
@@ -67925,8 +67925,8 @@
       "actualUp": null,
       "actualDate": null,
       "hit": null,
-      "quality": 0.8861777971200002,
-      "score": 0.6694584770395499,
+      "quality": 0.8823415296000001,
+      "score": 0.6639289962737382,
       "coverage": 1,
       "newsCoverage": 0.8999999999999999,
       "missingFeeds": [
@@ -67973,7 +67973,7 @@
       "negatives": [
         {
           "name": "下落要因 1",
-          "value": -0.076
+          "value": -0.08
         }
       ],
       "news": [
@@ -68031,11 +68031,11 @@
     }
   ],
   "macroOutlook": {
-    "generatedAt": "2026-12-03T08:51:17.568Z",
+    "generatedAt": "2026-12-03T08:54:12.787Z",
     "model": "Market Regime v1.0",
     "regime": "方向感が定まらない局面",
     "regimeKey": "mixed",
-    "score": 0.152,
+    "score": 0.151,
     "quality": 1,
     "coverage": 28,
     "components": [
@@ -68091,9 +68091,9 @@
       {
         "id": "volatility",
         "label": "市場ストレス",
-        "value": 0.4904568549890397,
+        "value": 0.4843723319216574,
         "weight": 0.16,
-        "detail": "VIX 18.8｜5日 -29.74%"
+        "detail": "VIX 18.9｜5日 -29.51%"
       },
       {
         "id": "rates",
@@ -68105,23 +68105,23 @@
       {
         "id": "fx",
         "label": "ドル円圧力",
-        "value": -0.266846625918401,
+        "value": -0.2747129089074274,
         "weight": 0.05,
-        "detail": "ドル円 5日 0.88%"
+        "detail": "ドル円 5日 0.91%"
       },
       {
         "id": "dxy",
         "label": "ドル指数",
-        "value": -0.5057636021810075,
+        "value": -0.4987209931880454,
         "weight": 0.06,
-        "detail": "ドル指数 5日 1.31%"
+        "detail": "ドル指数 5日 1.28%"
       },
       {
         "id": "copper",
         "label": "銅価格・製造業需要 proxy",
-        "value": -0.13217083194291102,
+        "value": -0.1288860626075683,
         "weight": 0.08,
-        "detail": "銅 5日 5.89%"
+        "detail": "銅 5日 5.92%"
       },
       {
         "id": "credit",
@@ -68133,16 +68133,16 @@
       {
         "id": "gold",
         "label": "金価格・逃避需要 proxy",
-        "value": 0.03472212876564018,
+        "value": 0.023534740777818586,
         "weight": 0.04,
-        "detail": "金 5日 3.99%"
+        "detail": "金 5日 4.09%"
       },
       {
         "id": "energy",
         "label": "エネルギー価格圧力",
-        "value": 0.2646782666910047,
+        "value": 0.24767955396057972,
         "weight": 0.12,
-        "detail": "原油 5日 3.21%"
+        "detail": "原油 5日 3.36%"
       },
       {
         "id": "macro_unemployment",
@@ -70828,11 +70828,11 @@
       "domain": "sp.m.jiji.com"
     },
     {
-      "title": "中東の砲火の中でも出荷続く、国際原油価格は11月に約2割急落 ブレントは91ドル割れ - BigGo ファイナンス",
-      "category": "geo",
-      "score": -0.45,
-      "date": "Tue, 01 Dec 2026 01:25:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5OQ3QzbUZraEk1SHRvRlhJaXY5Y2NPQWNlcTRBcEVlbExZZEd6YjJNYWdrT0NlcGY5VW9POVJ1SHBuMEdpUkNFbDNMdkJ5ckxHdHlPeE1MTGxEZkZXSlpaRmtackZHTGJSZjRiSGtvZFNrRkVC?oc=5",
+      "title": "フーシ派、サウジ最大の製油所を攻撃したと主張 ブレント原油は1バレル96.57ドルで引け - BigGo ファイナンス",
+      "category": "oil",
+      "score": 0,
+      "date": "Thu, 26 Nov 2026 20:25:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9paFBiNXJ5M2JCVGJqYnh3VVB4bGlOcTJweV9NbzB1d3JRM2NSU2xwV21DWHFtOWFFVzkxRTV3Q1hPMWlrQl9BTXVPdG9Ed0lCVlFrR3JjenZnamc0TGtMRkpwc2RxamdLUW83TFdPSk1ackd6?oc=5",
       "domain": "finance.biggo.jp"
     },
     {
@@ -70852,20 +70852,20 @@
       "domain": "jp.beincrypto.com"
     },
     {
+      "title": "中東の砲火の中でも出荷続く、国際原油価格は11月に約2割急落 ブレントは91ドル割れ - BigGo ファイナンス",
+      "category": "geo",
+      "score": -0.45,
+      "date": "Tue, 01 Dec 2026 01:25:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5OQ3QzbUZraEk1SHRvRlhJaXY5Y2NPQWNlcTRBcEVlbExZZEd6YjJNYWdrT0NlcGY5VW9POVJ1SHBuMEdpUkNFbDNMdkJ5ckxHdHlPeE1MTGxEZkZXSlpaRmtackZHTGJSZjRiSGtvZFNrRkVC?oc=5",
+      "domain": "finance.biggo.jp"
+    },
+    {
       "title": "ホルムズ海峡での船舶攻撃、開戦後最多…原油価格下落で再び締め付けを強めるイラン - 中央日報",
       "category": "geo",
       "score": -0.9,
       "date": "Thu, 26 Nov 2026 23:22:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1xemtwb3NjOVA3RGc5cHpIY2h1dGwxR0JqcHpkVFRjeUNfaTlES243TWxWejRaZFVxcnVXUWZ1UEdLb2Q1Q0FOZ0hfLUdxTWR6akhKNw?oc=5",
       "domain": "japanese.joins.com"
-    },
-    {
-      "title": "アングル：世界のディーゼル燃料市場、27年第2四半期に供給不足へ - Reuters",
-      "category": "geo",
-      "score": 0,
-      "date": "Mon, 30 Nov 2026 05:28:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNbGhjekx2a0JPTHBJZGRjVHBqX0hlTEM5RXp3YVExcjNCaWg3dVdYSGlDTkt1dUlHbDhXRVRrMzRPVWpnQ2FrUVlHalE5MUlMdWlHUjNoZFpWcTNZOGMwZVI2SU9VdVRSUzd5UmdiNEVwWUQxV0w5UWFsSHdjS1ZSblB4dw?oc=5",
-      "domain": "www.reuters.com"
     },
     {
       "title": "Jordanians mourn sailor killed in Strait of Hormuz attack - Reuters",
@@ -70876,20 +70876,20 @@
       "domain": "www.reuters.com"
     },
     {
-      "title": "フーシ派、サウジ最大の製油所を攻撃したと主張 ブレント原油は1バレル96.57ドルで引け - BigGo ファイナンス",
-      "category": "oil",
-      "score": 0,
-      "date": "Thu, 26 Nov 2026 20:25:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9paFBiNXJ5M2JCVGJqYnh3VVB4bGlOcTJweV9NbzB1d3JRM2NSU2xwV21DWHFtOWFFVzkxRTV3Q1hPMWlrQl9BTXVPdG9Ed0lCVlFrR3JjenZnamc0TGtMRkpwc2RxamdLUW83TFdPSk1ackd6?oc=5",
-      "domain": "finance.biggo.jp"
-    },
-    {
       "title": "買い圧力が続くなか、ブレント原油価格は上昇を続けるか？ - Traders Union",
       "category": "oil",
       "score": -0.45,
       "date": "Fri, 27 Nov 2026 09:19:33 GMT",
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaDFpSEhwbHZLaWp1cFlLUEhrOUdleDNFVG5kUUtiOXV4TlNKa296elIzcEIwVWk0ZnRTUVBRT01WV2tsQ1c4VFdVQkhLbTZJVndfRjBQQ0tVYy04aEx2RldYcTJkNVNMSnl0S1FFRUxrdkFyRENlV004bHFWUXJwV2RLNW50MzE1YTh4S2VwUElwTjRYaEZR?oc=5",
       "domain": "tradersunion.com"
+    },
+    {
+      "title": "原油安、米在庫増がガルフのタンカー攻撃懸念を上回る - BigGo ファイナンス",
+      "category": "oil",
+      "score": 0.45,
+      "date": "Thu, 03 Dec 2026 08:26:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBXenRVa1RqdUp1Vi1TUVBXdlFiUmcwX3I3eHFWZXhNZ2Q5MU4zV01MTDJrUlhjXzZCUEJ4cTJ5N2xMZFBxaFlmcllJMU1kMThhTUZ4ekp4cHgyTEFNZlF0bW1hNVFBNnRZQm02Ykt5U0hIdjhM?oc=5",
+      "domain": "finance.biggo.jp"
     },
     {
       "title": "ブレント原油が5％近く急騰、95ドル回復を視野：原油価格を再び押し上げている要因とは？ - TradingKey",
@@ -70924,14 +70924,6 @@
       "domain": "financefeeds.com"
     },
     {
-      "title": "OXY株価予測2026–2030：原油価格、債務、バークシャーおよびOXYONの展望： - MEXC",
-      "category": "oil",
-      "score": 0,
-      "date": "Sat, 28 Nov 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPb2c5aGtGWmZ1aWJ2QzkwY3V0SWctNmxsRksyREtfOGVvR3RUb19zTFBWbFVLeE5BSlRGbFBOMHpibUEzM0ZKVHlhV3hUUkVBNzFSSi1XdmZwZHVoNV8zQWVaUEFKSWVFWW1GMXI0blMwNldZTjVOTGV5OTRQajlNU0M0b1NvNDAwbjNsTWoyMFNtOFhtWGJUSjVpSks0V3NIWWxqMjFBQ2hvZmZMa1lCVnA0UUlCc1EzSHZMSDdPeTE?oc=5",
-      "domain": "www.mexc.com"
-    },
-    {
       "title": "イラン戦争でLNG価格のリスクプレミアム定着へ－ヴィトール見通し https://t.co/VQRCkA8eaF - X",
       "category": "geo",
       "score": -0.2,
@@ -70947,17 +70939,17 @@
     "status": "free-indexed",
     "reason": "",
     "attention": {
-      "posts": 322,
-      "authors": 22,
+      "posts": 325,
+      "authors": 18,
       "engagement": 0,
       "crediblePosts": 1,
-      "coordinationFlags": 115
+      "coordinationFlags": 116
     },
     "usage": {
       "maxPosts": 30,
       "maxDisplay": 30,
       "requests": 4,
-      "searchHits": 322,
+      "searchHits": 325,
       "estimatedUsd": 0,
       "method": "Google News RSSの公開検索インデックス。X公式API不使用。"
     },
@@ -71207,10 +71199,10 @@
         "eventType": "供給懸念・原油高",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 3,
-        "coordinationFlag": true,
+        "copyClusterPosts": 2,
+        "coordinationFlag": false,
         "verifiedForSignal": false,
-        "confidence": "同文・類似投稿の集中",
+        "confidence": "検索掲載のみ・未確認",
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
@@ -71483,30 +71475,7 @@
         "eventType": "半導体・AI関連",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 0,
-        "coordinationFlag": false,
-        "verifiedForSignal": false,
-        "confidence": "検索掲載のみ・未確認",
-        "trustScore": 0.35,
-        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
-        "rssCorroborated": false
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE16NnRjTXFlZllOTmU0TXlFU19FQ0Y5bHlVZ09hc0p3aS15eS1vV2tzX1Z2dHJpcjNIcDJZQXVhOVp5ekpmNGcxOGRibw?oc=5",
-        "title": "Replies by マイキー@投資と日常 (@Mykyqqqy) - X",
-        "author": "Mykyqqqy",
-        "createdAt": "Thu, 03 Dec 2026 00:01:22 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE16NnRjTXFlZllOTmU0TXlFU19FQ0Y5bHlVZ09hc0p3aS15eS1vV2tzX1Z2dHJpcjNIcDJZQXVhOVp5ekpmNGcxOGRibw?oc=5",
-        "category": "buffett",
-        "sourceClass": "X関連検索結果・投稿者未確認",
-        "sourceScore": 0.35,
-        "officialUrl": false,
-        "trustedUrl": false,
-        "impactScore": 0,
-        "eventType": "半導体・AI関連",
-        "engagement": 0,
-        "independentPosts": 0,
-        "copyClusterPosts": 0,
+        "copyClusterPosts": 1,
         "coordinationFlag": false,
         "verifiedForSignal": false,
         "confidence": "検索掲載のみ・未確認",
@@ -71533,29 +71502,6 @@
         "coordinationFlag": false,
         "verifiedForSignal": false,
         "confidence": "検索掲載のみ・未確認",
-        "trustScore": 0.35,
-        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
-        "rssCorroborated": false
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1JNVZNV3E3LV9xVmc4Mlg0T3lrblN6WXRZdTRDOVM2WGlPNHNoX3J3UU5BSmtVMHZ5UlR4VUR0RzdKM1JHTjREbDcyOE1IblFfa0lKeU1lTjdpNFBDQUpV?oc=5",
-        "title": "https://t.co/GSivULBZit 遺産24兆円はどこに。バフェット「墓の中から人を支配することはできない」 海外Yパパラジオ 世界を読み解く 要約版 ウォーレン・バフェットの24兆円の資産承継と最後の教え 🔳24兆円の資産の行き先 動画では、2026年12月1日に96歳で亡くなったとされ - X",
-        "author": "X",
-        "createdAt": "Wed, 02 Dec 2026 23:21:02 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1JNVZNV3E3LV9xVmc4Mlg0T3lrblN6WXRZdTRDOVM2WGlPNHNoX3J3UU5BSmtVMHZ5UlR4VUR0RzdKM1JHTjREbDcyOE1IblFfa0lKeU1lTjdpNFBDQUpV?oc=5",
-        "category": "buffett",
-        "sourceClass": "X関連検索結果・投稿者未確認",
-        "sourceScore": 0.35,
-        "officialUrl": false,
-        "trustedUrl": false,
-        "impactScore": 0,
-        "eventType": "半導体・AI関連",
-        "engagement": 0,
-        "independentPosts": 0,
-        "copyClusterPosts": 3,
-        "coordinationFlag": true,
-        "verifiedForSignal": false,
-        "confidence": "同文・類似投稿の集中",
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
@@ -71651,12 +71597,58 @@
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81djlxRmlycGUzM3prXzVKZGt2RWJLSFZ2b3EybVFIUFI3STFubEEyNUxvcndwWmFmdVlfV1ROU3dCZTJMREh6RDBoX2I5TUpDa1I0YTZsaEsyMXNP?oc=5",
+        "title": "WTI原油価格の振り返りと見通し(2026年12月3日) 原油は1.06ドル高と続伸 ホルムズの緊張続く 詳細はツリーのリンクから↓ #USOIL #WTI原油 - X",
+        "author": "X",
+        "createdAt": "Wed, 02 Dec 2026 23:09:24 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81djlxRmlycGUzM3prXzVKZGt2RWJLSFZ2b3EybVFIUFI3STFubEEyNUxvcndwWmFmdVlfV1ROU3dCZTJMREh6RDBoX2I5TUpDa1I0YTZsaEsyMXNP?oc=5",
+        "category": "oil",
+        "sourceClass": "X関連検索結果・投稿者未確認",
+        "sourceScore": 0.35,
+        "officialUrl": false,
+        "trustedUrl": false,
+        "impactScore": 0,
+        "eventType": "原油関連・方向未確定",
+        "engagement": 0,
+        "independentPosts": 0,
+        "copyClusterPosts": 29,
+        "coordinationFlag": true,
+        "verifiedForSignal": false,
+        "confidence": "同文・類似投稿の集中",
+        "trustScore": 0.35,
+        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
+        "rssCorroborated": false
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9oU1I1azU5Q0wxQ3lZWWNFYm5ZOTNObHBBdGFJalRUbTlJc0lwM0xBQXBJRjdZallkTkxSdmc2RTJpRzdFUmFfbnQ4VThMSnVWc2hWeE5iY3VSWUNmeVpMNkpGMFRPUTg?oc=5",
+        "title": "【USDJPY 26/12/03】 おはようございます。本日もよろしくお願いします。 ✔片山財務相：「必要な場合には断固たる行動を取るという姿勢に変わりはない」 ドル円は欧州時間に161.50円付近まで上昇を試した後、160円台半ばへ反落 ✔米：ADP雇用者数は+7.6万人と予想（+8.0万 - X",
+        "author": "X",
+        "createdAt": "Wed, 02 Dec 2026 23:07:54 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9oU1I1azU5Q0wxQ3lZWWNFYm5ZOTNObHBBdGFJalRUbTlJc0lwM0xBQXBJRjdZallkTkxSdmc2RTJpRzdFUmFfbnQ4VThMSnVWc2hWeE5iY3VSWUNmeVpMNkpGMFRPUTg?oc=5",
+        "category": "oil",
+        "sourceClass": "X関連検索結果・投稿者未確認",
+        "sourceScore": 0.35,
+        "officialUrl": false,
+        "trustedUrl": false,
+        "impactScore": 0,
+        "eventType": "原油関連・方向未確定",
+        "engagement": 0,
+        "independentPosts": 0,
+        "copyClusterPosts": 0,
+        "coordinationFlag": false,
+        "verifiedForSignal": false,
+        "confidence": "検索掲載のみ・未確認",
+        "trustScore": 0.35,
+        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
+        "rssCorroborated": false
       }
     ]
   },
   "earningsCalendar": {
     "asOfDate": "2026-12-03",
-    "generatedAt": "2026-12-03T08:51:13.298Z",
+    "generatedAt": "2026-12-03T08:54:08.840Z",
     "status": "ok",
     "source": "Nasdaq public earnings calendar",
     "window": {
