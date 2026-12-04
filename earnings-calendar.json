@@ -1,6 +1,6 @@
 {
   "asOfDate": "2026-12-04",
-  "generatedAt": "2026-12-04T05:39:35.155Z",
+  "generatedAt": "2026-12-04T11:29:08.380Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
@@ -39,7 +39,7 @@
       "epsForecast": 3.45,
       "actualEPS": null,
       "surprise": null,
-      "estimateCount": 10,
+      "estimateCount": 11,
       "fiscalQuarter": "Oct/2026",
       "source": "Nasdaq earnings calendar",
       "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/avgo/earnings"
