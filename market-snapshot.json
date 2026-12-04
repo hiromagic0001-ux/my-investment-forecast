@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T02:24:50.308Z",
+  "generatedAt": "2026-12-04T02:43:41.766Z",
   "date": "2026-12-04",
   "status": "ok",
   "quotes": {
@@ -276781,7 +276781,7 @@
       "source": "GitHub Actions server-side model",
       "baseProbability": 61.7,
       "intradayAdjustmentPct": 0,
-      "intradaySignal": -0.085
+      "intradaySignal": -0.347
     },
     {
       "id": "nikkei",
@@ -276833,7 +276833,7 @@
           }
         ]
       },
-      "probability": 61.5,
+      "probability": 60.9,
       "direction": "上昇",
       "probs": [
         61.7
@@ -276954,8 +276954,8 @@
       "modelVersion": "2.4.0",
       "source": "GitHub Actions server-side model",
       "baseProbability": 61.7,
-      "intradayAdjustmentPct": -0.2,
-      "intradaySignal": -0.085
+      "intradayAdjustmentPct": -0.83,
+      "intradaySignal": -0.347
     },
     {
       "id": "topix",
@@ -277007,7 +277007,7 @@
           }
         ]
       },
-      "probability": 61.8,
+      "probability": 61.4,
       "direction": "上昇",
       "probs": [
         61.9
@@ -277124,8 +277124,8 @@
       "modelVersion": "2.4.0",
       "source": "GitHub Actions server-side model",
       "baseProbability": 61.9,
-      "intradayAdjustmentPct": -0.13,
-      "intradaySignal": -0.085
+      "intradayAdjustmentPct": -0.54,
+      "intradaySignal": -0.347
     }
   ],
   "macroOutlook": {
@@ -280830,58 +280830,58 @@
     "date": "2026-12-04",
     "session": "morning",
     "sessionLabel": "午前 10:30 開始後",
-    "updatedAt": "2026-12-04T02:24:50.308Z",
+    "updatedAt": "2026-12-04T02:43:41.766Z",
     "indices": {
       "kospi": {
-        "price": 5665.2099609375,
-        "dayChangePct": 2.6627903480166637,
-        "sinceOpenPct": 0.0059991446047291674,
-        "sourceTime": "2026-12-04T02:04:40.000Z",
+        "price": 5597.830078125,
+        "dayChangePct": 1.4417576183296532,
+        "sinceOpenPct": -1.183434706809905,
+        "sourceTime": "2026-12-04T02:23:30.000Z",
         "previousClose": 5518.27,
-        "barsSinceOpen": 8,
+        "barsSinceOpen": 12,
         "weight": 0.18
       },
       "shanghai": {
-        "price": 3670.44921875,
-        "dayChangePct": 0.17542797579108704,
-        "sinceOpenPct": -0.307363569618857,
-        "sourceTime": "2026-12-04T02:09:45.000Z",
+        "price": 3668.1298828125,
+        "dayChangePct": 0.11212769391502064,
+        "sinceOpenPct": -0.3703587782695972,
+        "sourceTime": "2026-12-04T02:28:40.000Z",
         "previousClose": 3664.0215,
-        "barsSinceOpen": 9,
+        "barsSinceOpen": 13,
         "weight": 0.18
       },
       "csi300": {
-        "price": 4064.78076171875,
-        "dayChangePct": 0.11941976469238558,
-        "sinceOpenPct": -0.39469191010208515,
-        "sourceTime": "2026-12-04T02:09:50.000Z",
+        "price": 4062.019775390625,
+        "dayChangePct": 0.051414043017672384,
+        "sinceOpenPct": -0.4623484234459019,
+        "sourceTime": "2026-12-04T02:28:40.000Z",
         "previousClose": 4059.9324,
-        "barsSinceOpen": 9,
+        "barsSinceOpen": 13,
         "weight": 0.34
       },
       "hangseng": {
-        "price": 22538.779296875,
-        "dayChangePct": 0.009581280933002034,
-        "sinceOpenPct": 0.3458846105217628,
-        "sourceTime": "2026-12-04T02:09:48.000Z",
+        "price": 22528.0390625,
+        "dayChangePct": -0.03807552995968022,
+        "sinceOpenPct": 0.29806754354186893,
+        "sourceTime": "2026-12-04T02:28:40.000Z",
         "previousClose": 22536.62,
-        "barsSinceOpen": 9,
+        "barsSinceOpen": 13,
         "weight": 0.3
       },
       "nikkei": {
-        "price": 61824.9296875,
-        "dayChangePct": 0.349018075828722,
-        "sinceOpenPct": -0.22279557924045346,
-        "sourceTime": "2026-12-04T02:09:45.000Z",
+        "price": 61290.5,
+        "dayChangePct": -0.5184231754961521,
+        "sinceOpenPct": -1.0852939346407853,
+        "sourceTime": "2026-12-04T02:28:40.000Z",
         "previousClose": 61609.9,
-        "barsSinceOpen": 9,
+        "barsSinceOpen": 13,
         "weight": 0
       }
     },
-    "pulsePct": -0.08467546278072313,
+    "pulsePct": -0.34746102822335634,
     "forecastAdjustments": {
-      "nikkei": -0.20322111067373552,
-      "topix": -0.1320937219379281,
+      "nikkei": -0.8339064677360551,
+      "topix": -0.5420392040284359,
       "fang": 0
     },
     "validIndexCount": 4,
@@ -280890,5 +280890,5 @@
   },
   "source": "server-side GitHub Actions market collector",
   "dailyGeneratedAt": "2026-12-03T22:34:31.470Z",
-  "intradayUpdatedAt": "2026-12-04T02:24:50.308Z"
+  "intradayUpdatedAt": "2026-12-04T02:43:41.766Z"
 }
