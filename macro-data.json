@@ -1,30 +1,30 @@
 {
   "schemaVersion": 2,
   "source": "FRED public data export (one request per series) + OECD Key Short-Term Economic Indicators",
-  "generatedAt": "2026-12-04T11:28:47.711Z",
+  "generatedAt": "2026-12-07T04:06:24.062Z",
   "status": "ok",
   "seriesCount": 15,
-  "signalCount": 13,
+  "signalCount": 12,
   "fredSuccessCount": 11,
   "fredErrors": [],
   "signals": [
     {
       "id": "macro_unemployment",
       "label": "米国失業率の3か月変化",
-      "value": 0,
-      "detail": "3か月で +0.00pt",
+      "value": 0.12499999999999956,
+      "detail": "3か月で -0.10pt",
       "source": "FRED",
       "seriesId": "UNRATE",
-      "observationDate": "2026-10-01"
+      "observationDate": "2026-11-01"
     },
     {
       "id": "macro_payrolls",
       "label": "米国雇用者数の3か月変化",
-      "value": 0.3233531803476797,
-      "detail": "3か月 +0.26%",
+      "value": 0.11080166972615713,
+      "detail": "3か月 +0.09%",
       "source": "FRED",
       "seriesId": "PAYEMS",
-      "observationDate": "2026-10-01"
+      "observationDate": "2026-11-01"
     },
     {
       "id": "macro_claims",
@@ -60,7 +60,7 @@
       "detail": "10年-2年 0.22pt",
       "source": "FRED",
       "seriesId": "T10Y2Y",
-      "observationDate": "2026-12-03"
+      "observationDate": "2026-12-04"
     },
     {
       "id": "macro_hy",
@@ -69,7 +69,7 @@
       "detail": "スプレッド 3.48%",
       "source": "FRED",
       "seriesId": "BAMLH0A0HYM2",
-      "observationDate": "2026-12-02"
+      "observationDate": "2026-12-03"
     },
     {
       "id": "macro_nfci",
@@ -79,15 +79,6 @@
       "source": "FRED",
       "seriesId": "NFCI",
       "observationDate": "2026-11-27"
-    },
-    {
-      "id": "macro_10y",
-      "label": "米国10年金利の約3か月変化",
-      "value": -0.2416666666666667,
-      "detail": "約3か月 +0.29pt",
-      "source": "FRED",
-      "seriesId": "DGS10",
-      "observationDate": "2026-12-02"
     },
     {
       "id": "macro_cli_JPN",
@@ -153,8 +144,8 @@
       "frequency": "monthly",
       "category": "labor",
       "latest": {
-        "date": "2026-10-01",
-        "value": 4.1
+        "date": "2026-11-01",
+        "value": 4
       }
     },
     {
@@ -163,8 +154,8 @@
       "frequency": "monthly",
       "category": "labor",
       "latest": {
-        "date": "2026-10-01",
-        "value": 159293
+        "date": "2026-11-01",
+        "value": 159209
       }
     },
     {
@@ -203,7 +194,7 @@
       "frequency": "daily",
       "category": "rates",
       "latest": {
-        "date": "2026-12-03",
+        "date": "2026-12-04",
         "value": 0.22
       }
     },
@@ -213,8 +204,8 @@
       "frequency": "daily",
       "category": "rates",
       "latest": {
-        "date": "2026-12-02",
-        "value": 5.07
+        "date": "2026-12-03",
+        "value": 5.08
       }
     },
     {
@@ -223,7 +214,7 @@
       "frequency": "daily",
       "category": "credit",
       "latest": {
-        "date": "2026-12-02",
+        "date": "2026-12-03",
         "value": 3.48
       }
     },
