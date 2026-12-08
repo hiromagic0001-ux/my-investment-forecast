@@ -1,11 +1,11 @@
 {
-  "asOfDate": "2026-12-07",
-  "generatedAt": "2026-12-08T04:47:10.233Z",
+  "asOfDate": "2026-12-08",
+  "generatedAt": "2026-12-08T06:34:59.670Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
-    "from": "2026-12-05",
-    "to": "2026-12-13"
+    "from": "2026-12-06",
+    "to": "2026-12-14"
   },
   "events": [
     {
@@ -21,6 +21,20 @@
       "fiscalQuarter": "Oct/2026",
       "source": "Nasdaq earnings calendar",
       "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/avgo/earnings"
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "ORCL",
+      "name": "Oracle Corporation",
+      "reportTime": "time-after-hours",
+      "marketCap": 294874743000,
+      "epsForecast": 1.56,
+      "actualEPS": null,
+      "surprise": null,
+      "estimateCount": 10,
+      "fiscalQuarter": "Nov/2026",
+      "source": "Nasdaq earnings calendar",
+      "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings"
     }
   ],
   "errors": [],
