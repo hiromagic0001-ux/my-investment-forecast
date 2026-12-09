@@ -1,6 +1,6 @@
 {
   "asOfDate": "2026-12-08",
-  "generatedAt": "2026-12-08T14:24:29.101Z",
+  "generatedAt": "2026-12-09T01:12:53.030Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
@@ -13,7 +13,7 @@
       "symbol": "AVGO",
       "name": "Broadcom Inc.",
       "reportTime": "time-after-hours",
-      "marketCap": 1514099970000,
+      "marketCap": 1480875440000,
       "epsForecast": 3.45,
       "actualEPS": null,
       "surprise": null,
@@ -27,7 +27,7 @@
       "symbol": "ORCL",
       "name": "Oracle Corporation",
       "reportTime": "time-after-hours",
-      "marketCap": 294874743000,
+      "marketCap": 286650171000,
       "epsForecast": 1.56,
       "actualEPS": null,
       "surprise": null,
