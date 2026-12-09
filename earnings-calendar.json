@@ -1,11 +1,11 @@
 {
-  "asOfDate": "2026-12-08",
-  "generatedAt": "2026-12-09T01:12:53.030Z",
+  "asOfDate": "2026-12-09",
+  "generatedAt": "2026-12-09T07:33:49.108Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
-    "from": "2026-12-06",
-    "to": "2026-12-14"
+    "from": "2026-12-07",
+    "to": "2026-12-15"
   },
   "events": [
     {
