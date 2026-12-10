@@ -5,6 +5,7 @@ import { fetchEventSignals } from "./event-signals.mjs";
 let macroData={status:"missing",signals:[],series:[],error:"macro-data.json not found"};
 try{macroData=JSON.parse(await fs.readFile("macro-data.json","utf8"));}catch{}
 const eventSignals=await fetchEventSignals();
+await fs.writeFile("event-signals.json",JSON.stringify(eventSignals,null,2)+"\n");
 
 const assets = [
   {id:"fang",name:"NYSE FANG+（参考）",ticker:"^NYFANG",exp:{us:.22,nasdaq:.34,semi:.42,nvda:.28,fx:.08,rates:-.34,oil:-.14,risk:.22,japan:.02}},
