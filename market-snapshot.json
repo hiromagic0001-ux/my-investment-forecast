@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T00:11:08.600Z",
+  "generatedAt": "2026-12-10T00:11:49.158Z",
   "date": "2026-12-10",
   "status": "ok",
   "quotes": {
@@ -22333,22 +22333,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "fx": {
-      "price": 161.0800018310547,
-      "day": 0.2152676563194289,
-      "week": 0.3126199679958752,
-      "month": 1.496487175954453,
-      "vol": 3.722214689296708,
-      "avg60": 158.56080017089843,
+      "price": 161.0850067138672,
+      "day": 0.2183814237948667,
+      "week": 0.3157367602844685,
+      "month": 1.4996407519317412,
+      "vol": 3.7244919871649977,
+      "avg60": 158.56088358561198,
       "technical": {
-        "sma5": 160.76419982910156,
-        "sma25": 159.59843994140624,
-        "sma75": 158.11054667154949,
-        "sma200": 159.16173530578612,
-        "bbMiddle": 159.8874496459961,
-        "bbUpper": 161.22725246699534,
-        "bbLower": 158.54764682499686,
-        "bbPercentB": 0.9450476467011654,
-        "bbWidth": 1.675932443685445,
+        "sma5": 160.76520080566405,
+        "sma25": 159.59864013671876,
+        "sma75": 158.11061340332031,
+        "sma200": 159.1617603302002,
+        "bbMiddle": 159.88769989013673,
+        "bbUpper": 161.22839515454734,
+        "bbLower": 158.54700462572612,
+        "bbPercentB": 0.9465245964215474,
+        "bbWidth": 1.6770461584372551,
         "bbWidthPercentile": 0.4166666666666667,
         "squeeze": false,
         "bbState": "上限寄り",
@@ -25242,14 +25242,14 @@
         },
         {
           "dateISO": "2026-12-10",
-          "price": 161.0800018310547,
-          "sma5": 160.76419982910156,
-          "sma25": 159.59843994140624,
-          "sma75": 158.11054667154949,
-          "sma200": 159.16173530578612,
-          "bbMiddle": 159.8874496459961,
-          "bbUpper": 161.22725246699534,
-          "bbLower": 158.54764682499686
+          "price": 161.0850067138672,
+          "sma5": 160.76520080566405,
+          "sma25": 159.59864013671876,
+          "sma75": 158.11061340332031,
+          "sma200": 159.1617603302002,
+          "bbMiddle": 159.88769989013673,
+          "bbUpper": 161.22839515454734,
+          "bbLower": 158.54700462572612
         }
       ],
       "dateISO": "2026-12-10",
@@ -30904,22 +30904,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "oil": {
-      "price": 82.29000091552734,
-      "day": 0,
-      "week": -5.402916500357435,
-      "month": -5.250429060113914,
-      "vol": 35.44707777808598,
-      "avg60": 91.64483362833658,
+      "price": 82.2699966430664,
+      "day": -0.02430948139309219,
+      "week": -5.425912560769197,
+      "month": -5.273462189431588,
+      "vol": 35.44718283301677,
+      "avg60": 91.64450022379557,
       "technical": {
-        "sma5": 82.73600006103516,
-        "sma25": 85.07320037841797,
-        "sma75": 91.71746724446615,
-        "sma200": 89.4130001449585,
-        "bbMiddle": 84.22350044250489,
-        "bbUpper": 88.82937540988794,
-        "bbLower": 79.61762547512183,
-        "bbPercentB": 0.29010507876681385,
-        "bbWidth": 10.937267967216007,
+        "sma5": 82.73199920654297,
+        "sma25": 85.07240020751954,
+        "sma75": 91.71720052083333,
+        "sma200": 89.41290012359619,
+        "bbMiddle": 84.22250022888184,
+        "bbUpper": 88.83006265908031,
+        "bbLower": 79.61493779868337,
+        "bbPercentB": 0.28811968200164667,
+        "bbWidth": 10.94140501095794,
         "bbWidthPercentile": 0.05,
         "squeeze": true,
         "bbState": "バンド内",
@@ -33714,14 +33714,14 @@
         },
         {
           "dateISO": "2026-12-10",
-          "price": 82.29000091552734,
-          "sma5": 82.73600006103516,
-          "sma25": 85.07320037841797,
-          "sma75": 91.71746724446615,
-          "sma200": 89.4130001449585,
-          "bbMiddle": 84.22350044250489,
-          "bbUpper": 88.82937540988794,
-          "bbLower": 79.61762547512183
+          "price": 82.2699966430664,
+          "sma5": 82.73199920654297,
+          "sma25": 85.07240020751954,
+          "sma75": 91.71720052083333,
+          "sma200": 89.41290012359619,
+          "bbMiddle": 84.22250022888184,
+          "bbUpper": 88.83006265908031,
+          "bbLower": 79.61493779868337
         }
       ],
       "dateISO": "2026-12-10",
@@ -42134,22 +42134,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "gold": {
-      "price": 3847.800048828125,
-      "day": 1.3352281969909008,
-      "week": 4.5739923584216635,
-      "month": -6.481952878159558,
-      "vol": 32.91389998904995,
-      "avg60": 4020.066658528646,
+      "price": 3846.5,
+      "day": 1.300990257650625,
+      "week": 4.538660144041318,
+      "month": -6.513549641511728,
+      "vol": 32.89695552504027,
+      "avg60": 4020.044991048177,
       "technical": {
-        "sma5": 3796.780029296875,
-        "sma25": 3807.3519921875,
-        "sma75": 4112.737317708334,
-        "sma200": 4363.51349975586,
-        "bbMiddle": 3738.8849975585936,
-        "bbUpper": 3993.760443901612,
-        "bbLower": 3484.0095512155754,
-        "bbPercentB": 0.7136632869745928,
-        "bbWidth": 13.633767634438934,
+        "sma5": 3796.52001953125,
+        "sma25": 3807.299990234375,
+        "sma75": 4112.719983723959,
+        "sma200": 4363.506999511719,
+        "bbMiddle": 3738.8199951171873,
+        "bbUpper": 3993.5849383860113,
+        "bbLower": 3484.0550518483633,
+        "bbPercentB": 0.7113320684965482,
+        "bbWidth": 13.628093548314235,
         "bbWidthPercentile": 0.8,
         "squeeze": false,
         "bbState": "バンド内",
@@ -44944,14 +44944,14 @@
         },
         {
           "dateISO": "2026-12-10",
-          "price": 3847.800048828125,
-          "sma5": 3796.780029296875,
-          "sma25": 3807.3519921875,
-          "sma75": 4112.737317708334,
-          "sma200": 4363.51349975586,
-          "bbMiddle": 3738.8849975585936,
-          "bbUpper": 3993.760443901612,
-          "bbLower": 3484.0095512155754
+          "price": 3846.5,
+          "sma5": 3796.52001953125,
+          "sma25": 3807.299990234375,
+          "sma75": 4112.719983723959,
+          "sma200": 4363.506999511719,
+          "bbMiddle": 3738.8199951171873,
+          "bbUpper": 3993.5849383860113,
+          "bbLower": 3484.0550518483633
         }
       ],
       "dateISO": "2026-12-10",
@@ -276580,7 +276580,7 @@
       "positives": [
         {
           "name": "上昇要因 1",
-          "value": 0.04950376978518991
+          "value": 0.04961781944433606
         },
         {
           "name": "上昇要因 2",
@@ -276781,14 +276781,14 @@
       "actualDate": null,
       "hit": null,
       "quality": 0.9136925880998452,
-      "score": -0.6261676847664664,
+      "score": -0.6267248155960835,
       "coverage": 1,
       "newsCoverage": 1,
       "missingFeeds": [],
       "positives": [
         {
           "name": "上昇要因 1",
-          "value": 0.06364770400952986
+          "value": 0.06379433928557493
         },
         {
           "name": "上昇要因 2",
@@ -276989,14 +276989,14 @@
       "actualDate": null,
       "hit": null,
       "quality": 0.9155666629907825,
-      "score": -0.38953581451870517,
+      "score": -0.3902030540527711,
       "coverage": 1,
       "newsCoverage": 1,
       "missingFeeds": [],
       "positives": [
         {
           "name": "上昇要因 1",
-          "value": 0.05303975334127489
+          "value": 0.05316194940464577
         }
       ],
       "negatives": [
@@ -277080,7 +277080,7 @@
     }
   ],
   "macroOutlook": {
-    "generatedAt": "2026-12-10T00:11:08.600Z",
+    "generatedAt": "2026-12-10T00:11:49.158Z",
     "model": "Market Regime v1.0",
     "regime": "方向感が定まらない局面",
     "regimeKey": "mixed",
@@ -277154,9 +277154,9 @@
       {
         "id": "fx",
         "label": "ドル円圧力",
-        "value": -0.19654171279482657,
+        "value": -0.1973245892358444,
         "weight": 0.05,
-        "detail": "ドル円 5日 0.31%"
+        "detail": "ドル円 5日 0.32%"
       },
       {
         "id": "dxy",
@@ -277182,16 +277182,16 @@
       {
         "id": "gold",
         "label": "金価格・逃避需要 proxy",
-        "value": -0.018951782973646858,
+        "value": -0.014722028727512382,
         "weight": 0.04,
-        "detail": "金 5日 4.57%"
+        "detail": "金 5日 4.54%"
       },
       {
         "id": "energy",
         "label": "エネルギー価格圧力",
-        "value": 0.6677401905325033,
+        "value": 0.6706165515292691,
         "weight": 0.12,
-        "detail": "原油 5日 -5.40%"
+        "detail": "原油 5日 -5.43%"
       },
       {
         "id": "macro_unemployment",
@@ -277356,7 +277356,7 @@
   },
   "macroData": {
     "status": "ok",
-    "generatedAt": "2026-12-10T00:11:06.085Z",
+    "generatedAt": "2026-12-10T00:11:24.543Z",
     "ageHours": 0,
     "signalCount": 13,
     "signals": [
@@ -279790,6 +279790,14 @@
       "source": "NEWS"
     },
     {
+      "title": "ニュース・分析 - HF Markets",
+      "category": "rates",
+      "score": 0,
+      "date": "Thu, 03 Dec 2026 05:29:10 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRTFjM25lQ3NWN3dZWlRvdi1qUG1rbkp6Wll3WndYRnJfSGpnbnRmUlU0eHJrRWZEb3V3b1VHRnppS1hfaXJ1LTh5OXF0aTJrVkktWmg0VmJMang2Yk1KYWllTW9uaFllaGVFdTBvcnc2cTlCNDhRWExFX0VUNW1LM19SSWpJd0o0Zi1NbDlBS2wzbzhITmdzbFFIS2hHM0xzUzBiU1ZXYjlRMWFfXzVyWmcwSlhNdE12WkZndUpaZFRTM1l3R185aVFPcTBEV3N5Yjl0b0gzUVhIVDNEbjlZRlBiMjg?oc=5",
+      "domain": "www.hfm.com"
+    },
+    {
       "title": "10月半導体販売高増勢維持、本年予測$1.8 trillion；Nvidia証言関連 - セミコンポータル",
       "category": "nvidia",
       "score": 0,
@@ -279822,20 +279830,20 @@
       "domain": "blogs.itmedia.co.jp"
     },
     {
-      "title": "NVIDIAが置かれている経済安全保障上きわめてマズい立場がよく理解できる英文主要経済紙のサマリー「日経を読まなくてもよくなる式」東証プライム社長のセルフAI活用術：経営者が読むNVIDIAのフィジカルAI / ADAS業界日報 by 今泉大輔 - オルタナティブ・ブログ",
-      "category": "nvidia",
-      "score": 0,
-      "date": "Tue, 08 Dec 2026 19:29:38 GMT",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBITkd1TGViZUZqWjM1VHViT3ZFNlpzcE4tZzdIY2ZKZDBucHJQQ2VfVzFHMEh6dE5YVlp2d2R4ZzRiVGFHWkY3ZmE5UEJyTDJMaDFFZEFLWTNDdTYwLXhKTzEzeVI2YmxSUUdB?oc=5",
-      "domain": "blogs.itmedia.co.jp"
-    },
-    {
       "title": "Jensen Huang says he doesn't believe Nvidia sold restricted chips to China - Reuters",
       "category": "nvidia",
       "score": 0,
       "date": "Thu, 03 Dec 2026 18:52:34 GMT",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5XRC1RWlpyQUtSYXBjbGdsSXh0V243cHJGRmt5aHhSbmZWblN1UXN0c29pRFpjMUE5QkhHYWhZWTBja25mN050ZU56YnpzUkpmUGpxLU40cjRxeG5RZXpYLU1rdTh5T294ZHRKZXdsMVU4dTRKYWZSXzBkYnc?oc=5",
       "domain": "www.reuters.com"
+    },
+    {
+      "title": "NVIDIAが置かれている経済安全保障上きわめてマズい立場がよく理解できる英文主要経済紙のサマリー「日経を読まなくてもよくなる式」東証プライム社長のセルフAI活用術：経営者が読むNVIDIAのフィジカルAI / ADAS業界日報 by 今泉大輔 - オルタナティブ・ブログ",
+      "category": "nvidia",
+      "score": 0,
+      "date": "Tue, 08 Dec 2026 19:29:38 GMT",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBITkd1TGViZUZqWjM1VHViT3ZFNlpzcE4tZzdIY2ZKZDBucHJQQ2VfVzFHMEh6dE5YVlp2d2R4ZzRiVGFHWkY3ZmE5UEJyTDJMaDFFZEFLWTNDdTYwLXhKTzEzeVI2YmxSUUdB?oc=5",
+      "domain": "blogs.itmedia.co.jp"
     },
     {
       "title": "Sen. Moreno says Huang has opportunity to be 'hero' or 'villain' at hearing - Reuters",
@@ -279862,20 +279870,20 @@
       "domain": "www.reuters.com"
     },
     {
-      "title": "トラフィグラが最高益、前年の3倍超－イラン戦争で取引急増 - TBS NEWS DIG",
-      "category": "geo",
-      "score": -0.35,
-      "date": "Tue, 08 Dec 2026 23:02:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE55bVBPdmQxTXNyN0V6R0R0RU11SFRPVFBKSkY0Qm4yQ2JjRGh0OGhWOFNISElqMldWVnBfbGkyNFVTWlZ5OHF3cXBjTzlXZmxmNTVibXN5cmkwZFBLWDQzRmZiWUpZTGpIZFg1bkk5Sm9mQXRC?oc=5",
-      "domain": "newsdig.tbs.co.jp"
-    },
-    {
       "title": "アメリカは“弾切れ”に陥ったのか～台湾戦争リスクと日本の安全保障への影響は？【豊島晋作のテレ東ワールドポリティクス】 - テレ東BIZ",
       "category": "geo",
       "score": -0.35,
       "date": "Tue, 08 Dec 2026 07:54:25 GMT",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1iR19EcENLV2ZnblJkWUZ3LURhTjZRMWdid3hqMVg2d3RsTEtDRFJwSVVJZUFQX0tHNUUzQVBHeHFJT2tPUjl2amN5M0NMV1JmRHlUUXViWEprLVhCNlQw?oc=5",
       "domain": "txbiz.tv-tokyo.co.jp"
+    },
+    {
+      "title": "トラフィグラが最高益、前年の3倍超－イラン戦争で取引急増 - TBS NEWS DIG",
+      "category": "geo",
+      "score": -0.35,
+      "date": "Tue, 08 Dec 2026 23:02:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE55bVBPdmQxTXNyN0V6R0R0RU11SFRPVFBKSkY0Qm4yQ2JjRGh0OGhWOFNISElqMldWVnBfbGkyNFVTWlZ5OHF3cXBjTzlXZmxmNTVibXN5cmkwZFBLWDQzRmZiWUpZTGpIZFg1bkk5Sm9mQXRC?oc=5",
+      "domain": "newsdig.tbs.co.jp"
     },
     {
       "title": "【イラン攻撃】ＡＩで作戦、標的も選定 戦争の効率化、暴走懸念 - 山陽新聞",
@@ -279958,14 +279966,6 @@
       "domain": "www.idnfinancials.com"
     },
     {
-      "title": "Smoke shrouds tower in central Riyadh after reported Houthi attack - Reuters",
-      "category": "geo",
-      "score": -0.9,
-      "date": "Wed, 09 Dec 2026 03:41:45 GMT",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1RbnVFZTlDWENOY01GUW5Jejd0U1FCVHVHdnRWYzdVWGNocnlHamJRX2p2RjIzZFRrY3FPR2xaQlh3amtURTZlV2dGWnc5czg4UHpvTmhPZExqeHA3d0VPcjJ1RUtZd29ObVFXTGR4VWFFbVdnUXNHMkhYOFBtdw?oc=5",
-      "domain": "www.reuters.com"
-    },
-    {
       "title": "シリア軍幹部4人がサウジアラビアで死亡 フーシ派の攻撃か - NHKニュース",
       "category": "geo",
       "score": -0.9,
@@ -279974,27 +279974,19 @@
       "domain": "news.web.nhk"
     },
     {
+      "title": "Israeli troops demolish settler outposts in rare West Bank crackdown - Reuters",
+      "category": "geo",
+      "score": -0.35,
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5tNExoQUViTHIzcTBLOW1hVVY1d3RFVEx1T0dHMmJyd1FkcDhBNlZHYWpvTXVZUVJlNlBPV2R3Uk94YjViUWpYc0k1QjhBVlE0d3JMdS1Ndk9BMTdDMWdWbkZrRXhsalRoVnNZ?oc=5",
+      "domain": "www.reuters.com"
+    },
+    {
       "title": "サウジ首都のキングダムタワー、フーシ派の攻撃で損傷 当局発表で13人負傷、被害状況を調査 - NOVAIST",
       "category": "geo",
       "score": -0.9,
       "date": "Wed, 09 Dec 2026 05:32:02 GMT",
       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xSXRQRGNUM2JZZkktMmE5X181bTJSd3JuYjJGUWozQzdqLWNybkRkbFI2S3VXdExGWjRabllvMnBWZGNmV0hxd3VGU1puWUl6QnhuSnlzS0VSTWthRDA4cHN4SjhxTU9UcFpRNFdkeHo?oc=5",
-      "domain": "novaist.jp"
-    },
-    {
-      "title": "'Day of Rage': Clashes as Hezbollah supporters rally against government - Reuters",
-      "category": "geo",
-      "score": 0.9,
-      "date": "Fri, 04 Dec 2026 18:37:08 GMT",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB3SFBOc0ppU1l1ZWxaOVNCSlZsNGoyUjNPWndNMGxUR1VLYlpwNlZJR0ppMlp2SENJYjMzN1dvU3NMcERISThTZEt2YjZjMlNOM0htRFM1bzhUTXRFN2dkbmVuSnJycFM4eFhR?oc=5",
-      "domain": "www.reuters.com"
-    },
-    {
-      "title": "リヤドのファイサリア・タワーに無人機攻撃 フーシ派によるオフィスビルへの攻撃は5回目 - NOVAIST",
-      "category": "geo",
-      "score": -0.9,
-      "date": "Mon, 07 Dec 2026 03:00:04 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ZMVR2dWFVV1ZuZUNtbndmRUJiMmI3MWdVaHZfY2NEU3g3UzdJRW1rdGViYWtBazdzTEpQOExVSEpBV2czZDJ6bWVSRmlRLTZmRUdENkQ4Sk1USURCYVc5eUp6SEM3Zw?oc=5",
       "domain": "novaist.jp"
     },
     {
@@ -280006,11 +279998,27 @@
       "domain": "www.reuters.com"
     },
     {
+      "title": "リヤドのファイサリア・タワーに無人機攻撃 フーシ派によるオフィスビルへの攻撃は5回目 - NOVAIST",
+      "category": "geo",
+      "score": -0.9,
+      "date": "Mon, 07 Dec 2026 03:00:04 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ZMVR2dWFVV1ZuZUNtbndmRUJiMmI3MWdVaHZfY2NEU3g3UzdJRW1rdGViYWtBazdzTEpQOExVSEpBV2czZDJ6bWVSRmlRLTZmRUdENkQ4Sk1USURCYVc5eUp6SEM3Zw?oc=5",
+      "domain": "novaist.jp"
+    },
+    {
       "title": "US-backed peacekeeping force to enter Gaza within 60 days - Reuters",
       "category": "geo",
       "score": 0,
       "date": "Thu, 03 Dec 2026 20:51:47 GMT",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1RUHd2N2Z6T09nZ2JPajRPd0NBTVl0TXM5WHBnU2pmNHdyNmdrV0Ruc01qRWo3TWFRQmtUb2RSeFFqVUpnb1d1NE5qU3RiMTVhclltYk5aLUU3b3gxUzktdmkwdkdJSlpmTUdJ?oc=5",
+      "domain": "www.reuters.com"
+    },
+    {
+      "title": "Floodwaters inundate camp for displaced Palestinians in Khan Younis - Reuters",
+      "category": "geo",
+      "score": 0,
+      "date": "Wed, 09 Dec 2026 03:41:45 GMT",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB4dTZxVmhCZFFBT24yWDYzNGtEcFVWTHBsa0gxZHlBSmxIOHVFeXBWaW40OGNyVWFremVreThyVjhJZzBOWlBsdkVtMnpqai1WSjJ4WnIxbHUxNWNhRks3RDU5YlRSLUJTRjlQVlB3VUZKYkptbkpzcWNRT0JpQQ?oc=5",
       "domain": "www.reuters.com"
     },
     {
@@ -280072,7 +280080,7 @@
   ],
   "eventSignals": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-10T00:11:06.682Z",
+    "generatedAt": "2026-12-10T00:11:25.757Z",
     "status": "ok",
     "coverage": {
       "verified": 2,
@@ -280131,10 +280139,10 @@
     "reason": "",
     "attention": {
       "posts": 219,
-      "authors": 17,
+      "authors": 18,
       "engagement": 0,
       "crediblePosts": 0,
-      "coordinationFlags": 71
+      "coordinationFlags": 67
     },
     "usage": {
       "maxPosts": 30,
@@ -280238,11 +280246,11 @@
         "rssCorroborated": false
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1BNUlTSmczZ1VycDdWRlZidk1CRWI2VExUZTY2Q0x0Q3VUS2Nrc3RqZmFTd3RTczVhczEyY0NBZXVKUWtOVjZjSTZlX2NrMHVzQU9XbHB0S3VlSlBoM29iNWJ0di05bXM?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA4R0FfQ2x0dFhjMkJ1ajRZaURUX2JhRXZ6T0RzT3FYajltWFhpZjk3VEhjeDN3SXd6VExKdHRLZlpudXpyT24wdmtqYmhaMDZrZmdYRnJIcGloajVL?oc=5",
         "title": "⚡WTI原油 急変検知 ↗ 82.50 → 82.89（+0.4752%） 5分間で統計的急変を検知 6時45分 JST #原油 #WTI - X",
         "author": "X",
         "createdAt": "Wed, 09 Dec 2026 21:45:24 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1BNUlTSmczZ1VycDdWRlZidk1CRWI2VExUZTY2Q0x0Q3VUS2Nrc3RqZmFTd3RTczVhczEyY0NBZXVKUWtOVjZjSTZlX2NrMHVzQU9XbHB0S3VlSlBoM29iNWJ0di05bXM?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA4R0FfQ2x0dFhjMkJ1ajRZaURUX2JhRXZ6T0RzT3FYajltWFhpZjk3VEhjeDN3SXd6VExKdHRLZlpudXpyT24wdmtqYmhaMDZrZmdYRnJIcGloajVL?oc=5",
         "category": "oil",
         "sourceClass": "X関連検索結果・投稿者未確認",
         "sourceScore": 0.35,
@@ -280537,52 +280545,6 @@
         "rssCorroborated": false
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTlUteXJYTTNoOVYxdC1VTHNCcXY2c2dsSVp0cjFNT0NKTkJHU1NaaVo4eEhPMUpnb0NXMGNkMVgyQTBEcDZiN2l0R0JRQjRTZDJCc2R2cDFncUdXUjhaMXNTdWJoRTdKMkNhc09XMHFualpiQkRLbnowSXJQUzVuNl9neFNYaXBScThQSUllbDI1SVRXNFRDTndpdGxzMXlFdzBGM2lfRVJVM0U?oc=5",
-        "title": "uic.io/hi/kyusei/kippou/happaku/2025/11/05/ - 検索 - X",
-        "author": "X",
-        "createdAt": "Wed, 09 Dec 2026 14:10:34 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTlUteXJYTTNoOVYxdC1VTHNCcXY2c2dsSVp0cjFNT0NKTkJHU1NaaVo4eEhPMUpnb0NXMGNkMVgyQTBEcDZiN2l0R0JRQjRTZDJCc2R2cDFncUdXUjhaMXNTdWJoRTdKMkNhc09XMHFualpiQkRLbnowSXJQUzVuNl9neFNYaXBScThQSUllbDI1SVRXNFRDTndpdGxzMXlFdzBGM2lfRVJVM0U?oc=5",
-        "category": "oil",
-        "sourceClass": "X関連検索結果・投稿者未確認",
-        "sourceScore": 0.35,
-        "officialUrl": false,
-        "trustedUrl": false,
-        "impactScore": 0,
-        "eventType": "原油関連・方向未確定",
-        "engagement": 0,
-        "independentPosts": 0,
-        "copyClusterPosts": 4,
-        "coordinationFlag": true,
-        "verifiedForSignal": false,
-        "confidence": "同文・類似投稿の集中",
-        "trustScore": 0.35,
-        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
-        "rssCorroborated": false
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYTh5c01rcXUzcjJ5T3p4MlJaS0xzMDUyMjdBUWF6a2dNNnBkalhYdFlvNmF1d3VGbUducGpOSmoyM01GSXlZekRmWlJTbThkUFhUdUM2ZHRQbXJmTE1EQ0FGNkJZOVk5OXRVbXlMTUhnWFgzcjM2cUp6OE9weXRiU3lCU3JEb1o1OG94Q1lyWmFjaEF1RWZCSmg3b0toU2tSdmxFUEJ2RXl4cVU?oc=5",
-        "title": "uic.io/hi/kyusei/kippou/shiroku/2025/08/10/ - 検索 - X",
-        "author": "X",
-        "createdAt": "Wed, 09 Dec 2026 14:03:15 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYTh5c01rcXUzcjJ5T3p4MlJaS0xzMDUyMjdBUWF6a2dNNnBkalhYdFlvNmF1d3VGbUducGpOSmoyM01GSXlZekRmWlJTbThkUFhUdUM2ZHRQbXJmTE1EQ0FGNkJZOVk5OXRVbXlMTUhnWFgzcjM2cUp6OE9weXRiU3lCU3JEb1o1OG94Q1lyWmFjaEF1RWZCSmg3b0toU2tSdmxFUEJ2RXl4cVU?oc=5",
-        "category": "oil",
-        "sourceClass": "X関連検索結果・投稿者未確認",
-        "sourceScore": 0.35,
-        "officialUrl": false,
-        "trustedUrl": false,
-        "impactScore": 0,
-        "eventType": "原油関連・方向未確定",
-        "engagement": 0,
-        "independentPosts": 0,
-        "copyClusterPosts": 4,
-        "coordinationFlag": true,
-        "verifiedForSignal": false,
-        "confidence": "同文・類似投稿の集中",
-        "trustScore": 0.35,
-        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
-        "rssCorroborated": false
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ucGNIYWM2dmd5LXpRbXltSkFvT0hSRnJzZ2JOWERUYWY5bVpQVHRobTFHQmVQeTJFS2tDRmdaVmNxNXVNWlExZ1pXbzdHcE5nVmJza3N1UVFsTVh6eFY2R2Y5SHc3cDQ?oc=5",
         "title": "愛知・名古屋アジア大会。表彰台に上がったイランの女子選手たちは笑いながら泣いていた。危険と隣り合わせの練習、命がけで競技を続けた。アジア・パラ大会には、内戦で左手を失ったスリランカの選手らもいた。彼らが戦争に奪われなかったものは何かhttps://t.co/AzNJDZ6h - X",
         "author": "X",
@@ -280629,6 +280591,29 @@
         "rssCorroborated": false
       },
       {
+        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9uYlZOMVRIaWtSVzN5VWhDVmZfMmJELWd1dU04bkpOUE1ud0JUUG5UY3FpNEFpWnVPdUxManEtRm9xeV9vNTFTMTNXUE1PZnVidEd4MVR2S2VaeWVPa3FLdDllaDJ6eXpJeTNyekRB?oc=5",
+        "title": "【ネットショップ更新のお知らせ】 ミュンヘン新着更新しました。 イラン Qalat Payeen産 ズニアイト（ズニ石）です。 ズニアイトの一覧ページはこちら https://t.co/99PTHjSofC - X",
+        "author": "X",
+        "createdAt": "Wed, 09 Dec 2026 13:00:02 GMT",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9uYlZOMVRIaWtSVzN5VWhDVmZfMmJELWd1dU04bkpOUE1ud0JUUG5UY3FpNEFpWnVPdUxManEtRm9xeV9vNTFTMTNXUE1PZnVidEd4MVR2S2VaeWVPa3FLdDllaDJ6eXpJeTNyekRB?oc=5",
+        "category": "geo",
+        "sourceClass": "X関連検索結果・投稿者未確認",
+        "sourceScore": 0.35,
+        "officialUrl": false,
+        "trustedUrl": false,
+        "impactScore": -0.2,
+        "eventType": "地政学リスク",
+        "engagement": 0,
+        "independentPosts": 0,
+        "copyClusterPosts": 8,
+        "coordinationFlag": true,
+        "verifiedForSignal": false,
+        "confidence": "同文・類似投稿の集中",
+        "trustScore": 0.35,
+        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
+        "rssCorroborated": false
+      },
+      {
         "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mUEFwaHFfbjJCdGhWRzEzOThMelVQLUJoRzM3MjNSZzZZZ0tHOVRlQlNQdV9FVWRkWFdHNklKMWl5SkYxTVU4U3ZDVlhFbDQzd0tzZVdYWDNxYUxrc2ljLVUwcWV2UQ?oc=5",
         "title": "世界的サイバー攻撃に「イラン関与の可能性が極めて高い」と英安保担当相 https://t.co/yr0vUTXxD5 - X",
         "author": "X",
@@ -280647,29 +280632,6 @@
         "coordinationFlag": false,
         "verifiedForSignal": false,
         "confidence": "検索掲載のみ・未確認",
-        "trustScore": 0.35,
-        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
-        "rssCorroborated": false
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOamU0cVpCNGpsVGttVkROSWNSNU1aSnRONEtaV19lYTduNkNZeXpYOHV6STUzXy1XSnZUYlZ5REJnaTNmTjhUX0tUWFBJMFo4ZE1lVW85ODV3NEQ5eUFWSzZNMnJTZEVqQjA5RnpROTc4VDViRWV0MGRGa1JSSkRzN1hNSGpycWNjbDZiZTZkenYtNWlITG1tVWZfS1ExUjdLa0lyckxKTWdQZw?oc=5",
-        "title": "uic.io/hi/kyusei/kippou/ippaku/2025/08/10/ - 検索 - X",
-        "author": "X",
-        "createdAt": "Wed, 09 Dec 2026 11:38:49 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOamU0cVpCNGpsVGttVkROSWNSNU1aSnRONEtaV19lYTduNkNZeXpYOHV6STUzXy1XSnZUYlZ5REJnaTNmTjhUX0tUWFBJMFo4ZE1lVW85ODV3NEQ5eUFWSzZNMnJTZEVqQjA5RnpROTc4VDViRWV0MGRGa1JSSkRzN1hNSGpycWNjbDZiZTZkenYtNWlITG1tVWZfS1ExUjdLa0lyckxKTWdQZw?oc=5",
-        "category": "oil",
-        "sourceClass": "X関連検索結果・投稿者未確認",
-        "sourceScore": 0.35,
-        "officialUrl": false,
-        "trustedUrl": false,
-        "impactScore": 0,
-        "eventType": "原油関連・方向未確定",
-        "engagement": 0,
-        "independentPosts": 0,
-        "copyClusterPosts": 4,
-        "coordinationFlag": true,
-        "verifiedForSignal": false,
-        "confidence": "同文・類似投稿の集中",
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
@@ -280781,10 +280743,10 @@
         "eventType": "原油関連・方向未確定",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 4,
-        "coordinationFlag": true,
+        "copyClusterPosts": 1,
+        "coordinationFlag": false,
         "verifiedForSignal": false,
-        "confidence": "同文・類似投稿の集中",
+        "confidence": "検索掲載のみ・未確認",
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
@@ -280834,12 +280796,58 @@
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5PcW1oaWJzcTY1WWgzYlZYZlFCSHZDRm51RmtVVWoyRmVtVVBpN1pwYVBvSkwyNDFoejBEQjlVaXFPcUNabmVPOThSbUFMek9WZ1B0SGZLOGtqU0lfdFE?oc=5",
+        "title": "「影のタンカー」 イラン戦争で正規取引に転換進む 砲火くぐるホルムズ海峡の航行で巨額報酬、かつてイランやロシアの制裁対象原油を非合法で運んだ老朽船群の船主を魅了 https://t.co/fTTgSSw8Ci - X",
+        "author": "X",
+        "createdAt": "Wed, 09 Dec 2026 10:00:09 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5PcW1oaWJzcTY1WWgzYlZYZlFCSHZDRm51RmtVVWoyRmVtVVBpN1pwYVBvSkwyNDFoejBEQjlVaXFPcUNabmVPOThSbUFMek9WZ1B0SGZLOGtqU0lfdFE?oc=5",
+        "category": "oil",
+        "sourceClass": "X関連検索結果・投稿者未確認",
+        "sourceScore": 0.35,
+        "officialUrl": false,
+        "trustedUrl": false,
+        "impactScore": 0,
+        "eventType": "原油関連・方向未確定",
+        "engagement": 0,
+        "independentPosts": 0,
+        "copyClusterPosts": 0,
+        "coordinationFlag": false,
+        "verifiedForSignal": false,
+        "confidence": "検索掲載のみ・未確認",
+        "trustScore": 0.35,
+        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
+        "rssCorroborated": false
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1WRmFGU2RCbllwMGI1MnlSdDN5Y2I4T09wVi1qYXNJY0p3OTctWHNoVldRa0NQeUFHYjVsbEZpVzFVMGFscWxEREExSWV2SkkxNlpNMjd6S05JMTdxV3VZcA?oc=5",
+        "title": "⋰ 1.2(土)〜上映決定 🦵『#カンダハール』🦵 ⋱ 監督・脚本：#モフセン・マフマルバフ 出演：#ニルファー・パズィラ #ハッサン・タンタイ #サドュー・ティモリー 「私はアフガン女性の幾つもの牢獄を逃れた だが今は、全ての牢獄に囚われている気分だ」 戦乱で祖国アフガニスタンを離れ、 - X",
+        "author": "X",
+        "createdAt": "Wed, 09 Dec 2026 10:00:04 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1WRmFGU2RCbllwMGI1MnlSdDN5Y2I4T09wVi1qYXNJY0p3OTctWHNoVldRa0NQeUFHYjVsbEZpVzFVMGFscWxEREExSWV2SkkxNlpNMjd6S05JMTdxV3VZcA?oc=5",
+        "category": "geo",
+        "sourceClass": "X関連検索結果・投稿者未確認",
+        "sourceScore": 0.35,
+        "officialUrl": false,
+        "trustedUrl": false,
+        "impactScore": -0.2,
+        "eventType": "地政学リスク",
+        "engagement": 0,
+        "independentPosts": 0,
+        "copyClusterPosts": 0,
+        "coordinationFlag": false,
+        "verifiedForSignal": false,
+        "confidence": "検索掲載のみ・未確認",
+        "trustScore": 0.35,
+        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
+        "rssCorroborated": false
       }
     ]
   },
   "earningsCalendar": {
     "asOfDate": "2026-12-09",
-    "generatedAt": "2026-12-10T00:11:08.035Z",
+    "generatedAt": "2026-12-10T00:11:44.272Z",
     "status": "ok",
     "source": "Nasdaq public earnings calendar",
     "window": {
