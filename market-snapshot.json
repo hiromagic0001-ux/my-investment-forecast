@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T00:10:43.325Z",
+  "generatedAt": "2026-12-10T00:11:08.600Z",
   "date": "2026-12-10",
   "status": "ok",
   "quotes": {
@@ -22333,22 +22333,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "fx": {
-      "price": 161.0959930419922,
-      "day": 0.22521652313116647,
-      "week": 0.3225784994545622,
-      "month": 1.5065632357843084,
-      "vol": 3.729600172567475,
-      "avg60": 158.56106669108073,
+      "price": 161.0800018310547,
+      "day": 0.2152676563194289,
+      "week": 0.3126199679958752,
+      "month": 1.496487175954453,
+      "vol": 3.722214689296708,
+      "avg60": 158.56080017089843,
       "technical": {
-        "sma5": 160.76739807128905,
-        "sma25": 159.59907958984374,
-        "sma75": 158.1107598876953,
-        "sma200": 159.16181526184081,
-        "bbMiddle": 159.88824920654298,
-        "bbUpper": 161.23091384343218,
-        "bbLower": 158.54558456965378,
-        "bbPercentB": 0.9497563286716981,
-        "bbWidth": 1.6795038328986238,
+        "sma5": 160.76419982910156,
+        "sma25": 159.59843994140624,
+        "sma75": 158.11054667154949,
+        "sma200": 159.16173530578612,
+        "bbMiddle": 159.8874496459961,
+        "bbUpper": 161.22725246699534,
+        "bbLower": 158.54764682499686,
+        "bbPercentB": 0.9450476467011654,
+        "bbWidth": 1.675932443685445,
         "bbWidthPercentile": 0.4166666666666667,
         "squeeze": false,
         "bbState": "上限寄り",
@@ -25242,14 +25242,14 @@
         },
         {
           "dateISO": "2026-12-10",
-          "price": 161.0959930419922,
-          "sma5": 160.76739807128905,
-          "sma25": 159.59907958984374,
-          "sma75": 158.1107598876953,
-          "sma200": 159.16181526184081,
-          "bbMiddle": 159.88824920654298,
-          "bbUpper": 161.23091384343218,
-          "bbLower": 158.54558456965378
+          "price": 161.0800018310547,
+          "sma5": 160.76419982910156,
+          "sma25": 159.59843994140624,
+          "sma75": 158.11054667154949,
+          "sma200": 159.16173530578612,
+          "bbMiddle": 159.8874496459961,
+          "bbUpper": 161.22725246699534,
+          "bbLower": 158.54764682499686
         }
       ],
       "dateISO": "2026-12-10",
@@ -42134,22 +42134,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "gold": {
-      "price": 3848,
-      "day": 1.3404940885063166,
-      "week": 4.579426552520727,
-      "month": -6.477093206951023,
-      "vol": 32.916543590002185,
-      "avg60": 4020.069991048177,
+      "price": 3847.800048828125,
+      "day": 1.3352281969909008,
+      "week": 4.5739923584216635,
+      "month": -6.481952878159558,
+      "vol": 32.91389998904995,
+      "avg60": 4020.066658528646,
       "technical": {
-        "sma5": 3796.82001953125,
-        "sma25": 3807.359990234375,
-        "sma75": 4112.739983723958,
-        "sma200": 4363.514499511719,
-        "bbMiddle": 3738.8949951171876,
-        "bbUpper": 3993.7875446781677,
-        "bbLower": 3484.0024455562075,
-        "bbPercentB": 0.7140215653041485,
-        "bbWidth": 13.634646059536692,
+        "sma5": 3796.780029296875,
+        "sma25": 3807.3519921875,
+        "sma75": 4112.737317708334,
+        "sma200": 4363.51349975586,
+        "bbMiddle": 3738.8849975585936,
+        "bbUpper": 3993.760443901612,
+        "bbLower": 3484.0095512155754,
+        "bbPercentB": 0.7136632869745928,
+        "bbWidth": 13.633767634438934,
         "bbWidthPercentile": 0.8,
         "squeeze": false,
         "bbState": "バンド内",
@@ -44944,36 +44944,36 @@
         },
         {
           "dateISO": "2026-12-10",
-          "price": 3848,
-          "sma5": 3796.82001953125,
-          "sma25": 3807.359990234375,
-          "sma75": 4112.739983723958,
-          "sma200": 4363.514499511719,
-          "bbMiddle": 3738.8949951171876,
-          "bbUpper": 3993.7875446781677,
-          "bbLower": 3484.0024455562075
+          "price": 3847.800048828125,
+          "sma5": 3796.780029296875,
+          "sma25": 3807.3519921875,
+          "sma75": 4112.737317708334,
+          "sma200": 4363.51349975586,
+          "bbMiddle": 3738.8849975585936,
+          "bbUpper": 3993.760443901612,
+          "bbLower": 3484.0095512155754
         }
       ],
       "dateISO": "2026-12-10",
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "copper": {
-      "price": 5.675000190734863,
-      "day": 3.1349410580749915,
-      "week": 1.5387361281899326,
-      "month": -10.326295718464063,
-      "vol": 36.498448439940184,
-      "avg60": 6.248783342043558,
+      "price": 5.674499988555908,
+      "day": 3.1258506051217383,
+      "week": 1.5297863668943146,
+      "month": -10.334199679833056,
+      "vol": 36.48906764800001,
+      "avg60": 6.248775005340576,
       "technical": {
-        "sma5": 5.56850004196167,
-        "sma25": 5.797040023803711,
-        "sma75": 6.311100006103516,
-        "sma200": 6.205467503070832,
-        "bbMiddle": 5.675400042533875,
-        "bbUpper": 6.209480802001858,
-        "bbLower": 5.141319283065892,
-        "bbPercentB": 0.49962566354252314,
-        "bbWidth": 18.82090268405235,
+        "sma5": 5.5684000015258786,
+        "sma25": 5.797020015716552,
+        "sma75": 6.31109333674113,
+        "sma200": 6.2054650020599365,
+        "bbMiddle": 5.675375032424927,
+        "bbUpper": 6.209455911295361,
+        "bbLower": 5.141294153554492,
+        "bbPercentB": 0.49918079461029474,
+        "bbWidth": 18.820989831300608,
         "bbWidthPercentile": 0.8,
         "squeeze": false,
         "bbState": "バンド内",
@@ -47768,14 +47768,14 @@
         },
         {
           "dateISO": "2026-12-10",
-          "price": 5.675000190734863,
-          "sma5": 5.56850004196167,
-          "sma25": 5.797040023803711,
-          "sma75": 6.311100006103516,
-          "sma200": 6.205467503070832,
-          "bbMiddle": 5.675400042533875,
-          "bbUpper": 6.209480802001858,
-          "bbLower": 5.141319283065892
+          "price": 5.674499988555908,
+          "sma5": 5.5684000015258786,
+          "sma25": 5.797020015716552,
+          "sma75": 6.31109333674113,
+          "sma200": 6.2054650020599365,
+          "bbMiddle": 5.675375032424927,
+          "bbUpper": 6.209455911295361,
+          "bbLower": 5.141294153554492
         }
       ],
       "dateISO": "2026-12-10",
@@ -276781,7 +276781,7 @@
       "actualDate": null,
       "hit": null,
       "quality": 0.9136925880998452,
-      "score": -0.6257583858966431,
+      "score": -0.6261676847664664,
       "coverage": 1,
       "newsCoverage": 1,
       "missingFeeds": [],
@@ -276977,10 +276977,10 @@
           }
         ]
       },
-      "probability": 43.9,
+      "probability": 43.8,
       "direction": "下落",
       "probs": [
-        43.9
+        43.8
       ],
       "rangeLow": 397.32796650101017,
       "rangeHigh": 415.6473270896266,
@@ -276989,7 +276989,7 @@
       "actualDate": null,
       "hit": null,
       "quality": 0.9155666629907825,
-      "score": -0.38925227408243285,
+      "score": -0.38953581451870517,
       "coverage": 1,
       "newsCoverage": 1,
       "missingFeeds": [],
@@ -277080,7 +277080,7 @@
     }
   ],
   "macroOutlook": {
-    "generatedAt": "2026-12-10T00:10:43.325Z",
+    "generatedAt": "2026-12-10T00:11:08.600Z",
     "model": "Market Regime v1.0",
     "regime": "方向感が定まらない局面",
     "regimeKey": "mixed",
@@ -277154,9 +277154,9 @@
       {
         "id": "fx",
         "label": "ドル円圧力",
-        "value": -0.19904309849661517,
+        "value": -0.19654171279482657,
         "weight": 0.05,
-        "detail": "ドル円 5日 0.32%"
+        "detail": "ドル円 5日 0.31%"
       },
       {
         "id": "dxy",
@@ -277168,9 +277168,9 @@
       {
         "id": "copper",
         "label": "銅価格・製造業需要 proxy",
-        "value": -0.4009095763089583,
+        "value": -0.4019760064745792,
         "weight": 0.08,
-        "detail": "銅 5日 1.54%"
+        "detail": "銅 5日 1.53%"
       },
       {
         "id": "credit",
@@ -277182,9 +277182,9 @@
       {
         "id": "gold",
         "label": "金価格・逃避需要 proxy",
-        "value": -0.019602331091503333,
+        "value": -0.018951782973646858,
         "weight": 0.04,
-        "detail": "金 5日 4.58%"
+        "detail": "金 5日 4.57%"
       },
       {
         "id": "energy",
@@ -277356,7 +277356,7 @@
   },
   "macroData": {
     "status": "ok",
-    "generatedAt": "2026-12-10T00:10:19.873Z",
+    "generatedAt": "2026-12-10T00:11:06.085Z",
     "ageHours": 0,
     "signalCount": 13,
     "signals": [
@@ -277627,62 +277627,6 @@
       }
     ],
     "error": null
-  },
-  "eventSignals": {
-    "schemaVersion": 1,
-    "generatedAt": "2026-12-10T00:10:20.686Z",
-    "status": "ok",
-    "coverage": {
-      "verified": 2,
-      "total": 2,
-      "quality": 1
-    },
-    "fomc": {
-      "status": "verified",
-      "date": "2026-12-09",
-      "decision": "raise",
-      "moveBps": 25,
-      "targetRange": "4.00〜4.25%",
-      "dotPlot2027Median": 4.6,
-      "previousDotPlot2027Median": 4.1,
-      "score": -0.55,
-      "effectiveScore": -0.49814801534514874,
-      "ageDays": 1,
-      "title": "FOMC公式声明・政策金利決定",
-      "source": "Federal Reserve",
-      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "rationale": [
-        "政策金利を0.25ポイント引き上げ、4.00〜4.25%へ（12対0）",
-        "2027年末の政策金利中央値は4.6%。9月時点の4.1%から0.5ポイント上昇",
-        "利上げ自体の予想との差は別途測定せず、声明・政策見通しの方向を評価"
-      ],
-      "surpriseMeasured": false
-    },
-    "nvidiaEarnings": {
-      "status": "verified",
-      "date": "2026-11-17",
-      "quarter": "FY2027 第3四半期",
-      "revenueB": 115.8,
-      "revenueYoY": 103,
-      "dataCenterRevenueB": 107.6,
-      "dataCenterYoY": 110,
-      "nonGaapEps": 2.7,
-      "nextQuarterRevenueGuidanceB": 130,
-      "score": 0.65,
-      "effectiveScore": 0.30423826629742157,
-      "ageDays": 23,
-      "title": "NVIDIA公式決算",
-      "source": "NVIDIA Investor Relations",
-      "sourceUrl": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
-      "rationale": [
-        "売上高 115.8十億ドル（前年比 103%）",
-        "データセンター売上 107.6十億ドル（前年比 110%）",
-        "次四半期売上見通し 130.0十億ドル",
-        "市場予想とのEPS比較は取得できた場合のみ別途評価。好決算＝株価上昇とは断定しない"
-      ],
-      "sourceIndexError": "Error: HTTP 403 https://investor.nvidia.com/news/"
-    },
-    "note": "イベントの影響は指数別の感応度と発表からの経過日数で減衰。市場予想との差が取得できない場合はサプライズとして扱わない。"
   },
   "news": [
     {
@@ -280126,6 +280070,62 @@
       "domain": "tradersunion.com"
     }
   ],
+  "eventSignals": {
+    "schemaVersion": 1,
+    "generatedAt": "2026-12-10T00:11:06.682Z",
+    "status": "ok",
+    "coverage": {
+      "verified": 2,
+      "total": 2,
+      "quality": 1
+    },
+    "fomc": {
+      "status": "verified",
+      "date": "2026-12-09",
+      "decision": "raise",
+      "moveBps": 25,
+      "targetRange": "4.00〜4.25%",
+      "dotPlot2027Median": 4.6,
+      "previousDotPlot2027Median": 4.1,
+      "score": -0.55,
+      "effectiveScore": -0.49814801534514874,
+      "ageDays": 1,
+      "title": "FOMC公式声明・政策金利決定",
+      "source": "Federal Reserve",
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "rationale": [
+        "政策金利を0.25ポイント引き上げ、4.00〜4.25%へ（12対0）",
+        "2027年末の政策金利中央値は4.6%。9月時点の4.1%から0.5ポイント上昇",
+        "利上げ自体の予想との差は別途測定せず、声明・政策見通しの方向を評価"
+      ],
+      "surpriseMeasured": false
+    },
+    "nvidiaEarnings": {
+      "status": "verified",
+      "date": "2026-11-17",
+      "quarter": "FY2027 第3四半期",
+      "revenueB": 115.8,
+      "revenueYoY": 103,
+      "dataCenterRevenueB": 107.6,
+      "dataCenterYoY": 110,
+      "nonGaapEps": 2.68,
+      "nextQuarterRevenueGuidanceB": 130,
+      "score": 0.65,
+      "effectiveScore": 0.30423826629742157,
+      "ageDays": 23,
+      "title": "NVIDIA公式決算",
+      "source": "NVIDIA Investor Relations",
+      "sourceUrl": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+      "rationale": [
+        "売上高 115.8十億ドル（前年比 103%）",
+        "データセンター売上 107.6十億ドル（前年比 110%）",
+        "次四半期売上見通し 130.0十億ドル",
+        "市場予想とのEPS比較は取得できた場合のみ別途評価。好決算＝株価上昇とは断定しない"
+      ],
+      "sourceIndexError": "Error: HTTP 403 https://investor.nvidia.com/news/"
+    },
+    "note": "イベントの影響は指数別の感応度と発表からの経過日数で減衰。市場予想との差が取得できない場合はサプライズとして扱わない。"
+  },
   "xSignals": {
     "status": "free-indexed",
     "reason": "",
@@ -280839,7 +280839,7 @@
   },
   "earningsCalendar": {
     "asOfDate": "2026-12-09",
-    "generatedAt": "2026-12-10T00:10:38.328Z",
+    "generatedAt": "2026-12-10T00:11:08.035Z",
     "status": "ok",
     "source": "Nasdaq public earnings calendar",
     "window": {
