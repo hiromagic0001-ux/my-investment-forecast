@@ -1,8 +1,10 @@
 import fs from "node:fs/promises";
 import { fetchFreeXSignals } from "./free-x-signals.mjs";
 import { fetchEarningsCalendar } from "./earnings-calendar.mjs";
+import { fetchEventSignals } from "./event-signals.mjs";
 let macroData={status:"missing",signals:[],series:[],error:"macro-data.json not found"};
 try{macroData=JSON.parse(await fs.readFile("macro-data.json","utf8"));}catch{}
+const eventSignals=await fetchEventSignals();
 
 const assets = [
   {id:"fang",name:"NYSE FANG+（参考）",ticker:"^NYFANG",exp:{us:.22,nasdaq:.34,semi:.42,nvda:.28,fx:.08,rates:-.34,oil:-.14,risk:.22,japan:.02}},
@@ -23,7 +25,7 @@ try{const previous=JSON.parse(await fs.readFile("market-snapshot.json","utf8"));
 // The completed snapshot below replaces this placeholder when collection succeeds.
 await fs.writeFile("market-snapshot.json",JSON.stringify({
  schemaVersion:1,generatedAt:new Date().toISOString(),date:jstDate,status:"collecting",
- quotes:{},forecasts:[],news:[],xSignals:{status:"pending",posts:[]},
+ quotes:{},forecasts:[],news:[],eventSignals:{status:"collecting"},xSignals:{status:"pending",posts:[]},
  source:"server-side GitHub Actions market collector",
  note:"Collection is in progress; this placeholder is not a completed forecast."
 },null,2)+"\n");
@@ -355,8 +357,15 @@ function forecast(a){
  const macroDen=macroKeys.reduce((sum,k)=>sum+Math.abs(macroWeights[k]),0);
  const macroScore=macroDen?macroKeys.reduce((sum,k)=>sum+macroById[k]*macroWeights[k],0)/macroDen:0;
  const macroContribution=macroScore*(a.id==="fang"?.14:.09);
+ const eventFomc=eventSignals.fomc||{},eventNvda=eventSignals.nvidiaEarnings||{};
+ const fomcWeight=a.id==="fang"?.11:a.id==="nikkei"?.07:.06;
+ const nvdaEarningsWeight=a.id==="fang"?.08:a.id==="nikkei"?.045:.03;
+ const fomcContribution=Number(eventFomc.effectiveScore||0)*fomcWeight;
+ const nvdaEarningsContribution=Number(eventNvda.effectiveScore||0)*nvdaEarningsWeight;
  const parts=[
   macroContribution,
+  fomcContribution,
+  nvdaEarningsContribution,
   clamp(own.week/2.8,-1,1)*.24,
   clamp(own.month/7,-1,1)*.18,
   clamp((12-own.vol)/18,-.5,.5)*.05,
@@ -392,14 +401,20 @@ function forecast(a){
  const attentionHeat=0; // RSS検索ヒット数はX上の実際の注目度ではないため、予測レンジに使わない
  const authorConcentration=0; // RSS検索結果では投稿者集中度を測定できない
  const attentionRisk=attentionHeat*(.5+.5*authorConcentration);
- const quality=clamp(baseQuality*(1-attentionRisk*.12)*(a.id==="fang"?1:1-fxRisk.score*.08)*(1-earningsRisk.score*.18),.2,1);
+ const eventCoverage=Number(eventSignals.coverage?.quality||0);
+ const macroAgeHours=Number.isFinite(Date.parse(macroData.generatedAt||""))?Math.max(0,(Date.now()-Date.parse(macroData.generatedAt))/3600000):Infinity;
+ const macroFresh=macroAgeHours<=6&&macroData.status==="ok";
+ const macroFreshnessFactor=macroFresh?1:(macroAgeHours<=12&&macroData.status==="partial"?.9:.75);
+ const eventCoverageFactor=.75+.25*eventCoverage;
+ const quality=clamp(baseQuality*(1-attentionRisk*.12)*(a.id==="fang"?1:1-fxRisk.score*.08)*(1-earningsRisk.score*.18)*eventCoverageFactor*macroFreshnessFactor,.2,1);
  // Missing news feeds reduce quality and pull the forecast toward neutral; they do not silently erase a forecast.
  const probability=Math.round(clamp(50+score*.75*23*quality,28,72)*10)/10;
  const sigma=(own.vol/Math.sqrt(252))/100,rangePct=Math.max(.003,sigma*1.5*(1+attentionHeat*.2+earningsRisk.score*.8));
  const positives=parts.filter(p=>p>.035).map((v,i)=>({name:"上昇要因 "+(i+1),value:v}));
  const negatives=parts.filter(p=>p<-.035).map((v,i)=>({name:"下落要因 "+(i+1),value:v}));
  const relatedNews=signalNews.filter(n=>relFor(a,n.category)>0).slice(0,8).map(n=>({title:n.title,category:n.category,score:n.score,link:n.link}));
- return {id:a.id,name:a.name,macroScore:Number(macroScore.toFixed(3)),macroSignalsUsed:macroKeys.length,basePrice:own.price,baseDate:own.dateISO,technical:own.technical,fxInterventionRisk:fxRisk,earningsRisk,probability,direction:probability>=50?"上昇":"下落",probs:[probability],rangeLow:own.price*(1-rangePct*(1+earningsRisk.pricedInScore*.2)),rangeHigh:own.price*(1+rangePct),actual:null,actualUp:null,actualDate:null,hit:null,quality,score,coverage,newsCoverage,missingFeeds,positives,negatives,news:relatedNews,modelVersion:"2.4.0",source:"GitHub Actions server-side model"};
+ const eventFactors=[{id:"fomc",label:"FOMC政策決定",contribution:fomcContribution,status:eventFomc.status,date:eventFomc.date,score:eventFomc.effectiveScore,sourceUrl:eventFomc.sourceUrl},{id:"nvidiaEarnings",label:"NVIDIA決算・会社見通し",contribution:nvdaEarningsContribution,status:eventNvda.status,date:eventNvda.date,score:eventNvda.effectiveScore,sourceUrl:eventNvda.sourceUrl}];
+ return {id:a.id,name:a.name,macroScore:Number(macroScore.toFixed(3)),macroSignalsUsed:macroKeys.length,macroDataAgeHours:Number.isFinite(macroAgeHours)?Number(macroAgeHours.toFixed(1)):null,macroFresh,eventCoverage,eventSignalsUsed:eventFactors.filter(x=>x.status==="verified").length,eventFactors,basePrice:own.price,baseDate:own.dateISO,technical:own.technical,fxInterventionRisk:fxRisk,earningsRisk,probability,direction:probability>=50?"上昇":"下落",probs:[probability],rangeLow:own.price*(1-rangePct*(1+earningsRisk.pricedInScore*.2)),rangeHigh:own.price*(1+rangePct),actual:null,actualUp:null,actualDate:null,hit:null,quality,score,coverage,newsCoverage,missingFeeds,positives,negatives,news:relatedNews,modelVersion:"2.5.0",source:"GitHub Actions server-side model"};
 }
 function buildMacroOutlook(){
  const q=quotes, valid=id=>q[id]&&Number.isFinite(q[id].week)&&Number.isFinite(q[id].day);
@@ -447,12 +462,14 @@ const marketSnapshot={
  schemaVersion:1,
  generatedAt:new Date().toISOString(),
  date:jstDate,
- status:assets.every(a=>quotes[a.id])?"ok":"partial",
+ status:(assets.every(a=>quotes[a.id])&&eventSignals.coverage?.verified===2)?"ok":"partial",
  quotes,
  forecasts:liveResults,
  macroOutlook,
- macroData:{status:macroData.status,generatedAt:macroData.generatedAt,signalCount:(macroData.signals||[]).length,signals:macroData.signals||[],series:macroData.series||[],error:macroData.error||null},
+ macroData:{status:macroData.status,generatedAt:macroData.generatedAt,ageHours:Number.isFinite(Date.parse(macroData.generatedAt||""))?Number(Math.max(0,(Date.now()-Date.parse(macroData.generatedAt))/3600000).toFixed(1)):null,signalCount:(macroData.signals||[]).length,signals:macroData.signals||[],series:macroData.series||[],error:macroData.error||null},
+ eventSignals,
  news:signalNews,
+ eventSignals,
  xSignals:{status:xSignals.status,reason:xSignals.reason,attention:xSignals.attention,usage:xSignals.usage,posts:xSignals.posts},
  earningsCalendar,
  asiaIntraday:previousAsiaIntraday,
@@ -481,7 +498,7 @@ if(!["Sat","Sun"].includes(dayName)&&!history.some(x=>x.date===jstDate)){
  if(results.every(Boolean)&&!stale.length&&criticalOilAvailable){
   const marketContext=Object.fromEntries(Object.entries(quotes).map(([id,q])=>[id,{price:q.price,day:q.day,week:q.week,avg60:q.avg60,dateISO:q.dateISO,technical:q.technical||null}]));
   const newsContext=signalNews.map(n=>({title:n.title,category:n.category,score:n.score,date:n.date,link:n.link,source:n.source||"RSS",trustScore:n.trustScore??1}));
-  history.push({date:jstDate,savedAt:new Date().toISOString(),modelVersion:"2.3.0",fxInterventionRisk:fxInterventionRisk(quotes.fx),earningsCalendarStatus:earningsCalendar.status,earningsRisk:results.map(x=>({id:x.id,...x.earningsRisk})),results,newsCount:news.length,xCount:xSignals.posts.length,xAttention,marketContext,newsContext});
+  history.push({date:jstDate,savedAt:new Date().toISOString(),modelVersion:"2.5.0",fxInterventionRisk:fxInterventionRisk(quotes.fx),earningsCalendarStatus:earningsCalendar.status,earningsRisk:results.map(x=>({id:x.id,...x.earningsRisk})),eventSignals,results,newsCount:news.length,xCount:xSignals.posts.length,xAttention,marketContext,newsContext});
  }else{
   console.log("Forecast not saved: stale or missing critical data",JSON.stringify({stale,criticalOilAvailable}));
  }
