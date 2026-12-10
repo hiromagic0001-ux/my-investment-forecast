@@ -84,7 +84,8 @@ async function fetchNvidiaEarnings(){
   const revenueYoY=extractNumber(body,/Revenue of \$[\d,.]+\s+billion,\s*up\s+([\d,.]+)%\s+from a year ago/i);
   const dataCenterRevenueB=extractNumber(body,/Data Center revenue of \$([\d,.]+)\s+billion/i);
   const dataCenterYoY=extractNumber(body,/Data Center revenue of \$[\d,.]+\s+billion,\s*up\s+([\d,.]+)%\s+from a year ago/i);
-  const nonGaapEps=extractNumber(body,/non-GAAP earnings per diluted share (?:were|of)\s*\$([\d,.]+)/i);
+  const epsPair=body.match(/GAAP and non-GAAP earnings per diluted share were \$([\d,.]+) and \$([\d,.]+)/i);
+  const nonGaapEps=epsPair?Number(epsPair[2].replace(/,/g,"")):extractNumber(body,/non-GAAP earnings per diluted share (?:were|of)\s*\$([\d,.]+)/i);
   const nextQuarterRevenueGuidanceB=extractNumber(body,/Revenue is expected to be \$([\d,.]+)\s+billion/i);
   const dateMatch=body.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(20\d{2})\b/i);
   const date=dateMatch?new Date(Date.parse(dateMatch[0])).toISOString().slice(0,10):null;
