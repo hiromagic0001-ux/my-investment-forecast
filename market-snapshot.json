@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T00:10:06.561Z",
+  "generatedAt": "2026-12-10T00:10:43.325Z",
   "date": "2026-12-10",
   "status": "ok",
   "quotes": {
@@ -22333,22 +22333,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "fx": {
-      "price": 161.11900329589844,
-      "day": 0.23953225896331531,
-      "week": 0.33690814204971886,
-      "month": 1.521061993631112,
-      "vol": 3.7407828811718074,
-      "avg60": 158.5614501953125,
+      "price": 161.0959930419922,
+      "day": 0.22521652313116647,
+      "week": 0.3225784994545622,
+      "month": 1.5065632357843084,
+      "vol": 3.729600172567475,
+      "avg60": 158.56106669108073,
       "technical": {
-        "sma5": 160.77200012207032,
-        "sma25": 159.6,
-        "sma75": 158.11106669108074,
-        "sma200": 159.16193031311036,
-        "bbMiddle": 159.88939971923827,
-        "bbUpper": 161.23623494439198,
-        "bbLower": 158.54256449408456,
-        "bbPercentB": 0.956478845257346,
-        "bbWidth": 1.6847085892106914,
+        "sma5": 160.76739807128905,
+        "sma25": 159.59907958984374,
+        "sma75": 158.1107598876953,
+        "sma200": 159.16181526184081,
+        "bbMiddle": 159.88824920654298,
+        "bbUpper": 161.23091384343218,
+        "bbLower": 158.54558456965378,
+        "bbPercentB": 0.9497563286716981,
+        "bbWidth": 1.6795038328986238,
         "bbWidthPercentile": 0.4166666666666667,
         "squeeze": false,
         "bbState": "上限寄り",
@@ -25242,14 +25242,14 @@
         },
         {
           "dateISO": "2026-12-10",
-          "price": 161.11900329589844,
-          "sma5": 160.77200012207032,
-          "sma25": 159.6,
-          "sma75": 158.11106669108074,
-          "sma200": 159.16193031311036,
-          "bbMiddle": 159.88939971923827,
-          "bbUpper": 161.23623494439198,
-          "bbLower": 158.54256449408456
+          "price": 161.0959930419922,
+          "sma5": 160.76739807128905,
+          "sma25": 159.59907958984374,
+          "sma75": 158.1107598876953,
+          "sma200": 159.16181526184081,
+          "bbMiddle": 159.88824920654298,
+          "bbUpper": 161.23091384343218,
+          "bbLower": 158.54558456965378
         }
       ],
       "dateISO": "2026-12-10",
@@ -33713,7 +33713,7 @@
           "bbLower": 79.82998418792778
         },
         {
-          "dateISO": "2026-12-09",
+          "dateISO": "2026-12-10",
           "price": 82.29000091552734,
           "sma5": 82.73600006103516,
           "sma25": 85.07320037841797,
@@ -33724,26 +33724,26 @@
           "bbLower": 79.61762547512183
         }
       ],
-      "dateISO": "2026-12-09",
+      "dateISO": "2026-12-10",
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "brent": {
-      "price": 88.19999694824219,
-      "day": -2.8099207181904284,
-      "week": -7.47928747074652,
-      "month": -4.720754846050157,
-      "vol": 31.866009032622433,
-      "avg60": 101.05166651407878,
+      "price": 88.19000244140625,
+      "day": -2.8209339488636354,
+      "week": -7.489771585551896,
+      "month": -4.731551547863799,
+      "vol": 31.87880296430064,
+      "avg60": 101.05149993896484,
       "technical": {
-        "sma5": 90.68199920654297,
-        "sma25": 93.2720004272461,
-        "sma75": 100.22533294677734,
-        "sma200": 95.97844993591309,
-        "bbMiddle": 92.82550048828125,
-        "bbUpper": 97.24757991890459,
-        "bbLower": 88.40342105765791,
-        "bbPercentB": -0.023000956066843655,
-        "bbWidth": 9.527725479232092,
+        "sma5": 90.68000030517578,
+        "sma25": 93.27160064697266,
+        "sma75": 100.2251996866862,
+        "sma200": 95.9783999633789,
+        "bbMiddle": 92.82500076293945,
+        "bbUpper": 97.24917269908457,
+        "bbLower": 88.40082882679434,
+        "bbPercentB": -0.02382664919345184,
+        "bbWidth": 9.532285267508392,
         "bbWidthPercentile": 0.15,
         "squeeze": true,
         "bbState": "-2σ下抜け",
@@ -36537,18 +36537,18 @@
           "bbLower": 89.04992410298001
         },
         {
-          "dateISO": "2026-12-09",
-          "price": 88.19999694824219,
-          "sma5": 90.68199920654297,
-          "sma25": 93.2720004272461,
-          "sma75": 100.22533294677734,
-          "sma200": 95.97844993591309,
-          "bbMiddle": 92.82550048828125,
-          "bbUpper": 97.24757991890459,
-          "bbLower": 88.40342105765791
+          "dateISO": "2026-12-10",
+          "price": 88.19000244140625,
+          "sma5": 90.68000030517578,
+          "sma25": 93.27160064697266,
+          "sma75": 100.2251996866862,
+          "sma200": 95.9783999633789,
+          "bbMiddle": 92.82500076293945,
+          "bbUpper": 97.24917269908457,
+          "bbLower": 88.40082882679434
         }
       ],
-      "dateISO": "2026-12-09",
+      "dateISO": "2026-12-10",
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "risk": {
@@ -42134,22 +42134,22 @@
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "gold": {
-      "price": 3847.300048828125,
-      "day": 1.3220602533723147,
-      "week": 4.560403555595194,
-      "month": -6.49410502301312,
-      "vol": 32.90733310088548,
-      "avg60": 4020.0583251953126,
+      "price": 3848,
+      "day": 1.3404940885063166,
+      "week": 4.579426552520727,
+      "month": -6.477093206951023,
+      "vol": 32.916543590002185,
+      "avg60": 4020.069991048177,
       "technical": {
-        "sma5": 3796.680029296875,
-        "sma25": 3807.3319921875,
-        "sma75": 4112.7306510416665,
-        "sma200": 4363.510999755859,
-        "bbMiddle": 3738.859997558594,
-        "bbUpper": 3993.6928008596974,
-        "bbLower": 3484.0271942574905,
-        "bbPercentB": 0.7127670571935774,
-        "bbWidth": 13.631577725162458,
+        "sma5": 3796.82001953125,
+        "sma25": 3807.359990234375,
+        "sma75": 4112.739983723958,
+        "sma200": 4363.514499511719,
+        "bbMiddle": 3738.8949951171876,
+        "bbUpper": 3993.7875446781677,
+        "bbLower": 3484.0024455562075,
+        "bbPercentB": 0.7140215653041485,
+        "bbWidth": 13.634646059536692,
         "bbWidthPercentile": 0.8,
         "squeeze": false,
         "bbState": "バンド内",
@@ -44943,37 +44943,37 @@
           "bbLower": 3466.528210922942
         },
         {
-          "dateISO": "2026-12-09",
-          "price": 3847.300048828125,
-          "sma5": 3796.680029296875,
-          "sma25": 3807.3319921875,
-          "sma75": 4112.7306510416665,
-          "sma200": 4363.510999755859,
-          "bbMiddle": 3738.859997558594,
-          "bbUpper": 3993.6928008596974,
-          "bbLower": 3484.0271942574905
+          "dateISO": "2026-12-10",
+          "price": 3848,
+          "sma5": 3796.82001953125,
+          "sma25": 3807.359990234375,
+          "sma75": 4112.739983723958,
+          "sma200": 4363.514499511719,
+          "bbMiddle": 3738.8949951171876,
+          "bbUpper": 3993.7875446781677,
+          "bbLower": 3484.0024455562075
         }
       ],
-      "dateISO": "2026-12-09",
+      "dateISO": "2026-12-10",
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "copper": {
-      "price": 5.673500061035156,
-      "day": 3.1076783650425988,
-      "week": 1.511895376010708,
-      "month": -10.350000067812825,
-      "vol": 36.47038577543178,
-      "avg60": 6.248758339881897,
+      "price": 5.675000190734863,
+      "day": 3.1349410580749915,
+      "week": 1.5387361281899326,
+      "month": -10.326295718464063,
+      "vol": 36.498448439940184,
+      "avg60": 6.248783342043558,
       "technical": {
-        "sma5": 5.568200016021729,
-        "sma25": 5.796980018615723,
-        "sma75": 6.311080004374186,
-        "sma200": 6.205460002422333,
-        "bbMiddle": 5.675325036048889,
-        "bbUpper": 6.2094064204273876,
-        "bbLower": 5.141243651670391,
-        "bbPercentB": 0.4982914822842434,
-        "bbWidth": 18.821173447726302,
+        "sma5": 5.56850004196167,
+        "sma25": 5.797040023803711,
+        "sma75": 6.311100006103516,
+        "sma200": 6.205467503070832,
+        "bbMiddle": 5.675400042533875,
+        "bbUpper": 6.209480802001858,
+        "bbLower": 5.141319283065892,
+        "bbPercentB": 0.49962566354252314,
+        "bbWidth": 18.82090268405235,
         "bbWidthPercentile": 0.8,
         "squeeze": false,
         "bbState": "バンド内",
@@ -47767,18 +47767,18 @@
           "bbLower": 5.118256666642721
         },
         {
-          "dateISO": "2026-12-09",
-          "price": 5.673500061035156,
-          "sma5": 5.568200016021729,
-          "sma25": 5.796980018615723,
-          "sma75": 6.311080004374186,
-          "sma200": 6.205460002422333,
-          "bbMiddle": 5.675325036048889,
-          "bbUpper": 6.2094064204273876,
-          "bbLower": 5.141243651670391
+          "dateISO": "2026-12-10",
+          "price": 5.675000190734863,
+          "sma5": 5.56850004196167,
+          "sma25": 5.797040023803711,
+          "sma75": 6.311100006103516,
+          "sma200": 6.205467503070832,
+          "bbMiddle": 5.675400042533875,
+          "bbUpper": 6.209480802001858,
+          "bbLower": 5.141319283065892
         }
       ],
-      "dateISO": "2026-12-09",
+      "dateISO": "2026-12-10",
       "source": "Yahoo Finance query1.finance.yahoo.com"
     },
     "hyg": {
@@ -276477,10 +276477,10 @@
     {
       "id": "fang",
       "name": "NYSE FANG+（参考）",
-      "macroScore": 0.11,
+      "macroScore": 0.101,
       "macroSignalsUsed": 13,
-      "macroDataAgeHours": 16.6,
-      "macroFresh": false,
+      "macroDataAgeHours": 0,
+      "macroFresh": true,
       "eventCoverage": 1,
       "eventSignalsUsed": 2,
       "eventFactors": [
@@ -276561,10 +276561,10 @@
           }
         ]
       },
-      "probability": 41,
+      "probability": 38,
       "direction": "下落",
       "probs": [
-        41
+        38
       ],
       "rangeLow": 15845.824086811692,
       "rangeHigh": 17479.453037190688,
@@ -276572,7 +276572,7 @@
       "actualUp": null,
       "actualDate": null,
       "hit": null,
-      "quality": 0.7195767063159538,
+      "quality": 0.9594356084212717,
       "score": -0.726469410290365,
       "coverage": 1,
       "newsCoverage": 1,
@@ -276580,7 +276580,7 @@
       "positives": [
         {
           "name": "上昇要因 1",
-          "value": 0.04949517325682961
+          "value": 0.04950376978518991
         },
         {
           "name": "上昇要因 2",
@@ -276685,10 +276685,10 @@
     {
       "id": "nikkei",
       "name": "日経225",
-      "macroScore": 0.024,
+      "macroScore": 0.018,
       "macroSignalsUsed": 13,
-      "macroDataAgeHours": 16.6,
-      "macroFresh": false,
+      "macroDataAgeHours": 0,
+      "macroFresh": true,
       "eventCoverage": 1,
       "eventSignalsUsed": 2,
       "eventFactors": [
@@ -276769,10 +276769,10 @@
           }
         ]
       },
-      "probability": 42.6,
+      "probability": 40.1,
       "direction": "下落",
       "probs": [
-        42.6
+        40.1
       ],
       "rangeLow": 57400.861438706466,
       "rangeHigh": 61261.75799281275,
@@ -276780,15 +276780,15 @@
       "actualUp": null,
       "actualDate": null,
       "hit": null,
-      "quality": 0.6852694410748839,
-      "score": -0.6256314484299182,
+      "quality": 0.9136925880998452,
+      "score": -0.6257583858966431,
       "coverage": 1,
       "newsCoverage": 1,
       "missingFeeds": [],
       "positives": [
         {
           "name": "上昇要因 1",
-          "value": 0.06363665133020949
+          "value": 0.06364770400952986
         },
         {
           "name": "上昇要因 2",
@@ -276893,10 +276893,10 @@
     {
       "id": "topix",
       "name": "TOPIX（1306連動ETF参考）",
-      "macroScore": 0.021,
+      "macroScore": 0.015,
       "macroSignalsUsed": 13,
-      "macroDataAgeHours": 16.6,
-      "macroFresh": false,
+      "macroDataAgeHours": 0,
+      "macroFresh": true,
       "eventCoverage": 1,
       "eventSignalsUsed": 2,
       "eventFactors": [
@@ -276977,10 +276977,10 @@
           }
         ]
       },
-      "probability": 45.4,
+      "probability": 43.9,
       "direction": "下落",
       "probs": [
-        45.4
+        43.9
       ],
       "rangeLow": 397.32796650101017,
       "rangeHigh": 415.6473270896266,
@@ -276988,15 +276988,15 @@
       "actualUp": null,
       "actualDate": null,
       "hit": null,
-      "quality": 0.6866749972430869,
-      "score": -0.3893690196451362,
+      "quality": 0.9155666629907825,
+      "score": -0.38925227408243285,
       "coverage": 1,
       "newsCoverage": 1,
       "missingFeeds": [],
       "positives": [
         {
           "name": "上昇要因 1",
-          "value": 0.05303054277517457
+          "value": 0.05303975334127489
         }
       ],
       "negatives": [
@@ -277080,11 +277080,11 @@
     }
   ],
   "macroOutlook": {
-    "generatedAt": "2026-12-10T00:10:06.561Z",
+    "generatedAt": "2026-12-10T00:10:43.325Z",
     "model": "Market Regime v1.0",
     "regime": "方向感が定まらない局面",
     "regimeKey": "mixed",
-    "score": -0.157,
+    "score": -0.155,
     "quality": 1,
     "coverage": 28,
     "components": [
@@ -277154,9 +277154,9 @@
       {
         "id": "fx",
         "label": "ドル円圧力",
-        "value": -0.20264242067056903,
+        "value": -0.19904309849661517,
         "weight": 0.05,
-        "detail": "ドル円 5日 0.34%"
+        "detail": "ドル円 5日 0.32%"
       },
       {
         "id": "dxy",
@@ -277168,9 +277168,9 @@
       {
         "id": "copper",
         "label": "銅価格・製造業需要 proxy",
-        "value": -0.4041078501898382,
+        "value": -0.4009095763089583,
         "weight": 0.08,
-        "detail": "銅 5日 1.51%"
+        "detail": "銅 5日 1.54%"
       },
       {
         "id": "credit",
@@ -277182,9 +277182,9 @@
       {
         "id": "gold",
         "label": "金価格・逃避需要 proxy",
-        "value": -0.017325015518983522,
+        "value": -0.019602331091503333,
         "weight": 0.04,
-        "detail": "金 5日 4.56%"
+        "detail": "金 5日 4.58%"
       },
       {
         "id": "energy",
@@ -277231,30 +277231,30 @@
       {
         "id": "macro_curve",
         "label": "米国イールドカーブ",
-        "value": 0.12,
+        "value": 0.09333333333333334,
         "weight": 0.035,
-        "detail": "10年-2年 0.18pt｜公式統計 2026-12-08"
+        "detail": "10年-2年 0.14pt｜公式統計 2026-12-09"
       },
       {
         "id": "macro_hy",
         "label": "ハイイールド債信用スプレッド",
-        "value": 0.29000000000000004,
+        "value": 0.3,
         "weight": 0.035,
-        "detail": "スプレッド 3.63%｜公式統計 2026-12-07"
+        "detail": "スプレッド 3.60%｜公式統計 2026-12-08"
       },
       {
         "id": "macro_nfci",
         "label": "米国金融環境指数",
-        "value": 0.5814285714285714,
+        "value": 0.6028571428571429,
         "weight": 0.035,
-        "detail": "指数 -0.407｜公式統計 2026-11-27"
+        "detail": "指数 -0.422｜公式統計 2026-12-04"
       },
       {
         "id": "macro_10y",
         "label": "米国10年金利の約3か月変化",
-        "value": -0.14999999999999977,
+        "value": -0.04999999999999968,
         "weight": 0.035,
-        "detail": "約3か月 +0.18pt｜公式統計 2026-12-07"
+        "detail": "約3か月 +0.06pt｜公式統計 2026-12-08"
       },
       {
         "id": "macro_cli_JPN",
@@ -277289,7 +277289,7 @@
       {
         "id": "soft",
         "name": "景気軟着陸・リスク選好",
-        "probability": 44
+        "probability": 45
       },
       {
         "id": "slow",
@@ -277299,7 +277299,7 @@
       {
         "id": "stag",
         "name": "インフレ再燃・金利上昇",
-        "probability": 7
+        "probability": 6
       }
     ],
     "allocation": [
@@ -277356,8 +277356,8 @@
   },
   "macroData": {
     "status": "ok",
-    "generatedAt": "2026-12-09T07:33:28.196Z",
-    "ageHours": 16.6,
+    "generatedAt": "2026-12-10T00:10:19.873Z",
+    "ageHours": 0,
     "signalCount": 13,
     "signals": [
       {
@@ -277408,38 +277408,38 @@
       {
         "id": "macro_curve",
         "label": "米国イールドカーブ",
-        "value": 0.12,
-        "detail": "10年-2年 0.18pt",
+        "value": 0.09333333333333334,
+        "detail": "10年-2年 0.14pt",
         "source": "FRED",
         "seriesId": "T10Y2Y",
-        "observationDate": "2026-12-08"
+        "observationDate": "2026-12-09"
       },
       {
         "id": "macro_hy",
         "label": "ハイイールド債信用スプレッド",
-        "value": 0.29000000000000004,
-        "detail": "スプレッド 3.63%",
+        "value": 0.3,
+        "detail": "スプレッド 3.60%",
         "source": "FRED",
         "seriesId": "BAMLH0A0HYM2",
-        "observationDate": "2026-12-07"
+        "observationDate": "2026-12-08"
       },
       {
         "id": "macro_nfci",
         "label": "米国金融環境指数",
-        "value": 0.5814285714285714,
-        "detail": "指数 -0.407",
+        "value": 0.6028571428571429,
+        "detail": "指数 -0.422",
         "source": "FRED",
         "seriesId": "NFCI",
-        "observationDate": "2026-11-27"
+        "observationDate": "2026-12-04"
       },
       {
         "id": "macro_10y",
         "label": "米国10年金利の約3か月変化",
-        "value": -0.14999999999999977,
-        "detail": "約3か月 +0.18pt",
+        "value": -0.04999999999999968,
+        "detail": "約3か月 +0.06pt",
         "source": "FRED",
         "seriesId": "DGS10",
-        "observationDate": "2026-12-07"
+        "observationDate": "2026-12-08"
       },
       {
         "id": "macro_cli_JPN",
@@ -277555,8 +277555,8 @@
         "frequency": "daily",
         "category": "rates",
         "latest": {
-          "date": "2026-12-08",
-          "value": 0.18
+          "date": "2026-12-09",
+          "value": 0.14
         }
       },
       {
@@ -277565,7 +277565,7 @@
         "frequency": "daily",
         "category": "rates",
         "latest": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "value": 5.01
         }
       },
@@ -277575,8 +277575,8 @@
         "frequency": "daily",
         "category": "credit",
         "latest": {
-          "date": "2026-12-07",
-          "value": 3.63
+          "date": "2026-12-08",
+          "value": 3.6
         }
       },
       {
@@ -277585,8 +277585,8 @@
         "frequency": "weekly",
         "category": "credit",
         "latest": {
-          "date": "2026-11-27",
-          "value": -0.407
+          "date": "2026-12-04",
+          "value": -0.422
         }
       },
       {
@@ -277630,7 +277630,7 @@
   },
   "eventSignals": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-10T00:10:00.451Z",
+    "generatedAt": "2026-12-10T00:10:20.686Z",
     "status": "ok",
     "coverage": {
       "verified": 2,
@@ -279878,20 +279878,20 @@
       "domain": "blogs.itmedia.co.jp"
     },
     {
-      "title": "Jensen Huang says he doesn't believe Nvidia sold restricted chips to China - Reuters",
-      "category": "nvidia",
-      "score": 0,
-      "date": "Thu, 03 Dec 2026 18:52:34 GMT",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5XRC1RWlpyQUtSYXBjbGdsSXh0V243cHJGRmt5aHhSbmZWblN1UXN0c29pRFpjMUE5QkhHYWhZWTBja25mN050ZU56YnpzUkpmUGpxLU40cjRxeG5RZXpYLU1rdTh5T294ZHRKZXdsMVU4dTRKYWZSXzBkYnc?oc=5",
-      "domain": "www.reuters.com"
-    },
-    {
       "title": "NVIDIAが置かれている経済安全保障上きわめてマズい立場がよく理解できる英文主要経済紙のサマリー「日経を読まなくてもよくなる式」東証プライム社長のセルフAI活用術：経営者が読むNVIDIAのフィジカルAI / ADAS業界日報 by 今泉大輔 - オルタナティブ・ブログ",
       "category": "nvidia",
       "score": 0,
       "date": "Tue, 08 Dec 2026 19:29:38 GMT",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBITkd1TGViZUZqWjM1VHViT3ZFNlpzcE4tZzdIY2ZKZDBucHJQQ2VfVzFHMEh6dE5YVlp2d2R4ZzRiVGFHWkY3ZmE5UEJyTDJMaDFFZEFLWTNDdTYwLXhKTzEzeVI2YmxSUUdB?oc=5",
       "domain": "blogs.itmedia.co.jp"
+    },
+    {
+      "title": "Jensen Huang says he doesn't believe Nvidia sold restricted chips to China - Reuters",
+      "category": "nvidia",
+      "score": 0,
+      "date": "Thu, 03 Dec 2026 18:52:34 GMT",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5XRC1RWlpyQUtSYXBjbGdsSXh0V243cHJGRmt5aHhSbmZWblN1UXN0c29pRFpjMUE5QkhHYWhZWTBja25mN050ZU56YnpzUkpmUGpxLU40cjRxeG5RZXpYLU1rdTh5T294ZHRKZXdsMVU4dTRKYWZSXzBkYnc?oc=5",
+      "domain": "www.reuters.com"
     },
     {
       "title": "Sen. Moreno says Huang has opportunity to be 'hero' or 'villain' at hearing - Reuters",
@@ -280014,20 +280014,20 @@
       "domain": "www.idnfinancials.com"
     },
     {
+      "title": "Smoke shrouds tower in central Riyadh after reported Houthi attack - Reuters",
+      "category": "geo",
+      "score": -0.9,
+      "date": "Wed, 09 Dec 2026 03:41:45 GMT",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1RbnVFZTlDWENOY01GUW5Jejd0U1FCVHVHdnRWYzdVWGNocnlHamJRX2p2RjIzZFRrY3FPR2xaQlh3amtURTZlV2dGWnc5czg4UHpvTmhPZExqeHA3d0VPcjJ1RUtZd29ObVFXTGR4VWFFbVdnUXNHMkhYOFBtdw?oc=5",
+      "domain": "www.reuters.com"
+    },
+    {
       "title": "シリア軍幹部4人がサウジアラビアで死亡 フーシ派の攻撃か - NHKニュース",
       "category": "geo",
       "score": -0.9,
       "date": "Fri, 04 Dec 2026 09:32:20 GMT",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE43NDNlS1lJNFlXN3dWSnlwS09WWEJhSEs2RThmanJfeWw4TW5yTGF6YnlDMWl5cWttNW5SUFdpcE5fY3VaMDZpQzBFczJ4MkZSMURNRl8zMW82MldwQm5j?oc=5",
       "domain": "news.web.nhk"
-    },
-    {
-      "title": "Israeli troops demolish settler outposts in rare West Bank crackdown - Reuters",
-      "category": "geo",
-      "score": -0.35,
-      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5tNExoQUViTHIzcTBLOW1hVVY1d3RFVEx1T0dHMmJyd1FkcDhBNlZHYWpvTXVZUVJlNlBPV2R3Uk94YjViUWpYc0k1QjhBVlE0d3JMdS1Ndk9BMTdDMWdWbkZrRXhsalRoVnNZ?oc=5",
-      "domain": "www.reuters.com"
     },
     {
       "title": "サウジ首都のキングダムタワー、フーシ派の攻撃で損傷 当局発表で13人負傷、被害状況を調査 - NOVAIST",
@@ -280038,11 +280038,11 @@
       "domain": "novaist.jp"
     },
     {
-      "title": "Trump's Nobel campaign looms over ousting of committee chief - Reuters",
+      "title": "'Day of Rage': Clashes as Hezbollah supporters rally against government - Reuters",
       "category": "geo",
-      "score": 0,
-      "date": "Fri, 04 Dec 2026 08:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5pMDJlZHF2ZUhfUGJPbG9JcmJtWDBId1piX19mNk5GN1lVa1d5SzI1emRwcTVrcDhvT0xOaDhBZjR2c2RNT0FuSF9uajVRWVg3blZmTFkzR05zNG1DM2JESmtoSTFLMGRVOFF3?oc=5",
+      "score": 0.9,
+      "date": "Fri, 04 Dec 2026 18:37:08 GMT",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB3SFBOc0ppU1l1ZWxaOVNCSlZsNGoyUjNPWndNMGxUR1VLYlpwNlZJR0ppMlp2SENJYjMzN1dvU3NMcERISThTZEt2YjZjMlNOM0htRFM1bzhUTXRFN2dkbmVuSnJycFM4eFhR?oc=5",
       "domain": "www.reuters.com"
     },
     {
@@ -280054,19 +280054,19 @@
       "domain": "novaist.jp"
     },
     {
+      "title": "Trump's Nobel campaign looms over ousting of committee chief - Reuters",
+      "category": "geo",
+      "score": 0,
+      "date": "Fri, 04 Dec 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5pMDJlZHF2ZUhfUGJPbG9JcmJtWDBId1piX19mNk5GN1lVa1d5SzI1emRwcTVrcDhvT0xOaDhBZjR2c2RNT0FuSF9uajVRWVg3blZmTFkzR05zNG1DM2JESmtoSTFLMGRVOFF3?oc=5",
+      "domain": "www.reuters.com"
+    },
+    {
       "title": "US-backed peacekeeping force to enter Gaza within 60 days - Reuters",
       "category": "geo",
       "score": 0,
       "date": "Thu, 03 Dec 2026 20:51:47 GMT",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1RUHd2N2Z6T09nZ2JPajRPd0NBTVl0TXM5WHBnU2pmNHdyNmdrV0Ruc01qRWo3TWFRQmtUb2RSeFFqVUpnb1d1NE5qU3RiMTVhclltYk5aLUU3b3gxUzktdmkwdkdJSlpmTUdJ?oc=5",
-      "domain": "www.reuters.com"
-    },
-    {
-      "title": "Floodwaters inundate camp for displaced Palestinians in Khan Younis - Reuters",
-      "category": "geo",
-      "score": 0,
-      "date": "Wed, 09 Dec 2026 03:41:45 GMT",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB4dTZxVmhCZFFBT24yWDYzNGtEcFVWTHBsa0gxZHlBSmxIOHVFeXBWaW40OGNyVWFremVreThyVjhJZzBOWlBsdkVtMnpqai1WSjJ4WnIxbHUxNWNhRks3RDU5YlRSLUJTRjlQVlB3VUZKYkptbkpzcWNRT0JpQQ?oc=5",
       "domain": "www.reuters.com"
     },
     {
@@ -280131,10 +280131,10 @@
     "reason": "",
     "attention": {
       "posts": 219,
-      "authors": 16,
+      "authors": 17,
       "engagement": 0,
       "crediblePosts": 0,
-      "coordinationFlags": 72
+      "coordinationFlags": 71
     },
     "usage": {
       "maxPosts": 30,
@@ -280629,29 +280629,6 @@
         "rssCorroborated": false
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9uYlZOMVRIaWtSVzN5VWhDVmZfMmJELWd1dU04bkpOUE1ud0JUUG5UY3FpNEFpWnVPdUxManEtRm9xeV9vNTFTMTNXUE1PZnVidEd4MVR2S2VaeWVPa3FLdDllaDJ6eXpJeTNyekRB?oc=5",
-        "title": "【ネットショップ更新のお知らせ】 ミュンヘン新着更新しました。 イラン Qalat Payeen産 ズニアイト（ズニ石）です。 ズニアイトの一覧ページはこちら https://t.co/99PTHjSofC - X",
-        "author": "X",
-        "createdAt": "Wed, 09 Dec 2026 13:00:02 GMT",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9uYlZOMVRIaWtSVzN5VWhDVmZfMmJELWd1dU04bkpOUE1ud0JUUG5UY3FpNEFpWnVPdUxManEtRm9xeV9vNTFTMTNXUE1PZnVidEd4MVR2S2VaeWVPa3FLdDllaDJ6eXpJeTNyekRB?oc=5",
-        "category": "geo",
-        "sourceClass": "X関連検索結果・投稿者未確認",
-        "sourceScore": 0.35,
-        "officialUrl": false,
-        "trustedUrl": false,
-        "impactScore": -0.2,
-        "eventType": "地政学リスク",
-        "engagement": 0,
-        "independentPosts": 0,
-        "copyClusterPosts": 8,
-        "coordinationFlag": true,
-        "verifiedForSignal": false,
-        "confidence": "同文・類似投稿の集中",
-        "trustScore": 0.35,
-        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
-        "rssCorroborated": false
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mUEFwaHFfbjJCdGhWRzEzOThMelVQLUJoRzM3MjNSZzZZZ0tHOVRlQlNQdV9FVWRkWFdHNklKMWl5SkYxTVU4U3ZDVlhFbDQzd0tzZVdYWDNxYUxrc2ljLVUwcWV2UQ?oc=5",
         "title": "世界的サイバー攻撃に「イラン関与の可能性が極めて高い」と英安保担当相 https://t.co/yr0vUTXxD5 - X",
         "author": "X",
@@ -280834,12 +280811,35 @@
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1PMFdmY09kNDJ3WVRCQ3NrRDM2SGQ3ejR3cWJfd3JTcWI2aW8teGYwN2pZeWJxcVpncEM0cGlwbkZOMEFaeVB3Yk03NUFEM3JOWGotU2NhdS1aczBQSGt2aQ?oc=5",
+        "title": "【要人発言】ECB総裁「イラン戦争の勃発以降にECBが実施してきた利上げにより、インフレ率を・・・」 #fx - X",
+        "author": "X",
+        "createdAt": "Wed, 09 Dec 2026 10:15:03 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1PMFdmY09kNDJ3WVRCQ3NrRDM2SGQ3ejR3cWJfd3JTcWI2aW8teGYwN2pZeWJxcVpncEM0cGlwbkZOMEFaeVB3Yk03NUFEM3JOWGotU2NhdS1aczBQSGt2aQ?oc=5",
+        "category": "geo",
+        "sourceClass": "X関連検索結果・投稿者未確認",
+        "sourceScore": 0.35,
+        "officialUrl": false,
+        "trustedUrl": false,
+        "impactScore": -0.2,
+        "eventType": "地政学リスク",
+        "engagement": 0,
+        "independentPosts": 0,
+        "copyClusterPosts": 0,
+        "coordinationFlag": false,
+        "verifiedForSignal": false,
+        "confidence": "検索掲載のみ・未確認",
+        "trustScore": 0.35,
+        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
+        "rssCorroborated": false
       }
     ]
   },
   "earningsCalendar": {
     "asOfDate": "2026-12-09",
-    "generatedAt": "2026-12-10T00:10:01.761Z",
+    "generatedAt": "2026-12-10T00:10:38.328Z",
     "status": "ok",
     "source": "Nasdaq public earnings calendar",
     "window": {
