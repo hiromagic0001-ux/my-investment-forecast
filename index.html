@@ -119,6 +119,7 @@ header p{font-size:13px}
 <article class="card forecast-loading"><h2>日経225</h2><div class="price">予測を計算中</div><div class="change">市場価格・ニュースを取得しています</div><div class="probrow"><div class="prob"><small>翌営業日</small><b>—</b></div></div></article>
 <article class="card forecast-loading"><h2>TOPIX（1306連動ETF参考）</h2><div class="price">予測を計算中</div><div class="change">市場価格・ニュースを取得しています</div><div class="probrow"><div class="prob"><small>翌営業日</small><b>—</b></div></div></article>
 </div>
+<section class="panel" id="eventSignalPanel"><h3>重要イベント反映状況｜FOMC・NVIDIA決算</h3><div id="eventSignalBody" class="legend">公式イベント情報を確認しています…</div></section>
 <details class="panel disclosure macro-dashboard macro-fold" id="macroOutlook"><summary><b>世界経済の先行シグナル｜投資判断ダッシュボード</b></summary>
 
 <p class="macro-guide">色の意味：<b class="good">グリーン＝株価にプラス</b> ／ <b class="bad">レッド＝株価にマイナス</b> ／ <b class="caution">イエロー＝注意</b> ／ <b class="neutral">グレー＝中立</b></p>
@@ -568,7 +569,7 @@ function renderAsset(asset,quotes,news,f){
  if(own&&quoteIsStale(own,asset.id))reasons.push('価格データが古い（最終基準日 '+own.dateISO+'）');
  if(missingQuotes.length)reasons.push('不足市場データ：'+missingQuotes.join('・'));
  if(missingNews.length)reasons.push('重要ニュース未取得：'+missingNews.map(id=>id==='geo'?'戦争・地政学':'原油・供給リスク').join('・'));
- const limited=!own||!Number.isFinite(f.quality)||f.quality<.7||quoteIsStale(own,asset.id)||missingNews.length>0;
+ const limited=!own||!Number.isFinite(f.quality)||f.quality<.7||quoteIsStale(own,asset.id)||missingNews.length>0||Number(f.eventCoverage||0)<1||f.macroFresh===false;
  if(limited&&!reasons.length)reasons.push('データ充足度が基準未満');
  const freshQuote=Boolean(own&&!quoteIsStale(own,asset.id));const nextProb=freshQuote?(f.probability??f.probs?.[0]??null):null,signal=nextProb!==null?probabilitySignal(nextProb):null;const p=nextProb!==null?'<div class="prob"><small>翌営業日</small><b style="color:'+signal.color+'">'+signal.label+'</b><small style="color:var(--muted);margin-top:3px">上昇 '+nextProb.toFixed(1)+'% ／ 下落 '+(100-nextProb).toFixed(1)+'%</small></div>':'<div class="prob"><small>翌営業日</small><b>—</b><small>'+(own?'価格データが古いため予測を停止':'予測データ未取得')+'</small></div>';
  const reason=[...(f.positives||[]).map(x=>'<li class="good">上昇要因：'+x.name+'</li>'),...(f.negatives||[]).map(x=>'<li class="bad">下落要因：'+x.name+'</li>')];
@@ -576,8 +577,9 @@ function renderAsset(asset,quotes,news,f){
  const conf=Math.round((Number(f.quality)||0)*100);
  const macroScore=Number(f.macroScore)||0,macroLabel=macroScore>.12?'追い風':macroScore<-.12?'逆風':'中立';
  const er=f.earningsRisk||{label:'未確認',pricedInScore:0,events:[]};const earningsLine='<div class="confidence">決算警戒：'+er.label+'｜織り込み代理 '+Math.round((er.pricedInScore||0)*100)+'/100'+(er.events?.length?'｜'+er.events.map(e=>e.symbol).join(', '):'')+'</div>';
- const reasonDetails='<details class="card-detail"><summary>予測の根拠・重要リスクを確認</summary><ul class="reasons">'+reason.join('')+'</ul>'+earningsLine+((f.news||[]).length?'<div class="confidence">関連材料：'+(f.news||[]).slice(0,3).map(n=>esc(n.category)).join(' / ')+'</div>':'')+'</details>';
- return '<article class="card'+(limited?' data-limited':'')+'" data-asset="'+asset.id+'" tabindex="0"><h2>'+asset.name+'</h2><div class="price">'+(own?fmt(own.price):'価格取得不可')+'</div><div class="change">'+(own?(quoteIsStale(own,asset.id)?'最終基準日 '+esc(own.dateISO)+'｜古い価格のため予測停止':'前日比 '+pct(own.day)):'最新価格を取得でき次第、予測を更新')+'</div><div class="probrow">'+p+'</div><div class="meter"><i style="width:'+conf+'%"></i></div><div class="confidence">データ充足度 '+conf+'%｜公式マクロ '+(f.macroSignalsUsed||0)+'指標・'+macroLabel+'｜'+(limited?'低信頼・参考値':'参考推定')+'</div>'+reasonDetails+'</article>';
+ const eventLine='<div class="confidence">重要イベント反映：'+Number(f.eventSignalsUsed||0)+'/2｜公式マクロ：'+(f.macroFresh?'6時間以内に更新':'更新時刻・取得状態を要確認')+'</div>';
+  const reasonDetails='<details class="card-detail"><summary>予測の根拠・重要リスクを確認</summary><ul class="reasons">'+reason.join('')+'</ul>'+eventLine+earningsLine+((f.news||[]).length?'<div class="confidence">関連材料：'+(f.news||[]).slice(0,3).map(n=>esc(n.category)).join(' / ')+'</div>':'')+'</details>';
+ return '<article class="card'+(limited?' data-limited':'')+'" data-asset="'+asset.id+'" tabindex="0"><h2>'+asset.name+'</h2><div class="price">'+(own?fmt(own.price):'価格取得不可')+'</div><div class="change">'+(own?(quoteIsStale(own,asset.id)?'最終基準日 '+esc(own.dateISO)+'｜古い価格のため予測停止':'前日比 '+pct(own.day)):'最新価格を取得でき次第、予測を更新')+'</div><div class="probrow">'+p+'</div><div class="meter"><i style="width:'+conf+'%"></i></div><div class="confidence">データ充足度 '+conf+'%｜公式マクロ '+(f.macroSignalsUsed||0)+'指標・'+macroLabel+'｜重要イベント '+Number(f.eventSignalsUsed||0)+'/2｜'+(limited?'低信頼・参考値':'参考推定')+'</div>'+reasonDetails+'</article>';
 }
 function renderTechnicalChart(q){
  const rows=(q.series||[]).slice(-90),keys=['price','sma25','sma75','bbUpper','bbLower'];
@@ -659,6 +661,19 @@ function renderAsiaSession(data){
  const age=data.updatedAt?Date.now()-Date.parse(data.updatedAt):Infinity,stale=!Number.isFinite(age)||age>15*60*1000;
  el.innerHTML='<div class="legend">更新 '+esc(time)+'｜監視時間帯 '+esc(data.sessionLabel||'中国市場の開始後')+'｜'+(stale?'⚠ 自動更新が15分以上停止しています':'5分間隔で自動監視中')+'｜アジア加重変化 '+pulse+'｜日経予測への補正 '+adj+'</div><div class="factorgrid">'+(rows||'<div class="empty">指数データ未取得</div>')+'</div><div class="legend">補正は4指数の5分足が2指数以上取得できた場合だけ適用します。係数は暫定値で、過去データによる校正は未完了です。</div>';
 }
+function renderEventSignals(data){
+ const el=$('eventSignalBody');if(!el)return;
+ if(!data){el.innerHTML='<div class="empty">イベント情報が未取得です。重要イベント未確認の予測は信頼度を下げます。</div>';return;}
+ const rows=[{label:'FOMC政策決定',item:data.fomc},{label:'NVIDIA決算・会社見通し',item:data.nvidiaEarnings}];
+ el.innerHTML=rows.map(({label,item})=>{
+  if(!item)return '<div class="news"><b>'+label+'</b><small>未取得｜予測への反映なし</small></div>';
+  const status=item.status==='verified'?'公式情報を取得':item.status==='fallback'?'保存済み公式データ（ライブ確認失敗）':item.status==='expired'?'情報が古いため影響対象外':'未取得';
+  const score=Number(item.effectiveScore||0),tone=score>.05?'good':score<-.05?'bad':'neutral';
+  const details=(item.rationale||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+  const source=item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener">公式発表を確認</a>':'公式リンクなし';
+  return '<div class="news"><b>'+esc(label)+'｜'+esc(status)+'</b><small>発表日 '+esc(item.date||'不明')+'｜経過 '+(item.ageDays??'—')+'日｜モデル反映スコア <strong class="'+tone+'">'+(score>0?'+':'')+score.toFixed(2)+'</strong></small><ul class="reasons">'+details+'</ul><small>'+source+'</small></div>';
+ }).join('')+'<div class="legend">公式確認 '+Number(data.coverage?.verified||0)+'/2件｜'+esc(data.note||'')+'</div>';
+}
 function renderMacroOutlook(m,md){
  if(!m||!Array.isArray(m.components)){
   $('macroRegime').innerHTML='<div class="macro-hero"><b class="neutral">判定できません</b><div class="macro-explain">マクロ分析データが未取得です。最新データを取得するまで売買判断に使わないでください。</div></div>';
@@ -715,6 +730,7 @@ async function update(){
   latestQuotes=quotes;latestNews=unique;latestEarningsCalendar=snapshot.earningsCalendar||null;const forecastRows=(Array.isArray(snapshot.forecasts)?snapshot.forecasts:[]).filter(f=>f&&typeof f==='object'&&typeof f.id==='string'&&assets.some(a=>a.id===f.id));latestForecasts=Object.fromEntries(forecastRows.map(f=>[f.id,f]));
   latestXSignals=snapshot.xSignals||null;
   renderMacroOutlook(snapshot.macroOutlook,snapshot.macroData);
+   renderEventSignals(snapshot.eventSignals);
   renderRiskBrief(quotes,unique);renderAsiaSession(snapshot.asiaIntraday||null);
   renderEarningsCalendar(latestEarningsCalendar,quotes);
   renderTechnicalDashboard(quotes);
@@ -724,7 +740,7 @@ async function update(){
   $('xSignals').innerHTML=renderXSignals(snapshot.xSignals||null);
   const count=Object.keys(quotes).length,total=assets.length+indicators.length;
   const stamp=new Date(generated).toLocaleString('ja-JP');
-  $('status').textContent=(snapshotStale?'⚠ サーバーデータが30分以上未更新｜最終更新 ':'サーバー更新 ')+stamp+'｜データ '+count+'/'+total+'｜ニュース '+unique.length+'件'+(snapshot.status!=='ok'?'｜一部データ不足':'');if(snapshotStale)$('news').innerHTML='<div class="empty">サーバー更新が遅れています。以下のニュース・市場情報は最終取得時点の情報です。最新情報として扱わないでください。</div>'+$('news').innerHTML;
+  $('status').textContent=(snapshotStale?'⚠ サーバーデータが30分以上未更新｜最終更新 ':'サーバー更新 ')+stamp+'｜データ '+count+'/'+total+'｜ニュース '+unique.length+'件｜重要イベント '+Number(snapshot.eventSignals?.coverage?.verified||0)+'/2'+(snapshot.status!=='ok'?'｜一部データ不足':'');if(snapshotStale)$('news').innerHTML='<div class="empty">サーバー更新が遅れています。以下のニュース・市場情報は最終取得時点の情報です。最新情報として扱わないでください。</div>'+$('news').innerHTML;
  }catch(e){
   $('status').textContent='サーバー更新データを取得できません：'+(e.message||e)+'｜手動更新または次回サーバー更新をお待ちください';
   $('news').innerHTML='<div class="empty">最新のサーバーニュースを取得できません。古い情報を最新として表示しません。</div>';
