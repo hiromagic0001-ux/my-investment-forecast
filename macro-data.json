@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 2,
+  "source": "FRED public data export (one request per series) + OECD Key Short-Term Economic Indicators",
+  "generatedAt": "2026-12-12T18:56:42.306Z",
+  "status": "ok",
+  "seriesCount": 15,
+  "signalCount": 15,
+  "fredSuccessCount": 11,
+  "fredErrors": [],
+  "signals": [
+    {
+      "id": "macro_cpi",
+      "label": "米国CPI前年比",
+      "value": -0.4930028948234675,
+      "detail": "前年比 3.73%",
+      "source": "FRED",
+      "seriesId": "CPIAUCSL",
+      "observationDate": "2026-11-01"
+    },
+    {
+      "id": "macro_core_cpi",
+      "label": "米国コアCPI前年比",
+      "value": -0.1707240449125944,
+      "detail": "前年比 2.93%",
+      "source": "FRED",
+      "seriesId": "CPILFESL",
+      "observationDate": "2026-11-01"
+    },
+    {
+      "id": "macro_unemployment",
+      "label": "米国失業率の3か月変化",
+      "value": 0.12499999999999956,
+      "detail": "3か月で -0.10pt",
+      "source": "FRED",
+      "seriesId": "UNRATE",
+      "observationDate": "2026-11-01"
+    },
+    {
+      "id": "macro_payrolls",
+      "label": "米国雇用者数の3か月変化",
+      "value": 0.11080166972615713,
+      "detail": "3か月 +0.09%",
+      "source": "FRED",
+      "seriesId": "PAYEMS",
+      "observationDate": "2026-11-01"
+    },
+    {
+      "id": "macro_claims",
+      "label": "新規失業保険申請の4週変化",
+      "value": 0.2970297029702973,
+      "detail": "4週 -4.5%",
+      "source": "FRED",
+      "seriesId": "ICSA",
+      "observationDate": "2026-12-05"
+    },
+    {
+      "id": "macro_indpro",
+      "label": "米国鉱工業生産の3か月変化",
+      "value": 0.022111728804530273,
+      "detail": "3か月 +0.03%",
+      "source": "FRED",
+      "seriesId": "INDPRO",
+      "observationDate": "2026-10-01"
+    },
+    {
+      "id": "macro_sentiment",
+      "label": "米国消費者信頼感の3か月変化",
+      "value": -0.6000000000000002,
+      "detail": "3か月 -7.2pt",
+      "source": "FRED",
+      "seriesId": "UMCSENT",
+      "observationDate": "2026-10-01"
+    },
+    {
+      "id": "macro_curve",
+      "label": "米国イールドカーブ",
+      "value": 0.09333333333333334,
+      "detail": "10年-2年 0.14pt",
+      "source": "FRED",
+      "seriesId": "T10Y2Y",
+      "observationDate": "2026-12-11"
+    },
+    {
+      "id": "macro_hy",
+      "label": "ハイイールド債信用スプレッド",
+      "value": 0.24666666666666673,
+      "detail": "スプレッド 3.76%",
+      "source": "FRED",
+      "seriesId": "BAMLH0A0HYM2",
+      "observationDate": "2026-12-10"
+    },
+    {
+      "id": "macro_nfci",
+      "label": "米国金融環境指数",
+      "value": 0.6028571428571429,
+      "detail": "指数 -0.422",
+      "source": "FRED",
+      "seriesId": "NFCI",
+      "observationDate": "2026-12-04"
+    },
+    {
+      "id": "macro_10y",
+      "label": "米国10年金利の約3か月変化",
+      "value": 0.03333333333333337,
+      "detail": "約3か月 -0.04pt",
+      "source": "FRED",
+      "seriesId": "DGS10",
+      "observationDate": "2026-12-10"
+    },
+    {
+      "id": "macro_cli_JPN",
+      "label": "日本 景気先行指数（OECD CLI）",
+      "value": -0.03662499999999014,
+      "detail": "CLI 100.21｜3か月 -0.03pt",
+      "source": "OECD",
+      "seriesId": "DF_CLI",
+      "observationDate": "2026-10"
+    },
+    {
+      "id": "macro_cli_CHN",
+      "label": "中国 景気先行指数（OECD CLI）",
+      "value": -1,
+      "detail": "CLI 97.13｜3か月 -0.84pt",
+      "source": "OECD",
+      "seriesId": "DF_CLI",
+      "observationDate": "2026-10"
+    },
+    {
+      "id": "macro_cli_DEU",
+      "label": "ドイツ 景気先行指数（OECD CLI）",
+      "value": 0.5460000000000065,
+      "detail": "CLI 101.16｜3か月 +0.44pt",
+      "source": "OECD",
+      "seriesId": "DF_CLI",
+      "observationDate": "2026-10"
+    },
+    {
+      "id": "macro_cli_GBR",
+      "label": "英国 景気先行指数（OECD CLI）",
+      "value": 0.6043749999999903,
+      "detail": "CLI 101.43｜3か月 +0.48pt",
+      "source": "OECD",
+      "seriesId": "DF_CLI",
+      "observationDate": "2026-10"
+    }
+  ],
+  "series": [
+    {
+      "id": "CPIAUCSL",
+      "label": "米国CPI",
+      "frequency": "monthly",
+      "category": "inflation",
+      "latest": {
+        "date": "2026-11-01",
+        "value": 337.196
+      }
+    },
+    {
+      "id": "CPILFESL",
+      "label": "米国コアCPI",
+      "frequency": "monthly",
+      "category": "inflation",
+      "latest": {
+        "date": "2026-11-01",
+        "value": 340.732
+      }
+    },
+    {
+      "id": "UNRATE",
+      "label": "米国失業率",
+      "frequency": "monthly",
+      "category": "labor",
+      "latest": {
+        "date": "2026-11-01",
+        "value": 4
+      }
+    },
+    {
+      "id": "PAYEMS",
+      "label": "米国非農業部門雇用者数",
+      "frequency": "monthly",
+      "category": "labor",
+      "latest": {
+        "date": "2026-11-01",
+        "value": 159209
+      }
+    },
+    {
+      "id": "ICSA",
+      "label": "米国新規失業保険申請",
+      "frequency": "weekly",
+      "category": "labor",
+      "latest": {
+        "date": "2026-12-05",
+        "value": 193000
+      }
+    },
+    {
+      "id": "INDPRO",
+      "label": "米国鉱工業生産",
+      "frequency": "monthly",
+      "category": "growth",
+      "latest": {
+        "date": "2026-10-01",
+        "value": 102.2421
+      }
+    },
+    {
+      "id": "UMCSENT",
+      "label": "米国消費者信頼感",
+      "frequency": "monthly",
+      "category": "growth",
+      "latest": {
+        "date": "2026-10-01",
+        "value": 48
+      }
+    },
+    {
+      "id": "T10Y2Y",
+      "label": "米国10年-2年金利差",
+      "frequency": "daily",
+      "category": "rates",
+      "latest": {
+        "date": "2026-12-11",
+        "value": 0.14
+      }
+    },
+    {
+      "id": "DGS10",
+      "label": "米国10年国債利回り",
+      "frequency": "daily",
+      "category": "rates",
+      "latest": {
+        "date": "2026-12-10",
+        "value": 4.93
+      }
+    },
+    {
+      "id": "BAMLH0A0HYM2",
+      "label": "米国ハイイールド債スプレッド",
+      "frequency": "daily",
+      "category": "credit",
+      "latest": {
+        "date": "2026-12-10",
+        "value": 3.76
+      }
+    },
+    {
+      "id": "NFCI",
+      "label": "米国金融環境指数",
+      "frequency": "weekly",
+      "category": "credit",
+      "latest": {
+        "date": "2026-12-04",
+        "value": -0.422
+      }
+    },
+    {
+      "area": "JPN",
+      "label": "日本",
+      "latest": {
+        "date": "2026-10",
+        "value": 100.2095
+      },
+      "threeMonthChange": -0.02929999999999211
+    },
+    {
+      "area": "CHN",
+      "label": "中国",
+      "latest": {
+        "date": "2026-10",
+        "value": 97.13058
+      },
+      "threeMonthChange": -0.8406100000000123
+    },
+    {
+      "area": "DEU",
+      "label": "ドイツ",
+      "latest": {
+        "date": "2026-10",
+        "value": 101.1611
+      },
+      "threeMonthChange": 0.4368000000000052
+    },
+    {
+      "area": "GBR",
+      "label": "英国",
+      "latest": {
+        "date": "2026-10",
+        "value": 101.4263
+      },
+      "threeMonthChange": 0.48349999999999227
+    }
+  ],
+  "oecd": {
+    "status": "ok",
+    "source": "OECD Key Short-Term Economic Indicators / Composite Leading Indicators",
+    "signals": [
+      {
+        "id": "macro_cli_JPN",
+        "label": "日本 景気先行指数（OECD CLI）",
+        "value": -0.03662499999999014,
+        "detail": "CLI 100.21｜3か月 -0.03pt",
+        "source": "OECD",
+        "seriesId": "DF_CLI",
+        "observationDate": "2026-10"
+      },
+      {
+        "id": "macro_cli_CHN",
+        "label": "中国 景気先行指数（OECD CLI）",
+        "value": -1,
+        "detail": "CLI 97.13｜3か月 -0.84pt",
+        "source": "OECD",
+        "seriesId": "DF_CLI",
+        "observationDate": "2026-10"
+      },
+      {
+        "id": "macro_cli_DEU",
+        "label": "ドイツ 景気先行指数（OECD CLI）",
+        "value": 0.5460000000000065,
+        "detail": "CLI 101.16｜3か月 +0.44pt",
+        "source": "OECD",
+        "seriesId": "DF_CLI",
+        "observationDate": "2026-10"
+      },
+      {
+        "id": "macro_cli_GBR",
+        "label": "英国 景気先行指数（OECD CLI）",
+        "value": 0.6043749999999903,
+        "detail": "CLI 101.43｜3か月 +0.48pt",
+        "source": "OECD",
+        "seriesId": "DF_CLI",
+        "observationDate": "2026-10"
+      }
+    ],
+    "series": [
+      {
+        "area": "JPN",
+        "label": "日本",
+        "latest": {
+          "date": "2026-10",
+          "value": 100.2095
+        },
+        "threeMonthChange": -0.02929999999999211
+      },
+      {
+        "area": "CHN",
+        "label": "中国",
+        "latest": {
+          "date": "2026-10",
+          "value": 97.13058
+        },
+        "threeMonthChange": -0.8406100000000123
+      },
+      {
+        "area": "DEU",
+        "label": "ドイツ",
+        "latest": {
+          "date": "2026-10",
+          "value": 101.1611
+        },
+        "threeMonthChange": 0.4368000000000052
+      },
+      {
+        "area": "GBR",
+        "label": "英国",
+        "latest": {
+          "date": "2026-10",
+          "value": 101.4263
+        },
+        "threeMonthChange": 0.48349999999999227
+      }
+    ],
+    "error": null
+  },
+  "error": null
+}
