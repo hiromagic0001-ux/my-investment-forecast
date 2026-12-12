@@ -80,6 +80,15 @@ header p{font-size:13px}
  .daily-score-head{align-items:flex-start;flex-direction:column}
  .forecast-value b{font-size:19px}
 }
+.verdict{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#0a111c;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 8px;font-size:13px}
+.verdict b{color:var(--gold)}
+.verdict .vchip{border-radius:6px;padding:3px 8px;background:#172337;font-weight:750}
+.verdict .vchip.up{color:var(--up)}.verdict .vchip.down{color:var(--dn)}.verdict .vchip.flat{color:var(--muted)}
+.card.up{border-top:3px solid var(--up)}.card.down{border-top:3px solid var(--dn)}
+.daily-summary{grid-column:1/-1;background:#172337;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.daily-summary b{color:var(--gold);font-size:17px}
+.load-error{color:var(--dn)}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.card h2{font-size:14px}.price{font-size:22px}.prob b{font-size:17px}}
 </style>
 <link rel="icon" type="image/jpeg" href="./investment-icon.jpg?v=1">
 <link rel="apple-touch-icon" href="./investment-icon.jpg?v=1">
@@ -88,6 +97,7 @@ header p{font-size:13px}
 <header><h1>AI INVESTMENT FORECAST</h1><p>世界経済・金融市場・ニュースを統合したマルチファクター予報</p></header>
 <div class="bar"><span id="status">市場データを確認しています…</span><button id="refresh">最新情報に更新</button></div>
 <div class="forecast-heading" id="marketSessionHeading"><b id="marketSessionTitle">日本市場｜翌営業日の予測</b><span id="marketSessionNote">市場時間に合わせて日本市場・米国市場を自動切替</span></div>
+<div class="verdict" id="verdict"><b>結論</b><span>予測を計算中…</span></div>
 <div class="cards" id="forecasts">
 <article class="card forecast-loading"><h2>NYSE FANG+（参考）</h2><div class="price">予測を計算中</div><div class="change">市場価格・ニュースを取得しています</div><div class="probrow"><div class="prob"><small>翌営業日</small><b>—</b></div></div></article>
 <article class="card forecast-loading"><h2>日経225</h2><div class="price">予測を計算中</div><div class="change">市場価格・ニュースを取得しています</div><div class="probrow"><div class="prob"><small>翌営業日</small><b>—</b></div></div></article>
@@ -126,6 +136,8 @@ header p{font-size:13px}
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"\']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[ch]));
+const num=(v,f=null)=>{const n=Number(v);return v===null||v===undefined||v===''||!Number.isFinite(n)?f:n};
+const fetchTimeout=(url,opts={},ms=15000)=>fetch(url,{...opts,signal:AbortSignal.timeout(ms)});
 let latestQuotes={},latestNews=[],latestXSignals=null,latestEarningsCalendar=null,autoValidationRunning=false;
 const HISTORY_KEY='aiInvestmentForecastHistory_v1';
 function quoteIsStale(q){
@@ -137,37 +149,37 @@ function quoteIsStale(q){
 const jstDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function readHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch(e){return []}}
 function writeHistory(rows){localStorage.setItem(HISTORY_KEY,JSON.stringify(rows.slice(-365)))}
-async function loadRemoteHistory(){try{const r=await fetch('./forecast-history.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const remote=await r.json();if(!Array.isArray(remote))return;const merged=new Map(remote.map(x=>[x.date,x]));for(const x of readHistory())if(!merged.has(x.date))merged.set(x.date,x);writeHistory([...merged.values()].sort((a,b)=>a.date.localeCompare(b.date)));renderValidation();}catch(e){console.warn('サーバー保存履歴の取得に失敗しました',e)}}
+async function loadRemoteHistory(){try{const r=await fetchTimeout('./forecast-history.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const remote=await r.json();if(!Array.isArray(remote))return;const merged=new Map(remote.map(x=>[x.date,x]));for(const x of readHistory())if(!merged.has(x.date))merged.set(x.date,x);writeHistory([...merged.values()].sort((a,b)=>a.date.localeCompare(b.date)));renderValidation();}catch(e){console.warn('サーバー保存履歴の取得に失敗しました',e);if(!readHistory().length){$('dailyScoreDate').textContent='取得できませんでした';$('dailyScoreBody').innerHTML='<div class="empty load-error">予測記録を取得できませんでした。通信状態を確認して再読み込みしてください。</div>';}}}
 async function loadUSMarketReview(){
  try{
-  const r=await fetch('./us-market-review.json?ts='+Date.now(),{cache:'no-store'});
+  const r=await fetchTimeout('./us-market-review.json?ts='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw Error('review unavailable');
   const d=await r.json();
-  const rows=d.actuals.map(x=>'<div class="factor"><b>'+x.name+'</b><span>'+Number(x.close).toLocaleString('ja-JP',{maximumFractionDigits:2})+' ｜ '+(x.changePct>0?'+':'')+x.changePct.toFixed(2)+'%</span></div>').join('');
-  const factors=d.factors.map(x=>'<li>'+x+'</li>').join('');
-  const learning=d.learning.map(x=>'<li>'+x+'</li>').join('');
-  $('usMarketReviewBody').innerHTML='<b class="bad">前夜予想：'+d.forecast.direction+' ／ 結果：'+d.result+'</b><div class="legend" style="margin:6px 0">予測確率・想定レンジ：保存記録なし（推測で補完せず）</div><div class="factorgrid">'+rows+'</div><h4>外れた要因</h4><ul class="reasons">'+factors+'</ul><h4>次回への改善</h4><ul class="reasons">'+learning+'</ul><div class="legend">'+d.sourceNotes+'</div>';
+  if(!Array.isArray(d.actuals))throw Error('bad review');const rows=d.actuals.map(x=>'<div class="factor"><b>'+esc(x.name)+'</b><span>'+fmt(x.close)+' ｜ '+pct(x.changePct)+'</span></div>').join('');
+  const factors=(Array.isArray(d.factors)?d.factors:[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+  const learning=(Array.isArray(d.learning)?d.learning:[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('usMarketReviewBody').innerHTML='<b class="bad">前夜予想：'+esc(d.forecast?.direction||'—')+' ／ 結果：'+esc(d.result||'—')+'</b><div class="legend" style="margin:6px 0">予測確率・想定レンジ：保存記録なし（推測で補完せず）</div><div class="factorgrid">'+rows+'</div><h4>外れた要因</h4><ul class="reasons">'+factors+'</ul><h4>次回への改善</h4><ul class="reasons">'+learning+'</ul><div class="legend">'+esc(d.sourceNotes||'')+'</div>';
  }catch(e){$('usMarketReviewBody').textContent='米国市場の検証記録を取得できませんでした。';}
 }
 async function loadYearEndScenarios(){
  try{
-  const r=await fetch('./year-end-scenarios-2026.json?ts='+Date.now(),{cache:'no-store'});
+  const r=await fetchTimeout('./year-end-scenarios-2026.json?ts='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw Error('scenario unavailable');
   const d=await r.json();
   const names={nikkei:'日経225',topix:'TOPIX',fang:'NYSE FANG+'};
   const fmtScenario=(v,id)=>Number(v).toLocaleString('ja-JP',{maximumFractionDigits:id==='fang'?0:2});
-  const baseHtml=d.marketBases.map(m=>'<div class="factor"><b>'+m.name+'</b><span>基準 '+fmtScenario(m.base,m.id)+'（'+m.baseDate+' 確定終値）</span></div>').join('');
+  if(!Array.isArray(d.marketBases)||!Array.isArray(d.scenarios))throw Error('bad scenario');const baseHtml=d.marketBases.map(m=>'<div class="factor"><b>'+esc(m.name)+'</b><span>基準 '+(num(m.base)===null?'—':fmtScenario(m.base,m.id))+'（'+esc(m.baseDate||'—')+' 確定終値）</span></div>').join('');
   const scenarioHtml=d.scenarios.map(s=>{
    const items=s.indices.map(x=>{
-    const m=d.marketBases.find(z=>z.id===x.id),lo=(x.low/m.base-1)*100,hi=(x.high/m.base-1)*100;
-    return '<div class="news"><b>'+names[x.id]+'</b>：'+fmtScenario(x.low,x.id)+'〜'+fmtScenario(x.high,x.id)+' <span class="impact">('+((lo>=0?'+':'')+lo.toFixed(1))+'%〜'+((hi>=0?'+':'')+hi.toFixed(1))+'%)</span></div>';
+    const m=d.marketBases.find(z=>z.id===x.id),lo=m&&num(m.base)>0&&num(x.low)!==null?(x.low/m.base-1)*100:null,hi=m&&num(m.base)>0&&num(x.high)!==null?(x.high/m.base-1)*100:null;
+    return '<div class="news"><b>'+esc(names[x.id]||x.id||'—')+'</b>：'+(num(x.low)===null?'—':fmtScenario(x.low,x.id))+'〜'+(num(x.high)===null?'—':fmtScenario(x.high,x.id))+' <span class="impact">('+(lo===null?'—':(lo>=0?'+':'')+lo.toFixed(1)+'%')+'〜'+(hi===null?'—':(hi>=0?'+':'')+hi.toFixed(1)+'%')+')</span></div>';
    }).join('');
-   return '<article class="card"><h2>'+s.name+'｜'+s.probability+'%</h2><div class="legend">'+s.path+'</div>'+items+'<div class="legend"><b>成立条件</b><ul class="reasons">'+s.conditions.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></article>';
+   return '<article class="card"><h2>'+esc(s.name)+'｜'+(num(s.probability)===null?'—':s.probability)+'%</h2><div class="legend">'+esc(s.path||'')+'</div>'+items+'<div class="legend"><b>成立条件</b><ul class="reasons">'+(Array.isArray(s.conditions)?s.conditions:[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></article>';
   }).join('');
-  const monitors='<b>毎週確認する転換点</b><ul class="reasons">'+d.monitoring.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-  const caveats='<div class="legend"><b>前提・注意</b><ul class="reasons">'+d.caveats.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
-  const sources=d.marketBases.map(m=>'<a href="'+m.source+'" target="_blank" rel="noopener">'+m.name+'の基準値出典</a>').join(' ｜ ');
-  $('yearEndScenarioBody').innerHTML='<div class="legend">更新基準：'+d.asOf+'｜予測期限：'+d.horizon+'｜'+d.method+'</div><div class="factorgrid" style="margin:10px 0">'+baseHtml+'</div><div class="cards">'+scenarioHtml+'</div><div class="legend" style="margin-top:10px">'+monitors+'</div>'+caveats+'<div class="legend">基準値出典：'+sources+'</div>';
+  const monitors='<b>毎週確認する転換点</b><ul class="reasons">'+(Array.isArray(d.monitoring)?d.monitoring:[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  const caveats='<div class="legend"><b>前提・注意</b><ul class="reasons">'+(Array.isArray(d.caveats)?d.caveats:[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  const sources=d.marketBases.filter(m=>m.source).map(m=>'<a href="'+esc(m.source)+'" target="_blank" rel="noopener">'+esc(m.name)+'の基準値出典</a>').join(' ｜ ');
+  $('yearEndScenarioBody').innerHTML='<div class="legend">更新基準：'+esc(d.asOf||'—')+'｜予測期限：'+esc(d.horizon||'—')+'｜'+esc(d.method||'')+'</div><div class="factorgrid" style="margin:10px 0">'+baseHtml+'</div><div class="cards">'+scenarioHtml+'</div><div class="legend" style="margin-top:10px">'+monitors+'</div>'+caveats+'<div class="legend">基準値出典：'+sources+'</div>';
  }catch(e){$('yearEndScenarioBody').textContent='年末シナリオを読み込めませんでした。';}
 }
 let dailyScoreDetailRecord=null;
@@ -178,10 +190,10 @@ function openDailyScoreDetail(index){
  if(!x)return;
  const unit=x.id==='topix'?'円':'pt',show=n=>n===null||n===undefined?'—':Number(n).toLocaleString('ja-JP',{maximumFractionDigits:2})+' '+unit;
  const actual=x.actual!==null&&x.actual!==undefined;
- const direction=x.direction||((Number(x.probability)>=50)?'上昇':'下落');
+ const direction=x.direction||(num(x.probability)===null?'—':num(x.probability)>=50?'上昇':'下落');
  const status=actual?(x.hit===true?'<span class="daily-status hit">的中</span>':'<span class="daily-status miss">外れ</span>'):'<span class="daily-status pending">結果待ち</span>';
  const change=actual&&x.basePrice?((Number(x.actual)/Number(x.basePrice)-1)*100):null;
- $('forecastModalContent').innerHTML='<h2>'+esc(x.name)+'｜本日の予想・検証詳細</h2><div class="legend">予測日 '+esc(record.date||'')+'｜保存 '+esc(record.savedAt||'記録あり')+'</div><div class="forecast-value-grid"><div class="forecast-value"><small>予測方向</small><b>'+esc(direction)+'</b><span>上昇確率 '+Number(x.probability||0).toFixed(1)+'%</span></div><div class="forecast-value"><small>予測の基準価格</small><b>'+show(x.basePrice)+'</b><span>基準日 '+esc(x.baseDate||'—')+'</span></div><div class="forecast-value"><small>確定実績</small><b>'+show(x.actual)+'</b><span>'+(actual?'実績日 '+esc(x.actualDate||'—'):'次の確定終値を待っています')+'</span></div><div class="forecast-value"><small>実績の変化率</small><b>'+(change===null?'—':pct(change))+'</b><span>'+(actual?(x.actualUp?'基準価格より上昇':'基準価格より下落'):'実績確定後に表示')+'</span></div></div><p>検証結果：'+status+'</p><p class="forecast-note">予想は保存時点の方向・上昇確率を表示しています。実績が未確定の場合、的中・外れはまだ判定されません。これは保存済み予測の記録であり、後から予測値を書き換えるものではありません。</p>';
+ $('forecastModalContent').innerHTML='<h2>'+esc(x.name)+'｜本日の予想・検証詳細</h2><div class="legend">予測日 '+esc(record.date||'')+'｜保存 '+esc(record.savedAt||'記録あり')+'</div><div class="forecast-value-grid"><div class="forecast-value"><small>予測方向</small><b>'+esc(direction)+'</b><span>上昇確率 '+(num(x.probability)===null?'—':num(x.probability).toFixed(1)+'%')+'</span></div><div class="forecast-value"><small>予測の基準価格</small><b>'+show(x.basePrice)+'</b><span>基準日 '+esc(x.baseDate||'—')+'</span></div><div class="forecast-value"><small>確定実績</small><b>'+show(x.actual)+'</b><span>'+(actual?'実績日 '+esc(x.actualDate||'—'):'次の確定終値を待っています')+'</span></div><div class="forecast-value"><small>実績の変化率</small><b>'+(change===null?'—':pct(change))+'</b><span>'+(actual?(x.actualUp?'基準価格より上昇':'基準価格より下落'):'実績確定後に表示')+'</span></div></div><p>検証結果：'+status+'</p><p class="forecast-note">予想は保存時点の方向・上昇確率を表示しています。実績が未確定の場合、的中・外れはまだ判定されません。これは保存済み予測の記録であり、後から予測値を書き換えるものではありません。</p>';
  $('priceForecastModal').classList.add('open');$('priceForecastModal').setAttribute('aria-hidden','false');
 }
 function renderDailyScoreboard(){
@@ -189,19 +201,22 @@ function renderDailyScoreboard(){
  const latest=rows[0];
  dailyScoreDetailRecord=latest||null;
  if(!latest){$('dailyScoreDate').textContent='予測記録なし';$('dailyScoreBody').innerHTML='<div class="empty">予測データがまだありません。価格・ニュース取得後に自動保存します。</div>';return;}
- $('dailyScoreDate').textContent='予測日 '+latest.date+'｜保存 '+(latest.savedAt||'記録あり');
+ const allDone=rows.flatMap(r=>(Array.isArray(r.results)&&r.results.length?r.results:(Array.isArray(r.forecasts)?r.forecasts:[]))).filter(x=>num(x.actual)!==null);
+ const allHits=allDone.filter(x=>x.hit===true).length;
+ const rateText=allDone.length?'的中率 '+(allHits/allDone.length*100).toFixed(1)+'%（'+allHits+'/'+allDone.length+'件）':'検証済み 0件';
+ $('dailyScoreDate').textContent='予測日 '+latest.date+'｜'+rateText;
  const list=Array.isArray(latest.results)&&latest.results.length?latest.results:(Array.isArray(latest.forecasts)?latest.forecasts:[]);
- $('dailyScoreBody').innerHTML=list.map((x,i)=>{
+ $('dailyScoreBody').innerHTML='<div class="daily-summary">これまでの検証：<b>'+rateText+'</b>'+(allDone.length?'':'（実績が確定すると自動で集計します）')+'</div>'+list.map((x,i)=>{
   const unit=x.id==='topix'?'円':'pt',show=n=>n===null||n===undefined?'—':Number(n).toLocaleString('ja-JP',{maximumFractionDigits:2})+' '+unit;
   const actual=x.actual!==null&&x.actual!==undefined,hit=x.hit===true,miss=x.hit===false;
   const status=actual?(hit?'<span class="daily-status hit">的中</span>':'<span class="daily-status miss">外れ</span>'):'<span class="daily-status pending">結果待ち</span>';
-  return '<article class="daily-score-item" role="button" tabindex="0" data-daily-index="'+i+'" aria-label="'+esc(x.name)+'の予想・検証詳細を開く"><b>'+esc(x.name)+'</b><div class="daily-pred">予想：'+esc(x.direction||((Number(x.probability)>=50)?'上昇':'下落'))+'｜上昇確率 '+Number(x.probability).toFixed(1)+'%</div><small>基準価格 '+show(x.basePrice)+'（'+esc(x.baseDate||'')+'）</small><div class="daily-actual">実績：'+(actual?show(x.actual):'未確定')+'</div><small>'+(actual?'実績日 '+esc(x.actualDate||'')+'｜'+(x.actualUp?'上昇':'下落'):'次の確定終値を取得後に自動判定')+'</small>'+status+'<span class="daily-score-tap">タップして詳細を見る ›</span></article>';
+  return '<article class="daily-score-item" role="button" tabindex="0" data-daily-index="'+i+'" aria-label="'+esc(x.name)+'の予想・検証詳細を開く"><b>'+esc(x.name)+'</b><div class="daily-pred">予想：'+esc(x.direction||(num(x.probability)===null?'—':num(x.probability)>=50?'上昇':'下落'))+'｜上昇確率 '+(num(x.probability)===null?'—':num(x.probability).toFixed(1)+'%')+'</div><small>基準価格 '+show(x.basePrice)+'（'+esc(x.baseDate||'')+'）</small><div class="daily-actual">実績：'+(actual?show(x.actual):'未確定')+'</div><small>'+(actual?'実績日 '+esc(x.actualDate||'')+'｜'+(x.actualUp?'上昇':'下落'):'次の確定終値を取得後に自動判定')+'</small>'+status+'<span class="daily-score-tap">タップして詳細を見る ›</span></article>';
  }).join('')||'<div class="empty">この日の予測データはありません。</div>';
 }
 function renderValidation(){
  const rows=readHistory();
  const done=rows.flatMap(r=>Array.isArray(r.results)&&r.results.length?r.results:(Array.isArray(r.forecasts)?r.forecasts:[]));
- const valid=done.filter(x=>x.actual!==null&&x.actual!==undefined);
+ const valid=done.filter(x=>num(x.actual)!==null&&num(x.probability)!==null);
  const correct=valid.filter(x=>x.hit).length;
  const accuracy=valid.length?correct/valid.length*100:null;
  const brier=valid.length?valid.reduce((s,x)=>s+Math.pow((x.probability/100)-(x.actualUp?1:0),2),0)/valid.length:null;
@@ -215,11 +230,11 @@ function renderValidation(){
   ['全指数・方向的中率',accuracy===null?'—':accuracy.toFixed(1)+'% ('+correct+'/'+valid.length+')'],
   ...byIndex.map(x=>[x.name+' 的中率',x.rate===null?'—（0件）':x.rate.toFixed(1)+'% ('+x.hits+'/'+x.sample+')']),
   ['Brier score',brier===null?'—':brier.toFixed(3)],
-  ['対象期間',valid.length?valid.map(x=>x.date).sort()[0]+'〜'+valid.map(x=>x.date).sort().at(-1):'未検証']
+  ['対象期間',valid.length?(valid.map(x=>x.date).filter(Boolean).sort()[0]||'—')+'〜'+(valid.map(x=>x.date).filter(Boolean).sort().at(-1)||'—'):'未検証']
  ].map(x=>'<div class="factor"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
  $('validationHistory').innerHTML=rows.slice().reverse().map(r=>{
-  const outcomes=(r.results||[]).map(x=>'<div class="news">'+x.name+'：予測 '+x.probability+'%（'+x.direction+'）｜基準日 '+(x.baseDate||'不明')+'｜想定レンジ '+Number(x.rangeLow).toLocaleString('ja-JP',{maximumFractionDigits:2})+'〜'+Number(x.rangeHigh).toLocaleString('ja-JP',{maximumFractionDigits:2})+'｜'+(x.actual===null?'未検証':(x.hit?'方向的中':'方向外れ')+'｜実績 '+Number(x.actual).toLocaleString('ja-JP',{maximumFractionDigits:2})+'（'+(x.actualUp?'上昇':'下落')+'）｜'+x.baseDate+' → '+x.actualDate)+'</div>').join('');
-  return '<div class="news"><b>'+r.date+' の予測</b><small>保存 '+r.savedAt+'｜'+(r.results||[]).filter(x=>x.actual!==null).length+'/3 指数を検証済み</small>'+outcomes+'</div>';
+  const outcomes=(Array.isArray(r.results)?r.results:[]).map(x=>'<div class="news">'+esc(x.name||'—')+'：予測 '+(num(x.probability)===null?'—':x.probability+'%')+'（'+esc(x.direction||'—')+'）｜基準日 '+esc(x.baseDate||'不明')+'｜想定レンジ '+fmt(x.rangeLow)+'〜'+fmt(x.rangeHigh)+'｜'+(num(x.actual)===null?'未検証':(x.hit?'方向的中':'方向外れ')+'｜実績 '+fmt(x.actual)+'（'+(x.actualUp?'上昇':'下落')+'）｜'+esc(x.baseDate||'—')+' → '+esc(x.actualDate||'—'))+'</div>').join('');
+  return '<div class="news"><b>'+esc(r.date||'—')+' の予測</b><small>保存 '+esc(r.savedAt||'記録あり')+'｜'+(Array.isArray(r.results)?r.results:[]).filter(x=>num(x.actual)!==null).length+'/3 指数を検証済み</small>'+outcomes+'</div>';
  }).join('')||'<div class="empty">保存された予測はありません。</div>';
  renderDailyScoreboard();
 }
@@ -299,6 +314,8 @@ function renderMarketSession(force=false){
  $('marketSessionNote').textContent=session==='japan'?'日本株取引時間に表示｜米国市場の時間帯は自動切替':'米国株取引時間に表示｜日本市場の時間帯は自動切替';
  const visible=assets.filter(a=>session==='japan'?a.id==='nikkei'||a.id==='topix'||a.id==='fang':a.id==='fang');
  $('forecasts').innerHTML=visible.map(a=>latestQuotes[a.id]?renderAsset(a,latestQuotes,latestNews):'<article class="card forecast-loading"><h2>'+a.name+'</h2><div class="price">予測を計算中</div><div class="change">市場価格・ニュースを取得しています</div><div class="probrow"><div class="prob"><small>翌営業日</small><b>—</b></div></div></article>').join('');
+ const chips=visible.map(a=>{const q=latestQuotes[a.id];if(!q)return '<span class="vchip flat">'+esc(a.name)+'：取得待ち</span>';const pr=forecast(a,q,latestQuotes,latestNews).probs[0];if(num(pr)===null)return '<span class="vchip flat">'+esc(a.name)+'：判定不可</span>';return '<span class="vchip '+(pr>=50?'up':'down')+'">'+esc(a.name)+'：'+(pr>=50?'上昇優勢':'下落優勢')+' '+pr.toFixed(1)+'%</span>';}).join('');
+ $('verdict').innerHTML='<b>結論（翌営業日）</b>'+chips;
 }
 const indicators=[
  {id:'us',name:'S&P 500',ticker:'^GSPC',factor:'us'},
@@ -323,8 +340,8 @@ const feeds=[
  {id:'oil',label:'原油・供給リスク',q:'Brent crude OR WTI crude OR oil prices OR oil supply OR OPEC OR 原油価格 OR 原油高 OR 石油供給'}
 ];
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const fmt=n=>Number(n).toLocaleString('ja-JP',{maximumFractionDigits:2});
-const pct=n=>(n>=0?'+':'')+n.toFixed(2)+'%';
+const fmt=n=>num(n)===null?'—':num(n).toLocaleString('ja-JP',{maximumFractionDigits:2});
+const pct=n=>num(n)===null?'—':(num(n)>=0?'+':'')+num(n).toFixed(2)+'%';
 function buildTechnicalSeries(closes){
  const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
  const rows=[],widths=[];
@@ -367,9 +384,9 @@ function fxInterventionRisk(q){
 }
 async function quote(ticker){
  const url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(ticker)+'?range=1y&interval=1d';
- const res=await fetch('https://proxy.cors.dev/'+url,{cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('Yahoo proxy HTTP '+res.status+' '+(res.headers.get('X-Cors-Error')||''));
+ const res=await fetchTimeout('https://proxy.cors.dev/'+url,{cache:'no-store',credentials:'omit'});if(!res.ok)throw Error('Yahoo proxy HTTP '+res.status+' '+(res.headers.get('X-Cors-Error')||''));
  const j=await res.json(),x=j.chart?.result?.[0];if(!x)throw Error('no result');
- const q=x.indicators.quote[0],pairs=x.timestamp.map((t,i)=>({t,c:q.close[i]})).filter(v=>v.c!=null);
+ const q=x.indicators.quote[0],pairs=x.timestamp.map((t,i)=>({t,c:q.close[i]})).filter(v=>Number.isFinite(v.c)&&v.c>0);
  if(pairs.length<25)throw Error('not enough history');
  const closes=pairs.map(v=>v.c),last=closes.at(-1),prev=closes.at(-2),w=closes.at(-6),m=closes.at(-22);
  const daily=closes.slice(1).map((v,i)=>Math.log(v/closes[i]));
@@ -408,7 +425,7 @@ function sentiment(text,category){
 async function loadFeed(feed){
  const rss='https://news.google.com/rss/search?q='+encodeURIComponent(feed.q+' when:7d')+'&hl=ja&gl=JP&ceid=JP:ja';
  const url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
- const r=await fetch(url);if(!r.ok)throw Error('rss error');
+ const r=await fetchTimeout(url);if(!r.ok)throw Error('rss error');
  const j=await r.json();return (j.items||[]).slice(0,7).map(x=>({title:x.title,link:x.link,date:x.pubDate,category:feed.id,label:feed.label,score:sentiment(x.title,feed.id),cats:classify(x.title)}));
 }
 function factorValue(id,quotes){
@@ -480,10 +497,10 @@ function renderEarningsCalendar(cal,quotes){
  const status=cal.status==="ok"?"取得成功":cal.status==="partial"?"一部取得・欠損あり":"取得失敗（決算がないという意味ではありません）";
  const events=(cal.events||[]).map(e=>{
   const d=Math.round((Date.parse(e.date+"T12:00:00Z")-Date.parse(cal.asOfDate+"T12:00:00Z"))/86400000);
-  const timing=d===0?"米国日付の当日":d>0?"あと"+d+"日":Math.abs(d)+"日前";
-  const eps=e.epsForecast==null?"EPS予想 未掲載":"EPS予想 $"+Number(e.epsForecast).toFixed(2);
+  const timing=!Number.isFinite(d)?"日程未確認":d===0?"米国日付の当日":d>0?"あと"+d+"日":Math.abs(d)+"日前";
+  const eps=num(e.epsForecast)===null?"EPS予想 未掲載":"EPS予想 $"+num(e.epsForecast).toFixed(2);
   const reaction=e.reaction?'<div class="legend">'+esc(e.reaction.label)+'｜個別株 '+pct(e.reaction.stockPct)+(e.reaction.excessPct==null?'':'｜NASDAQ比 '+pct(e.reaction.excessPct))+(e.reaction.surprisePct==null?'':'｜EPSサプライズ '+pct(e.reaction.surprisePct))+'</div>':'';
-  return '<div class="event-row"><div><b>'+esc(e.name)+'（'+esc(e.symbol)+'）</b><div class="legend">'+esc(e.date)+'｜'+esc(e.reportTime)+'｜'+timing+'</div>'+reaction+'</div><div class="event-meta">'+esc(eps)+'<div class="legend">予想社数 '+(e.estimateCount??'—')+'</div><a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">Nasdaq情報</a></div></div>';
+  return '<div class="event-row"><div><b>'+esc(e.name)+'（'+esc(e.symbol)+'）</b><div class="legend">'+esc(e.date)+'｜'+esc(e.reportTime)+'｜'+timing+'</div>'+reaction+'</div><div class="event-meta">'+esc(eps)+'<div class="legend">予想社数 '+(num(e.estimateCount)??'—')+'</div><a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener">Nasdaq情報</a></div></div>';
  }).join('');
  const risk=assets.map(a=>{const r=earningsRiskForAsset(a.id,quotes[a.id],quotes);return '<span class="event-risk">'+a.name+'：'+r.label+'（'+Math.round(r.score*100)+'/100）</span>';}).join('');
  $('earningsBody').innerHTML='<div class="legend">取得元：Nasdaq公開決算カレンダー｜基準日（米国東部時間） '+esc(cal.asOfDate)+'｜状態：'+status+'｜対象：大型テック株</div><div class="event-risks">'+risk+'</div>'+(events||'<div class="empty">対象銘柄の決算予定はこの期間に見つかりませんでした。</div>')+'<div class="legend" style="margin-top:10px">「織り込み度」は決算前の相対株価上昇とテクニカル位置を使う代理指標です。実際の機関投資家の保有・先物・オプション建玉を示すものではありません。オプション市場の想定変動幅（ATMストラドル）とIVは、無料データの取得可否を検証した後に別途追加します。決算日程を取得できない場合は、決算なしと扱わず警戒情報を未確認とします。</div>';
@@ -540,13 +557,13 @@ function renderAsset(asset,quotes,news){
  if(missingNews.length)reasons.push('重要ニュース未取得：'+missingNews.map(id=>id==='geo'?'戦争・地政学':'原油・供給リスク').join('・'));
  const limited=!own||f.quality<.7||quoteIsStale(own)||missingNews.length>0;
  if(limited&&!reasons.length)reasons.push('データ充足度が基準未満');
- const nextProb=own?f.probs[0]:null;const p=own?'<div class="prob"><small>翌営業日</small><b style="color:'+(nextProb>=50?'var(--up)':'var(--dn)')+'">'+(nextProb>=50?'上昇優勢':'下落優勢')+'</b><small style="color:var(--muted);margin-top:3px">上昇 '+nextProb.toFixed(1)+'% ／ 下落 '+(100-nextProb).toFixed(1)+'%</small></div>':'<div class="prob"><small>翌営業日</small><b>—</b><small>価格データ未取得</small></div>';
+ const nextProb=own&&num(f.probs[0])!==null?f.probs[0]:null;const p=nextProb!==null?'<div class="prob"><small>翌営業日</small><b style="color:'+(nextProb>=50?'var(--up)':'var(--dn)')+'">'+(nextProb>=50?'上昇優勢':'下落優勢')+'</b><small style="color:var(--muted);margin-top:3px">上昇 '+nextProb.toFixed(1)+'% ／ 下落 '+(100-nextProb).toFixed(1)+'%</small></div>':'<div class="prob"><small>翌営業日</small><b>—</b><small>価格データ未取得</small></div>';
  const reason=[...f.positives.map(x=>'<li class="good">上昇要因：'+x.name+'</li>'),...f.negatives.map(x=>'<li class="bad">下落要因：'+x.name+'</li>')];
  if(!reason.length)reason.push('<li class="neutral">方向感を示す材料が不足。中立寄りの推定です。</li>');
- const conf=Math.round(f.quality*100);
+ const conf=num(f.quality)===null?0:Math.round(clamp(f.quality,0,1)*100);
  const earningsLine='<div class="confidence">決算警戒：'+f.earningsRisk.label+'｜織り込み代理 '+Math.round(f.earningsRisk.pricedInScore*100)+'/100'+(f.earningsRisk.events.length?'｜'+f.earningsRisk.events.map(e=>e.symbol).join(', '):'')+'</div>';
  const reasonDetails='<details class="card-detail"><summary>予測の根拠・重要リスクを確認</summary><ul class="reasons">'+reason.join('')+'</ul>'+earningsLine+(f.news.length?'<div class="confidence">関連材料：'+f.news.slice(0,3).map(n=>esc(n.category)).join(' / ')+'</div>':'')+'</details>';
- return '<article class="card'+(limited?' data-limited':'')+'" data-asset="'+asset.id+'" tabindex="0"><h2>'+asset.name+'</h2><div class="price">'+(own?fmt(own.price):'価格取得不可')+'</div><div class="change">'+(own?'前日比 '+pct(own.day):'最新価格を取得でき次第、予測を更新')+'</div><div class="probrow">'+p+'</div><div class="meter"><i style="width:'+conf+'%"></i></div><div class="confidence">データ充足度 '+conf+'%｜'+(limited?'低信頼・参考値':'参考推定')+'</div>'+reasonDetails+'</article>';
+ return '<article class="card'+(limited?' data-limited':'')+(nextProb===null?'':nextProb>=50?' up':' down')+'" data-asset="'+asset.id+'" tabindex="0"><h2>'+asset.name+'</h2><div class="price">'+(own?fmt(own.price):'価格取得不可')+'</div><div class="change">'+(own?'前日比 '+pct(own.day):'最新価格を取得でき次第、予測を更新')+'</div><div class="probrow">'+p+'</div><div class="meter"><i style="width:'+conf+'%"></i></div><div class="confidence">データ充足度 '+conf+'%｜'+(limited?'低信頼・参考値':'参考推定')+'</div>'+reasonDetails+'</article>';
 }
 function renderTechnicalChart(q){
  const rows=(q.series||[]).slice(-90),keys=['price','sma25','sma75','bbUpper','bbLower'];
@@ -562,13 +579,13 @@ function renderTechnicalChart(q){
 }
 function renderTechnicalDashboard(quotes){
  const cards=assets.map(a=>{
-  const q=quotes[a.id],t=q?.technical;if(!t)return '<div class="tech-card"><b>'+a.name+'</b><div class="empty">指標データ不足</div></div>';
+  const q=quotes[a.id],t=q?.technical;if(!t)return '<div class="tech-card"><b>'+a.name+'</b><div class="empty load-error">テクニカル指標を取得できませんでした。</div></div>';
   const n=v=>v==null?'—':fmt(v),p=t.bbPercentB==null?'—':(t.bbPercentB*100).toFixed(0)+'%';
   const squeeze=t.squeeze?'スクイーズ（収縮）':t.bbWidthPercentile!=null?'バンド幅 '+(t.bbWidthPercentile*100).toFixed(0)+'%順位':'—';
   return '<div class="tech-card"><b>'+a.name+'｜'+t.trend+'</b>'+renderTechnicalChart(q)+'<div class="tech-metrics"><span>5日線 '+n(t.sma5)+'</span><span>25日線 '+n(t.sma25)+'</span><span>75日線 '+n(t.sma75)+'</span><span>200日線 '+n(t.sma200)+'</span><span>BB位置 '+p+'（'+t.bbState+'）</span><span>'+squeeze+'</span></div></div>';
  }).join('');
  const fx=quotes.fx,fr=fxInterventionRisk(fx);
- const fxCard=fx?'<div class="tech-card"><b>ドル円｜為替介入警戒：<span class="'+(fr.score>=.6?'bad':'neutral')+'">'+fr.label+'</span></b><div class="tech-metrics"><span>直近終値 '+fmt(fx.price)+'円</span><span>前日 '+pct(fx.day)+'</span><span>5営業日 '+pct(fx.week)+'</span><span>25日線 '+fmt(fx.technical?.sma25)+'</span><span>BB位置 '+(fx.technical?.bbPercentB==null?'—':(fx.technical.bbPercentB*100).toFixed(0)+'%')+'</span><span>警戒スコア '+Math.round(fr.score*100)+'/100</span></div><div class="legend">159.5〜160.5円は市場が強く意識する警戒帯として監視。固定された政府の介入基準ではありません。円安の速度、移動平均線からの乖離、ボリンジャー上限、当局発言を組み合わせます。警戒スコアは介入発生確率ではありません。</div><div class="legend">財務省公表：2026年7月30日・31日、8月3日に円買い介入、合計約15.3993兆円。<a href="https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html" target="_blank" rel="noopener">財務省の公式実績</a></div></div>':'<div class="tech-card">ドル円データを取得できません。</div>';
+ const fxCard=fx?'<div class="tech-card"><b>ドル円｜為替介入警戒：<span class="'+(fr.score>=.6?'bad':'neutral')+'">'+fr.label+'</span></b><div class="tech-metrics"><span>直近終値 '+fmt(fx.price)+'円</span><span>前日 '+pct(fx.day)+'</span><span>5営業日 '+pct(fx.week)+'</span><span>25日線 '+fmt(fx.technical?.sma25)+'</span><span>BB位置 '+(fx.technical?.bbPercentB==null?'—':(fx.technical.bbPercentB*100).toFixed(0)+'%')+'</span><span>警戒スコア '+Math.round(fr.score*100)+'/100</span></div><div class="legend">159.5〜160.5円は市場が強く意識する警戒帯として監視。固定された政府の介入基準ではありません。円安の速度、移動平均線からの乖離、ボリンジャー上限、当局発言を組み合わせます。警戒スコアは介入発生確率ではありません。</div><div class="legend">財務省公表：2026年7月30日・31日、8月3日に円買い介入、合計約15.3993兆円。<a href="https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html" target="_blank" rel="noopener">財務省の公式実績</a></div></div>':'<div class="tech-card load-error">ドル円データを取得できませんでした。</div>';
  $('technicalBody').innerHTML='<div class="tech-grid">'+cards+fxCard+'</div>';
 }
 function renderRiskBrief(quotes,news){
@@ -588,7 +605,7 @@ function renderRiskBrief(quotes,news){
  const coverageNote=missingCritical.length?'重要ニュース未取得：'+missingCritical.map(id=>id==='geo'?'戦争・地政学':'原油・供給リスク').join('・'):'戦争・原油の重要ニュースを取得済み';
  const pressure=(nv&&nv.day<=-4)||(semi&&semi.day<=-1.5)||(nas&&nas.day<=-1)||(oil&&oil.day>=3)||(brent&&brent.day>=3);
  const status=pressure?'<b class="bad">市場下落リスクを検知</b>':'<b class="neutral">急激な下落シグナルは未確認（価格水準・ニュースは別途評価）</b>';
- $('riskBriefBody').innerHTML=status+'<div style="margin-top:7px">'+(lines.join('｜')||'主要市場データ取得待ち')+'</div><div style="margin-top:8px"><b>戦争・地政学ニュース</b>'+geoText+'</div><div class="legend">'+coverageNote+'</div><div style="margin-top:8px"><b>NVIDIA関連ニュース</b>'+nvidiaText+'</div><div class="legend">原油はWTI・Brentの前日/5日変化と60日平均比を評価。戦争ニュースは攻撃・供給障害と停戦・緊張緩和を分けて予測に反映します。</div>';
+ $('riskBriefBody').innerHTML=status+'<div style="margin-top:7px">'+(lines.join('｜')||'<span class="load-error">主要市場データを取得できませんでした。</span>')+'</div><div style="margin-top:8px"><b>戦争・地政学ニュース</b>'+geoText+'</div><div class="legend">'+coverageNote+'</div><div style="margin-top:8px"><b>NVIDIA関連ニュース</b>'+nvidiaText+'</div><div class="legend">原油はWTI・Brentの前日/5日変化と60日平均比を評価。戦争ニュースは攻撃・供給障害と停戦・緊張緩和を分けて予測に反映します。</div>';
 }
 function renderNews(news){
  if(!news.length)return '<div class="empty">ニュース取得不可。ニュース要因は予測に反映していません。</div>';
@@ -610,7 +627,7 @@ function renderXSignals(data){
  return head+posts.map(p=>{
   const impact=p.impactScore>0?'市場には強気':p.impactScore<0?'市場には弱気':'方向性なし';
   const trust=p.verifiedForSignal?'予測反映候補':'未確認・方向予測に不採用';
-  return '<div class="news"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a><span class="impact">'+esc(p.author)+'｜'+esc(p.sourceClass)+'｜'+trust+'</span><small>'+esc(p.createdAt)+'｜信頼スコア '+Math.round((p.trustScore||p.sourceScore||0)*100)+'%｜独立投稿 '+(p.independentPosts||0)+'件｜'+esc(p.eventType)+'｜'+impact+'</small></div>';
+  return '<div class="news"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a><span class="impact">'+esc(p.author)+'｜'+esc(p.sourceClass)+'｜'+trust+'</span><small>'+esc(p.createdAt)+'｜信頼スコア '+(num(p.trustScore??p.sourceScore)===null?'—':Math.round(num(p.trustScore??p.sourceScore)*100)+'%')+'｜独立投稿 '+(p.independentPosts||0)+'件｜'+esc(p.eventType)+'｜'+impact+'</small></div>';
  }).join('');
 }
 async function autoSaveAndValidate(){
@@ -624,14 +641,15 @@ async function autoSaveAndValidate(){
 }
 async function update(){
  $('refresh').disabled=true;$('status').textContent='市場価格・ニュース・決算日程を収集中…';
- try{const er=await fetch('./earnings-calendar.json?ts='+Date.now(),{cache:'no-store'});if(er.ok)latestEarningsCalendar=await er.json();}catch(e){latestEarningsCalendar=null;}
+ try{
+ try{const er=await fetchTimeout('./earnings-calendar.json?ts='+Date.now(),{cache:'no-store'});if(er.ok)latestEarningsCalendar=await er.json();}catch(e){latestEarningsCalendar=null;}
  const qjobs=[...indicators.map(async x=>{try{return [x.id,await quote(x.ticker)]}catch(e){throw Error(x.name+' ('+x.ticker+'): '+(e.message||e))}}),...assets.map(async x=>{try{return [x.id,await quote(x.ticker)]}catch(e){throw Error(x.name+' ('+x.ticker+'): '+(e.message||e))}})];
  const settled=await Promise.allSettled(qjobs),quotes={},quoteErrors=[];
  settled.forEach(x=>{if(x.status==='fulfilled')quotes[x.value[0]]=x.value[1];else quoteErrors.push(String(x.reason?.message||x.reason))});
  const feedsResult=await Promise.allSettled(feeds.map(loadFeed));
  const news=feedsResult.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
  let xSnapshot=null;
- try{const xr=await fetch('./market-signals.json?ts='+Date.now(),{cache:'no-store'});if(xr.ok)xSnapshot=await xr.json();}catch(e){console.warn('X signals unavailable',e)}
+ try{const xr=await fetchTimeout('./market-signals.json?ts='+Date.now(),{cache:'no-store'});if(xr.ok)xSnapshot=await xr.json();}catch(e){console.warn('X signals unavailable',e)}
  latestXSignals=xSnapshot;
  const xNews=(xSnapshot?.posts||[]).filter(p=>p.verifiedForSignal).map(p=>({title:p.title,link:p.url,date:p.createdAt,category:p.category,label:'X '+p.sourceClass,score:p.impactScore,cats:[],source:'X',trustScore:p.trustScore,verifiedForSignal:true}));
  const manualNews=[{title:'【速報】米FAAが全国の航空機地上待機命令を解除。管制通信障害は復旧したが、遅延・欠航の影響は残る見通し',link:'https://apnews.com/article/f81b0904331dafad6133f291e5f531a8',date:'2026-11-14T10:55:00+09:00',category:'aviation',label:'航空・交通インフラ',score:0,cats:[]}].filter(n=>Date.now()-Date.parse(n.date)<72*60*60*1000);
@@ -646,8 +664,17 @@ async function update(){
  $('xSignals').innerHTML=renderXSignals(xSnapshot);
  const count=Object.keys(quotes).length,total=assets.length+indicators.length;
  $('status').textContent='最終更新 '+new Date().toLocaleString('ja-JP')+'｜市場データ '+count+'/'+total+'｜ニュース '+unique.length+'件'+(quoteErrors.length?'｜株価取得エラー：'+quoteErrors.slice(0,3).join(' / '):'')+(xSnapshot?'｜X関連検索結果 '+(xSnapshot.posts?.length||0)+'件':'｜X速報未取得');
- $('refresh').disabled=false;
  await autoSaveAndValidate();
+ }catch(e){
+  console.error(e);
+  $('status').textContent='データを取得できませんでした。通信状態を確認して「最新情報に更新」を押してください。';
+  $('verdict').innerHTML='<b>結論</b><span class="load-error">取得できませんでした</span>';
+  for(const [id,msg] of [['riskBriefBody','市場全体の状況を取得できませんでした。'],['earningsBody','決算日程を取得できませんでした。'],['technicalBody','テクニカル指標を取得できませんでした。'],['indicators','市場・金融環境を取得できませんでした。'],['news','ニュースを取得できませんでした。'],['xSignals','X情報を取得できませんでした。']]){
+   const el=$(id);if(el&&(/取得中|計算中|確認しています|評価します/.test(el.textContent)||!el.textContent.trim()))el.innerHTML='<div class="empty load-error">'+msg+'</div>';
+  }
+  document.querySelectorAll('.forecast-loading .price').forEach(el=>el.textContent='取得できませんでした');
+  document.querySelectorAll('.forecast-loading .change').forEach(el=>el.textContent='「最新情報に更新」で再試行してください');
+ }finally{$('refresh').disabled=false;}
 }
 $('forecasts').addEventListener('click',e=>{if(e.target.closest('details,a,button'))return;const c=e.target.closest('[data-asset]');if(c)openPriceForecast(c.dataset.asset);});$('dailyScoreBody').addEventListener('click',e=>{const c=e.target.closest('[data-daily-index]');if(c)openDailyScoreDetail(Number(c.dataset.dailyIndex));});$('dailyScoreBody').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-daily-index]');if(c){e.preventDefault();openDailyScoreDetail(Number(c.dataset.dailyIndex));}}});$('forecasts').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-asset]');if(c){e.preventDefault();openPriceForecast(c.dataset.asset);}}});$('closeForecastModal').addEventListener('click',closePriceForecast);$('priceForecastModal').addEventListener('click',e=>{if(e.target.dataset.closeForecast)closePriceForecast();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePriceForecast();});loadYearEndScenarios();loadUSMarketReview();$('refresh').addEventListener('click',update);$('saveForecast').addEventListener('click',saveTodayForecast);$('validateForecast').addEventListener('click',validateSavedForecasts);renderValidation();loadRemoteHistory();renderMarketSession(true);update();setInterval(update,300000);setInterval(autoSaveAndValidate,60000);setInterval(()=>renderMarketSession(),60000);
 </script></body></html>
