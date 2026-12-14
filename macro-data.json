@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "FRED public data export (one request per series) + OECD Key Short-Term Economic Indicators",
-  "generatedAt": "2026-12-14T00:46:56.347Z",
+  "generatedAt": "2026-12-14T13:06:17.729Z",
   "status": "ok",
   "seriesCount": 15,
   "signalCount": 15,
@@ -110,38 +110,38 @@
     {
       "id": "macro_cli_JPN",
       "label": "日本 景気先行指数（OECD CLI）",
-      "value": -0.03662499999999014,
-      "detail": "CLI 100.21｜3か月 -0.03pt",
+      "value": -0.18625000000000114,
+      "detail": "CLI 100.10｜3か月 -0.15pt",
       "source": "OECD",
       "seriesId": "DF_CLI",
-      "observationDate": "2026-10"
+      "observationDate": "2026-11"
     },
     {
       "id": "macro_cli_CHN",
       "label": "中国 景気先行指数（OECD CLI）",
       "value": -1,
-      "detail": "CLI 97.13｜3か月 -0.84pt",
+      "detail": "CLI 96.49｜3か月 -1.22pt",
       "source": "OECD",
       "seriesId": "DF_CLI",
-      "observationDate": "2026-10"
+      "observationDate": "2026-11"
     },
     {
       "id": "macro_cli_DEU",
       "label": "ドイツ 景気先行指数（OECD CLI）",
-      "value": 0.5460000000000065,
-      "detail": "CLI 101.16｜3か月 +0.44pt",
+      "value": 0.2815000000000012,
+      "detail": "CLI 101.05｜3か月 +0.23pt",
       "source": "OECD",
       "seriesId": "DF_CLI",
-      "observationDate": "2026-10"
+      "observationDate": "2026-11"
     },
     {
       "id": "macro_cli_GBR",
       "label": "英国 景気先行指数（OECD CLI）",
-      "value": 0.6043749999999903,
-      "detail": "CLI 101.43｜3か月 +0.48pt",
+      "value": 0.0366250000000079,
+      "detail": "CLI 101.19｜3か月 +0.03pt",
       "source": "OECD",
       "seriesId": "DF_CLI",
-      "observationDate": "2026-10"
+      "observationDate": "2026-11"
     }
   ],
   "series": [
@@ -259,37 +259,37 @@
       "area": "JPN",
       "label": "日本",
       "latest": {
-        "date": "2026-10",
-        "value": 100.2095
+        "date": "2026-11",
+        "value": 100.1014
       },
-      "threeMonthChange": -0.02929999999999211
+      "threeMonthChange": -0.1490000000000009
     },
     {
       "area": "CHN",
       "label": "中国",
       "latest": {
-        "date": "2026-10",
-        "value": 97.13058
+        "date": "2026-11",
+        "value": 96.49113
       },
-      "threeMonthChange": -0.8406100000000123
+      "threeMonthChange": -1.2227199999999954
     },
     {
       "area": "DEU",
       "label": "ドイツ",
       "latest": {
-        "date": "2026-10",
-        "value": 101.1611
+        "date": "2026-11",
+        "value": 101.0519
       },
-      "threeMonthChange": 0.4368000000000052
+      "threeMonthChange": 0.22520000000000095
     },
     {
       "area": "GBR",
       "label": "英国",
       "latest": {
-        "date": "2026-10",
-        "value": 101.4263
+        "date": "2026-11",
+        "value": 101.1859
       },
-      "threeMonthChange": 0.48349999999999227
+      "threeMonthChange": 0.02930000000000632
     }
   ],
   "oecd": {
@@ -299,38 +299,38 @@
       {
         "id": "macro_cli_JPN",
         "label": "日本 景気先行指数（OECD CLI）",
-        "value": -0.03662499999999014,
-        "detail": "CLI 100.21｜3か月 -0.03pt",
+        "value": -0.18625000000000114,
+        "detail": "CLI 100.10｜3か月 -0.15pt",
         "source": "OECD",
         "seriesId": "DF_CLI",
-        "observationDate": "2026-10"
+        "observationDate": "2026-11"
       },
       {
         "id": "macro_cli_CHN",
         "label": "中国 景気先行指数（OECD CLI）",
         "value": -1,
-        "detail": "CLI 97.13｜3か月 -0.84pt",
+        "detail": "CLI 96.49｜3か月 -1.22pt",
         "source": "OECD",
         "seriesId": "DF_CLI",
-        "observationDate": "2026-10"
+        "observationDate": "2026-11"
       },
       {
         "id": "macro_cli_DEU",
         "label": "ドイツ 景気先行指数（OECD CLI）",
-        "value": 0.5460000000000065,
-        "detail": "CLI 101.16｜3か月 +0.44pt",
+        "value": 0.2815000000000012,
+        "detail": "CLI 101.05｜3か月 +0.23pt",
         "source": "OECD",
         "seriesId": "DF_CLI",
-        "observationDate": "2026-10"
+        "observationDate": "2026-11"
       },
       {
         "id": "macro_cli_GBR",
         "label": "英国 景気先行指数（OECD CLI）",
-        "value": 0.6043749999999903,
-        "detail": "CLI 101.43｜3か月 +0.48pt",
+        "value": 0.0366250000000079,
+        "detail": "CLI 101.19｜3か月 +0.03pt",
         "source": "OECD",
         "seriesId": "DF_CLI",
-        "observationDate": "2026-10"
+        "observationDate": "2026-11"
       }
     ],
     "series": [
@@ -338,37 +338,37 @@
         "area": "JPN",
         "label": "日本",
         "latest": {
-          "date": "2026-10",
-          "value": 100.2095
+          "date": "2026-11",
+          "value": 100.1014
         },
-        "threeMonthChange": -0.02929999999999211
+        "threeMonthChange": -0.1490000000000009
       },
       {
         "area": "CHN",
         "label": "中国",
         "latest": {
-          "date": "2026-10",
-          "value": 97.13058
+          "date": "2026-11",
+          "value": 96.49113
         },
-        "threeMonthChange": -0.8406100000000123
+        "threeMonthChange": -1.2227199999999954
       },
       {
         "area": "DEU",
         "label": "ドイツ",
         "latest": {
-          "date": "2026-10",
-          "value": 101.1611
+          "date": "2026-11",
+          "value": 101.0519
         },
-        "threeMonthChange": 0.4368000000000052
+        "threeMonthChange": 0.22520000000000095
       },
       {
         "area": "GBR",
         "label": "英国",
         "latest": {
-          "date": "2026-10",
-          "value": 101.4263
+          "date": "2026-11",
+          "value": 101.1859
         },
-        "threeMonthChange": 0.48349999999999227
+        "threeMonthChange": 0.02930000000000632
       }
     ],
     "error": null
