@@ -12,10 +12,10 @@
         "direction": "上昇",
         "rangeLow": 16993.619702944896,
         "rangeHigh": 18150.013109555104,
-        "actual": null,
-        "actualUp": null,
-        "actualDate": null,
-        "hit": null,
+        "actual": 17396.76953125,
+        "actualUp": false,
+        "actualDate": "2026-11-13",
+        "hit": false,
         "quality": 0.7749999999999999,
         "score": 0.40754434651110366,
         "source": "GitHub Actions daily model"
@@ -56,5 +56,1177 @@
       }
     ],
     "newsCount": 5
+  },
+  {
+    "date": "2026-12-14",
+    "savedAt": "2026-12-14T13:13:37.111Z",
+    "fxInterventionRisk": {
+      "score": 1,
+      "label": "非常に高い"
+    },
+    "earningsCalendarStatus": "ok",
+    "earningsRisk": [
+      {
+        "id": "fang",
+        "score": 0.24000000000000002,
+        "pricedInScore": 0,
+        "label": "高い",
+        "dataStatus": "ok",
+        "events": [
+          {
+            "symbol": "ORCL",
+            "name": "Oracle Corporation",
+            "date": "2026-12-14",
+            "reportTime": "time-after-hours",
+            "epsForecast": 1.56,
+            "estimateCount": 10,
+            "dayDiff": 0,
+            "relativeStrength": -16.927472484877892,
+            "pricedInScore": 0,
+            "risk": 0.2,
+            "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings"
+          },
+          {
+            "symbol": "MU",
+            "name": "Micron Technology, Inc.",
+            "date": "2026-12-17",
+            "reportTime": "time-after-hours",
+            "epsForecast": 38.01,
+            "estimateCount": 8,
+            "dayDiff": 3,
+            "relativeStrength": 0.6516058165426442,
+            "pricedInScore": 0,
+            "risk": 0.04000000000000001,
+            "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/mu/earnings"
+          }
+        ]
+      },
+      {
+        "id": "nikkei",
+        "score": 0.066,
+        "pricedInScore": 0,
+        "label": "決算予定あり",
+        "dataStatus": "ok",
+        "events": [
+          {
+            "symbol": "ORCL",
+            "name": "Oracle Corporation",
+            "date": "2026-12-14",
+            "reportTime": "time-after-hours",
+            "epsForecast": 1.56,
+            "estimateCount": 10,
+            "dayDiff": 0,
+            "relativeStrength": -16.927472484877892,
+            "pricedInScore": 0,
+            "risk": 0.055,
+            "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings"
+          },
+          {
+            "symbol": "MU",
+            "name": "Micron Technology, Inc.",
+            "date": "2026-12-17",
+            "reportTime": "time-after-hours",
+            "epsForecast": 38.01,
+            "estimateCount": 8,
+            "dayDiff": 3,
+            "relativeStrength": 0.6516058165426442,
+            "pricedInScore": 0,
+            "risk": 0.011000000000000001,
+            "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/mu/earnings"
+          }
+        ]
+      },
+      {
+        "id": "topix",
+        "score": 0.054,
+        "pricedInScore": 0,
+        "label": "決算予定あり",
+        "dataStatus": "ok",
+        "events": [
+          {
+            "symbol": "ORCL",
+            "name": "Oracle Corporation",
+            "date": "2026-12-14",
+            "reportTime": "time-after-hours",
+            "epsForecast": 1.56,
+            "estimateCount": 10,
+            "dayDiff": 0,
+            "relativeStrength": -16.927472484877892,
+            "pricedInScore": 0,
+            "risk": 0.045,
+            "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings"
+          },
+          {
+            "symbol": "MU",
+            "name": "Micron Technology, Inc.",
+            "date": "2026-12-17",
+            "reportTime": "time-after-hours",
+            "epsForecast": 38.01,
+            "estimateCount": 8,
+            "dayDiff": 3,
+            "relativeStrength": 0.6516058165426442,
+            "pricedInScore": 0,
+            "risk": 0.009,
+            "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/mu/earnings"
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "fang",
+        "name": "NYSE FANG+（参考）",
+        "basePrice": 16649.119140625,
+        "baseDate": "2026-12-11",
+        "technical": {
+          "sma5": 16500.67578125,
+          "sma25": 16720.89,
+          "sma75": 18074.583567708334,
+          "sma200": 17160.859907226564,
+          "bbMiddle": 16569.853515625,
+          "bbUpper": 17427.825614872363,
+          "bbLower": 15711.881416377635,
+          "bbPercentB": 0.5461935913006581,
+          "bbWidth": 10.355819964712609,
+          "bbWidthPercentile": 0.5,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.53
+        },
+        "fxInterventionRisk": {
+          "score": 1,
+          "label": "非常に高い"
+        },
+        "earningsRisk": {
+          "score": 0.24000000000000002,
+          "pricedInScore": 0,
+          "label": "高い",
+          "dataStatus": "ok",
+          "events": [
+            {
+              "symbol": "ORCL",
+              "name": "Oracle Corporation",
+              "date": "2026-12-14",
+              "reportTime": "time-after-hours",
+              "epsForecast": 1.56,
+              "estimateCount": 10,
+              "dayDiff": 0,
+              "relativeStrength": -16.927472484877892,
+              "pricedInScore": 0,
+              "risk": 0.2,
+              "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings"
+            },
+            {
+              "symbol": "MU",
+              "name": "Micron Technology, Inc.",
+              "date": "2026-12-17",
+              "reportTime": "time-after-hours",
+              "epsForecast": 38.01,
+              "estimateCount": 8,
+              "dayDiff": 3,
+              "relativeStrength": 0.6516058165426442,
+              "pricedInScore": 0,
+              "risk": 0.04000000000000001,
+              "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/mu/earnings"
+            }
+          ]
+        },
+        "usFutures": {
+          "avgDay": 0.7089070584751574,
+          "items": [
+            {
+              "name": "S&P500先物",
+              "day": 1.071618037135269,
+              "price": 7144.5
+            },
+            {
+              "name": "NASDAQ100先物",
+              "day": 0.059834742140751906,
+              "price": 26338.25
+            },
+            {
+              "name": "ダウ先物",
+              "day": 0.9952683961494513,
+              "price": 49520
+            }
+          ]
+        },
+        "similarPast": {
+          "count": 12,
+          "upRate": 58.3,
+          "today": 2.3485411067333706
+        },
+        "probability": 40.2,
+        "direction": "下落",
+        "rangeLow": 15813.258359039204,
+        "rangeHigh": 17484.979922210798,
+        "actual": null,
+        "actualUp": null,
+        "actualDate": null,
+        "hit": null,
+        "quality": 0.918528,
+        "score": -0.6215852215193785,
+        "source": "GitHub Actions daily model"
+      },
+      {
+        "id": "nikkei",
+        "name": "日経225",
+        "basePrice": 58683.55859375,
+        "baseDate": "2026-12-14",
+        "technical": {
+          "sma5": 59085.9046875,
+          "sma25": 59416.25328125,
+          "sma75": 63326.084322916664,
+          "sma200": 62587.1349609375,
+          "bbMiddle": 59148.04765625,
+          "bbUpper": 61634.863499684674,
+          "bbLower": 56661.23181281532,
+          "bbPercentB": 0.4066096784516086,
+          "bbWidth": 8.408784201592841,
+          "bbWidthPercentile": 0.2,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        },
+        "fxInterventionRisk": {
+          "score": 1,
+          "label": "非常に高い"
+        },
+        "earningsRisk": {
+          "score": 0.066,
+          "pricedInScore": 0,
+          "label": "決算予定あり",
+          "dataStatus": "ok",
+          "events": [
+            {
+              "symbol": "ORCL",
+              "name": "Oracle Corporation",
+              "date": "2026-12-14",
+              "reportTime": "time-after-hours",
+              "epsForecast": 1.56,
+              "estimateCount": 10,
+              "dayDiff": 0,
+              "relativeStrength": -16.927472484877892,
+              "pricedInScore": 0,
+              "risk": 0.055,
+              "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings"
+            },
+            {
+              "symbol": "MU",
+              "name": "Micron Technology, Inc.",
+              "date": "2026-12-17",
+              "reportTime": "time-after-hours",
+              "epsForecast": 38.01,
+              "estimateCount": 8,
+              "dayDiff": 3,
+              "relativeStrength": 0.6516058165426442,
+              "pricedInScore": 0,
+              "risk": 0.011000000000000001,
+              "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/mu/earnings"
+            }
+          ]
+        },
+        "usFutures": {
+          "avgDay": 0.7089070584751574,
+          "items": [
+            {
+              "name": "S&P500先物",
+              "day": 1.071618037135269,
+              "price": 7144.5
+            },
+            {
+              "name": "NASDAQ100先物",
+              "day": 0.059834742140751906,
+              "price": 26338.25
+            },
+            {
+              "name": "ダウ先物",
+              "day": 0.9952683961494513,
+              "price": 49520
+            }
+          ]
+        },
+        "similarPast": {
+          "count": 24,
+          "upRate": 58.3,
+          "today": 1.9438144910542077
+        },
+        "probability": 37.8,
+        "direction": "下落",
+        "rangeLow": 56613.302587915394,
+        "rangeHigh": 60753.814599584606,
+        "actual": null,
+        "actualUp": null,
+        "actualDate": null,
+        "hit": null,
+        "quality": 0.8727075840000001,
+        "score": -0.8135349999999999,
+        "source": "GitHub Actions daily model"
+      },
+      {
+        "id": "topix",
+        "name": "TOPIX（1306連動ETF参考）",
+        "basePrice": 401.3999938964844,
+        "baseDate": "2026-12-14",
+        "technical": {
+          "sma5": 404.85999755859376,
+          "sma25": 405.7159997558594,
+          "sma75": 418.71466634114586,
+          "sma200": 408.80739929199217,
+          "bbMiddle": 404.33000030517576,
+          "bbUpper": 419.63268714082454,
+          "bbLower": 389.027313469527,
+          "bbPercentB": 0.40426496862414685,
+          "bbWidth": 7.569404607176708,
+          "bbWidthPercentile": 0.5833333333333334,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        },
+        "fxInterventionRisk": {
+          "score": 1,
+          "label": "非常に高い"
+        },
+        "earningsRisk": {
+          "score": 0.054,
+          "pricedInScore": 0,
+          "label": "決算予定あり",
+          "dataStatus": "ok",
+          "events": [
+            {
+              "symbol": "ORCL",
+              "name": "Oracle Corporation",
+              "date": "2026-12-14",
+              "reportTime": "time-after-hours",
+              "epsForecast": 1.56,
+              "estimateCount": 10,
+              "dayDiff": 0,
+              "relativeStrength": -16.927472484877892,
+              "pricedInScore": 0,
+              "risk": 0.045,
+              "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings"
+            },
+            {
+              "symbol": "MU",
+              "name": "Micron Technology, Inc.",
+              "date": "2026-12-17",
+              "reportTime": "time-after-hours",
+              "epsForecast": 38.01,
+              "estimateCount": 8,
+              "dayDiff": 3,
+              "relativeStrength": 0.6516058165426442,
+              "pricedInScore": 0,
+              "risk": 0.009,
+              "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/mu/earnings"
+            }
+          ]
+        },
+        "usFutures": {
+          "avgDay": 0.7089070584751574,
+          "items": [
+            {
+              "name": "S&P500先物",
+              "day": 1.071618037135269,
+              "price": 7144.5
+            },
+            {
+              "name": "NASDAQ100先物",
+              "day": 0.059834742140751906,
+              "price": 26338.25
+            },
+            {
+              "name": "ダウ先物",
+              "day": 0.9952683961494513,
+              "price": 49520
+            }
+          ]
+        },
+        "similarPast": {
+          "count": 52,
+          "upRate": 46.2,
+          "today": 1.1337868655078909
+        },
+        "probability": 39,
+        "direction": "下落",
+        "rangeLow": 391.27315542542806,
+        "rangeHigh": 411.52683236754075,
+        "actual": null,
+        "actualUp": null,
+        "actualDate": null,
+        "hit": null,
+        "quality": 0.8746152960000001,
+        "score": -0.7275041176118698,
+        "source": "GitHub Actions daily model"
+      }
+    ],
+    "newsCount": 29,
+    "xCount": 30,
+    "xAttention": {
+      "posts": 294,
+      "authors": 17,
+      "engagement": 0,
+      "crediblePosts": 4,
+      "coordinationFlags": 81
+    },
+    "marketContext": {
+      "us": {
+        "price": 7066.169921875,
+        "day": 0.2781509038466634,
+        "week": -3.1642824846954354,
+        "avg60": 7541.495662434896,
+        "dateISO": "2026-12-11",
+        "technical": {
+          "sma5": 7170.0859375,
+          "sma25": 7320.4139453125,
+          "sma75": 7564.491334635417,
+          "sma200": 7374.050961914062,
+          "bbMiddle": 7267.541943359375,
+          "bbUpper": 7557.625584638029,
+          "bbLower": 6977.458302080721,
+          "bbPercentB": 0.15290696745815885,
+          "bbWidth": 7.982991870964409,
+          "bbWidthPercentile": 0.75,
+          "squeeze": false,
+          "bbState": "下限寄り",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6700000000000002
+        }
+      },
+      "nasdaq": {
+        "price": 23587.9609375,
+        "day": 1.0869006599213193,
+        "week": -2.4758085895808746,
+        "avg60": 25640.193098958334,
+        "dateISO": "2026-12-11",
+        "technical": {
+          "sma5": 23767.566015625,
+          "sma25": 24317.449609375,
+          "sma75": 25770.5215625,
+          "sma200": 25243.961640625,
+          "bbMiddle": 24110.27607421875,
+          "bbUpper": 25243.213832066933,
+          "bbLower": 22977.338316370566,
+          "bbPercentB": 0.2694863936255443,
+          "bbWidth": 9.397965866178033,
+          "bbWidthPercentile": 0.55,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "semi": {
+        "price": 133.75,
+        "day": 3.8915599604366635,
+        "week": -2.7979694278641887,
+        "avg60": 160.56499989827475,
+        "dateISO": "2026-12-11",
+        "technical": {
+          "sma5": 132.1700012207031,
+          "sma25": 139.04080139160158,
+          "sma75": 162.63515543619792,
+          "sma200": 162.15996685028077,
+          "bbMiddle": 136.78750228881836,
+          "bbUpper": 150.19114497140723,
+          "bbLower": 123.38385960622949,
+          "bbPercentB": 0.3866911644562105,
+          "bbWidth": 19.59775923722608,
+          "bbWidthPercentile": 0.18333333333333332,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "nvda": {
+        "price": 127.52999877929688,
+        "day": 1.560881651060031,
+        "week": -8.126214954031264,
+        "avg60": 191.84733492533366,
+        "dateISO": "2026-12-11",
+        "technical": {
+          "sma5": 129.3300003051758,
+          "sma25": 151.52920135498047,
+          "sma75": 197.60306772867838,
+          "sma200": 200.23480030059815,
+          "bbMiddle": 145.70550193786622,
+          "bbUpper": 170.540015590135,
+          "bbLower": 120.87098828559742,
+          "bbPercentB": 0.1340676646005329,
+          "bbWidth": 34.08864225711816,
+          "bbWidthPercentile": 0.7333333333333333,
+          "squeeze": false,
+          "bbState": "下限寄り",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.8300000000000001
+        }
+      },
+      "esFut": {
+        "price": 7144.5,
+        "day": 1.071618037135269,
+        "week": -1.1996542783059616,
+        "avg60": 7566.604166666667,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 7158.4,
+          "sma25": 7325.15,
+          "sma75": 7584.8480013020835,
+          "sma200": 7403.95830078125,
+          "bbMiddle": 7258.575,
+          "bbUpper": 7520.218225595466,
+          "bbLower": 6996.931774404534,
+          "bbPercentB": 0.2820027639921119,
+          "bbWidth": 7.209217390340831,
+          "bbWidthPercentile": 0.7333333333333333,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "nqFut": {
+        "price": 26338.25,
+        "day": 0.059834742140751906,
+        "week": -0.5756726404499646,
+        "avg60": 28747.525,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 26454.6,
+          "sma25": 27016.05,
+          "sma75": 28865.3190625,
+          "sma200": 28330.27654296875,
+          "bbMiddle": 26732.95,
+          "bbUpper": 27911.74000038175,
+          "bbLower": 25554.159999618252,
+          "bbPercentB": 0.33258256353032434,
+          "bbWidth": 8.819004265385963,
+          "bbWidthPercentile": 0.21666666666666667,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "ymFut": {
+        "price": 49520,
+        "day": 0.9952683961494513,
+        "week": -1.903686535528215,
+        "avg60": 51519.61666666667,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 49861.6,
+          "sma25": 50725.52,
+          "sma75": 51742.693333333336,
+          "sma200": 50986.53,
+          "bbMiddle": 50296.95,
+          "bbUpper": 52051.76149699903,
+          "bbLower": 48542.13850300096,
+          "bbPercentB": 0.27862294573272206,
+          "bbWidth": 6.977804805257713,
+          "bbWidthPercentile": 0.7333333333333333,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "fx": {
+        "price": 161.88400268554688,
+        "day": 0.20054786571510608,
+        "week": 0.7117065778820431,
+        "avg60": 158.73218332926433,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 161.12079772949218,
+          "sma25": 159.9051593017578,
+          "sma75": 158.1640799967448,
+          "sma200": 159.1992202758789,
+          "bbMiddle": 160.0775993347168,
+          "bbUpper": 161.81297990934831,
+          "bbLower": 158.3422187600853,
+          "bbPercentB": 1.020463170222371,
+          "bbWidth": 2.1681741628357187,
+          "bbWidthPercentile": 0.6666666666666666,
+          "squeeze": false,
+          "bbState": "+2σ上抜け",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＞75日線",
+          "score": 0.6500000000000001
+        }
+      },
+      "rates": {
+        "price": 4.882999897003174,
+        "day": -0.9332522771417495,
+        "week": -2.767820460074766,
+        "avg60": 5.057416669527689,
+        "dateISO": "2026-12-11",
+        "technical": {
+          "sma5": 4.9513999938964846,
+          "sma25": 4.98916000366211,
+          "sma75": 5.016066659291585,
+          "sma200": 4.66399498462677,
+          "bbMiddle": 4.996099996566772,
+          "bbUpper": 5.169430800109503,
+          "bbLower": 4.822769193024041,
+          "bbPercentB": 0.17374495112256247,
+          "bbWidth": 6.938644289019064,
+          "bbWidthPercentile": 0.13333333333333333,
+          "squeeze": true,
+          "bbState": "下限寄り",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.47
+        }
+      },
+      "oil": {
+        "price": 77.73999786376953,
+        "day": 0.69948307885217,
+        "week": -4.718713870481128,
+        "avg60": 90.51033350626628,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 80.23000030517578,
+          "sma25": 83.75720031738281,
+          "sma75": 91.56346720377604,
+          "sma200": 89.60760017395019,
+          "bbMiddle": 82.86050071716309,
+          "bbUpper": 87.80559917896905,
+          "bbLower": 77.91540225535714,
+          "bbPercentB": -0.017735176856675517,
+          "bbWidth": 11.935960847462427,
+          "bbWidthPercentile": 0.1,
+          "squeeze": true,
+          "bbState": "-2σ下抜け",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6500000000000001
+        }
+      },
+      "brent": {
+        "price": 85.44999694824219,
+        "day": 0.802170970985161,
+        "week": -4.9393730910599505,
+        "avg60": 100.17466634114584,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 88.16999816894531,
+          "sma25": 92.09880004882812,
+          "sma75": 100.16906626383464,
+          "sma200": 96.21754989624023,
+          "bbMiddle": 91.6995002746582,
+          "bbUpper": 97.51360824305372,
+          "bbLower": 85.88539230626269,
+          "bbPercentB": -0.03744300590797709,
+          "bbWidth": 12.680784412087547,
+          "bbWidthPercentile": 0.38333333333333336,
+          "squeeze": false,
+          "bbState": "-2σ下抜け",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6500000000000001
+        }
+      },
+      "risk": {
+        "price": 23.600000381469727,
+        "day": 1.5053779848160254,
+        "week": 1.4617375289864176,
+        "avg60": 19.918999989827473,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 23.12799987792969,
+          "sma25": 23.308799819946287,
+          "sma75": 19.11759998321533,
+          "sma200": 18.915450015068053,
+          "bbMiddle": 24.242999839782716,
+          "bbUpper": 32.20595206875716,
+          "bbLower": 16.280047610808264,
+          "bbPercentB": 0.4596255609839443,
+          "bbWidth": 65.69279611929262,
+          "bbWidthPercentile": 0.7,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＞75日線",
+          "score": 0.48000000000000004
+        }
+      },
+      "japan": {
+        "price": 401.3999938964844,
+        "day": 1.1337868655078909,
+        "week": -1.9061627756258526,
+        "avg60": 416.63499806722007,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 404.85999755859376,
+          "sma25": 405.7159997558594,
+          "sma75": 418.71466634114586,
+          "sma200": 408.80739929199217,
+          "bbMiddle": 404.33000030517576,
+          "bbUpper": 419.63268714082454,
+          "bbLower": 389.027313469527,
+          "bbPercentB": 0.40426496862414685,
+          "bbWidth": 7.569404607176708,
+          "bbWidthPercentile": 0.5833333333333334,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "fang": {
+        "price": 16649.119140625,
+        "day": 2.3485411067333706,
+        "week": 1.491666391834423,
+        "avg60": 17931.570052083334,
+        "dateISO": "2026-12-11",
+        "technical": {
+          "sma5": 16500.67578125,
+          "sma25": 16720.89,
+          "sma75": 18074.583567708334,
+          "sma200": 17160.859907226564,
+          "bbMiddle": 16569.853515625,
+          "bbUpper": 17427.825614872363,
+          "bbLower": 15711.881416377635,
+          "bbPercentB": 0.5461935913006581,
+          "bbWidth": 10.355819964712609,
+          "bbWidthPercentile": 0.5,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.53
+        }
+      },
+      "nikkei": {
+        "price": 58683.55859375,
+        "day": 1.9438144910542077,
+        "week": -1.5762291677312912,
+        "avg60": 62784.825520833336,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 59085.9046875,
+          "sma25": 59416.25328125,
+          "sma75": 63326.084322916664,
+          "sma200": 62587.1349609375,
+          "bbMiddle": 59148.04765625,
+          "bbUpper": 61634.863499684674,
+          "bbLower": 56661.23181281532,
+          "bbPercentB": 0.4066096784516086,
+          "bbWidth": 8.408784201592841,
+          "bbWidthPercentile": 0.2,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "topix": {
+        "price": 401.3999938964844,
+        "day": 1.1337868655078909,
+        "week": -1.9061627756258526,
+        "avg60": 416.63499806722007,
+        "dateISO": "2026-12-14",
+        "technical": {
+          "sma5": 404.85999755859376,
+          "sma25": 405.7159997558594,
+          "sma75": 418.71466634114586,
+          "sma200": 408.80739929199217,
+          "bbMiddle": 404.33000030517576,
+          "bbUpper": 419.63268714082454,
+          "bbLower": 389.027313469527,
+          "bbPercentB": 0.40426496862414685,
+          "bbWidth": 7.569404607176708,
+          "bbWidthPercentile": 0.5833333333333334,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "ORCL": {
+        "price": 97.18000030517578,
+        "day": 0.4340617607200947,
+        "week": -0.3486426882632565,
+        "avg60": 124.65950012207031,
+        "dateISO": "2026-12-11",
+        "technical": {
+          "sma5": 97.05400085449219,
+          "sma25": 109.83920043945312,
+          "sma75": 129.83506693522136,
+          "sma200": 149.69004993438722,
+          "bbMiddle": 106.8310001373291,
+          "bbUpper": 123.03711016275305,
+          "bbLower": 90.62489011190515,
+          "bbPercentB": 0.20224193785513786,
+          "bbWidth": 30.339714136517166,
+          "bbWidthPercentile": 0.8666666666666667,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.8300000000000001
+        }
+      },
+      "MU": {
+        "price": 756.75,
+        "day": 6.619042672410536,
+        "week": 4.080703940800223,
+        "avg60": 860.3635019938151,
+        "dateISO": "2026-12-11",
+        "technical": {
+          "sma5": 709.7740112304688,
+          "sma25": 708.8904052734375,
+          "sma75": 880.6592016601562,
+          "sma200": 792.678151550293,
+          "bbMiddle": 698.2130065917969,
+          "bbUpper": 796.0480863097728,
+          "bbLower": 600.377926873821,
+          "bbPercentB": 0.7991615766908182,
+          "bbWidth": 28.024422001400538,
+          "bbWidthPercentile": 0.4166666666666667,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.11
+        }
+      }
+    },
+    "newsContext": [
+      {
+        "title": "ビットコインが5万ドルを回復した後、トレーダーはFRBのドットプロットをどう見ているか？ - Moomoo",
+        "category": "rates",
+        "score": 0,
+        "date": "Thu, 10 Dec 2026 04:28:01 GMT",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMkpUUXZTWW9RZlVyUzIzaGxzWHBNMDFoYWZYOVZMOE5zMVJjWjZ5S3diU3dkRlZUMGpVVS16QTlNQVlIWE1QVi1VS3E3Vk54ZEhmang0UE5TbkIxWFAxdEdEZ0hxdlZoS2MzODJYVUN2MTFQUlJPbzQ0MVR1RkNwRjJyZGlaRC1GTlI3V3RxczNFdWIxTDZaZDhjZ3dqVHROMWNqRXBoZw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "【12月14日(月)東京株式市場】日経平均株価は反発、1118円高📈上げ幅一時1400円高／ソフトバンクGが上昇 OpenAIのIPO期待／銀行株が下落、金融引き締め警戒／米国株の年末相場に異変？ - Howl.Link",
+        "category": "japan",
+        "score": 0.45,
+        "date": "Mon, 14 Dec 2026 07:04:17 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE54S2dvdF9YTTNCd3FWR2ljcENabloxY01sQVBtbFp5bkVVVFI2V3gtS1pWMTFJcm5wcktZ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "米上院つなぎ予算案可決、政府閉鎖回避へ－イラン戦争巡る対立先送り - TBS NEWS DIG",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Sat, 12 Dec 2026 02:51:45 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1HUHZoZXFVWGkwUEYzZkxXeV8wcXhqMXE5ckM1dDRUaWdKbE1ERkp3aE1CQk5YdFhSdUVBUkUxbzhzOEJnZXBfTTBibkh0eU9GNmNtRkc2RGdkbV9XanhFXzBMb0VzeVo5T3lLd254bzUwZEdD?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "米中央軍司令官、対イラン開戦前に「もっと綿密な計画」必要と大統領顧問らに警告していた NYT報道（ＡＦＰ＝時事） - Yahoo!ニュース",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Thu, 10 Dec 2026 07:04:32 GMT",
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE54T2tkcC13SXYtQ1BzNV85Rm5wRWNmM0xrM3VmcHZsaGQ3UWhkRGlhN1JjVFRzbE9MWTlUWDFKLS1tdEdrOVM5VFdtWW1wT1pQWlJ1bTc3WjE0TmkwaFowRFJiSmFfRlZObHBWNTZDYmtTYVhNYW5FTm5uR0xTZkk?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ネタニヤフ首相退陣で中東は平和になるか イランとガザ、戦火の行方 - 朝日新聞",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Thu, 10 Dec 2026 20:39:27 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBDN2tpMks1SHZ5TGdrODVpeHM0b1M5dTJVclNoLTR0YU9GTFhnbzBWQU51UkhVTXloT2Jnd2lFdzdrZUMzVzdoRVZqWGxYOG01LUQ1bDQ0czVUTzMtNTEwTm5CRWVCMmM?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "What Israel's new leadership could mean for the Iran war - Reuters",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Tue, 08 Dec 2026 21:32:20 GMT",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuTk9tZVRhYkktOHpjUEVNQ2FXalFYcmJLWDIxR18xbGlSS2ZZUlNMY1YxanpNMXlyVm1jZWF3TmRqSl9PYU90bUpYZnNhT0MwdjdIRkVTNTFoQTY0SHJIMXBMUi05Rk90SjVR?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "米上院つなぎ予算案可決、政府閉鎖回避へ－イラン戦争巡る民主とトランプ政権の対立先送り - Bloomberg.com",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Sat, 12 Dec 2026 02:51:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9KQzk5X1JpODF1UnJJRU1Fei12OHpZNUpTbkJsQ0NQUmdRc3lleXNKY2JGLVo2TEczZDhxWVFibHlWTzJnTm9yeWhHa0NxMGJWd0kzUk85SVhSRXFBUHZyUjZNcElFRktCUmNMQnFUS2NZRmRUYjFF?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "アメリカは“弾切れ”に陥ったのか～台湾戦争リスクと日本の安全保障への影響は？【豊島晋作のテレ東ワールドポリティクス】 - テレ東BIZ",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Sat, 12 Dec 2026 06:00:10 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1iR19EcENLV2ZnblJkWUZ3LURhTjZRMWdid3hqMVg2d3RsTEtDRFJwSVVJZUFQX0tHNUUzQVBHeHFJT2tPUjl2amN5M0NMV1JmRHlUUXViWEprLVhCNlQw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "イラン秘密工作の新局面、英空軍基地への攻撃未遂が示唆 - WSJ",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Mon, 14 Dec 2026 03:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSDlOcnZqQWFrY2JFaVEzeHZQTExiNEJkYUIzcWI1dDNvc3RBOGI2WFhESjloVzNMOE0zZTFhMEUtSHZ4QXVUcDBub01fRE9sdkF5ak16N1ljX2xqazhjdVZGU3lRakVNOUFzbmMwWHBwX2xhT3NEU2VVeEkteXFSQXdGaUctLVdLQTJwTy0tcmtYbHFqY0FXdGdyQmhlUFdodkUxYWVESVBkWmluRzdsRmVtVUF0Y2s?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "台湾中油、ガソリン・軽油価格を13回連続据え置き 安定化策の吸収額は累計約1,800億円に - BigGo ファイナンス",
+        "category": "geo",
+        "score": 0,
+        "date": "Sat, 12 Dec 2026 13:55:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9QQjQwcnZsYzFXdFpXMk56dk9zSENwWjN3dU9JOHVDY3FEMWRreUwwZUQtRDluQTN2R0NnWFFsRXFhbnRBUEpLTHpySG40Ri1zMnprQXFodUVBRVhfTzdPZVFVdlpuVk9ESjA0QXl3dGVfbUpx?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ホルムズ海峡はまだ封鎖状態なのに、なぜ原油価格が20%も急落したのか…専門家が指摘する3つの理由 - Business Insider Japan",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Sun, 13 Dec 2026 21:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYTR6WUl0b1N3UGd0TDNQbTh6aERzaEtjRnpqOTlZQ0ZXTG9EWDhBMGcwLWZYZXlDaklOM0VKYTBJTFdEWkRaUmFmaGp1RDlYYU8takxUWVd0cUp3SnlVN2NyX0t2dFBhUEJTaFd3dDM5d0RENk53OHNGTEFERFVwT2ExOUptVnZyQzFkRXJ3WFF0azRCRXpmNDZ3am0?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "[Clear Contrast After Earnings] From the 7 Major Trading Houses to Specialized Trading Firms: The Top 20 Trading Company Stocks and Notable Picks to Buy in 2027 [What Rank is Sojitz?]｜日本個別株デューデリジェンスセンター - note",
+        "category": "geo",
+        "score": 0,
+        "date": "Thu, 10 Dec 2026 02:30:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5yZ0JhaHh6MVdyYWtGblk5NExGZlFMbzZNMDlDSFBKbHlqcXNmUzVWZlZsT0EzTUNKNjNxS0VYU1FGNHZ5VHFsU2VwbnpBNklTbjhHMWRNU0FQWl9Ib3JuVFdyMA?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "IEAが2027年の需給逼迫を予想する中で原油価格が下落する理由 - BeInCrypto",
+        "category": "geo",
+        "score": -0.45,
+        "date": "Wed, 09 Dec 2026 22:03:21 GMT",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9faDZqTnNtaEJURVREaWoxb0VFbzFNZmhUalYwajRfN3VPNXdLOExuUC1aR1g1VDZVN3hmQkJrUDVadlMzY2NSVmRmc0JfTW1sVjlhZ2FlTGpseHFyOEpBQkw2UnRiVkFCLWFSMTBPTjFFNGZpOTJkUA?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "世界経済見通し2027年 金融危機再来の懸念 - BeInCrypto",
+        "category": "geo",
+        "score": -0.45,
+        "date": "Thu, 10 Dec 2026 12:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPS0NyYS1iRTFhaWQ2dU5DSHVGVUg0OWdwRHZkV0xaUGJSeEgtTUR2by13VG45TVdEZXg1dUc3M0pPQkVlWXJrb05MNVFCQjBCdmNPLUlfd1UyTm5aaF9oS2dScngxOGlQR3R1Q3VqNlZxYWF6UzFZRTUxamNEYzlmblpDNXA?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "米空軍機がホルムズ海峡でF-16を撃墜、対イラン作戦中の友軍誤射4機目 - 航空万能論GF",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Mon, 07 Dec 2026 16:46:25 GMT",
+        "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNVnlDblFFV3k1THBPMVp1Zjdod3FNYUVwSEpVLVdyVGExelBLSGRyeUJCOTltYVI3RGJRQi1BOG4yVllqSldIWmpjRnN6ellieHVtNjBTVVQ2c1gtcllCQmJaT2UzWHR3SUVaXzRjdFJyeHZrbHdqWE1MSHVlYU0zbDFhcTNLTWpnVGlXblBldjhUZlJjdy1FNkpqVVJBU3RfM3ozNzJjQ2NUYkJlN1A2dWtlbklYNERwd1JZTFVkMUwtTFNGaUFseTNZdlV0dDkxbjdxdEFmT3FCRVJMOTJ3VjZkclVvMHBsV3dPQlBXU2tqalFDa0U0bmJ2VTcxMzVtRk1V?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Smoke shrouds tower in central Riyadh after reported Houthi attack - Reuters",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Tue, 08 Dec 2026 08:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1RbnVFZTlDWENOY01GUW5Jejd0U1FCVHVHdnRWYzdVWGNocnlHamJRX2p2RjIzZFRrY3FPR2xaQlh3amtURTZlV2dGWnc5czg4UHpvTmhPZExqeHA3d0VPcjJ1RUtZd29ObVFXTGR4VWFFbVdnUXNHMkhYOFBtdw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "サウジ首都のキングダムタワー、フーシ派の攻撃で損傷 当局発表で13人負傷、被害状況を調査 - NOVAIST",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Wed, 09 Dec 2026 05:32:02 GMT",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xSXRQRGNUM2JZZkktMmE5X181bTJSd3JuYjJGUWozQzdqLWNybkRkbFI2S3VXdExGWjRabllvMnBWZGNmV0hxd3VGU1puWUl6QnhuSnlzS0VSTWthRDA4cHN4SjhxTU9UcFpRNFdkeHo?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Repeated Houthi attacks put Riyadh on edge - Reuters",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Thu, 10 Dec 2026 19:50:28 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0tbU5vTHJDeGJLTlBiZkxMRUh0ZkpfWkdJdUE4QVdoYWdFdGVheGhETXVwekxTUnVSZlAxMFctMVE4c0dUUGFpOTJIaWFrenY3UVdJdXEyUDVvQVZNREo1YnBsNVpOSFBlOEhKXzF6QlRBalJETEphUmpoWTJ4QQ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Former ICC judge Navi Pillay receives 2026 Nobel Peace Prize - Reuters",
+        "category": "geo",
+        "score": 0,
+        "date": "Thu, 10 Dec 2026 19:48:01 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9yeTgyMkpmS2hnY0o1b183LWlWT0haT2FzRWVKVkgzX18xWE1DWGVkeVR0bkRRcFJ6cFZCbUFyd2hvaWxqbXRROWRoMXdhUjlkUVFyX21TZ1plRzVwTWZOM3B3MEp3dTl5YXdCTW1fTWpvUk45V3RFeUlqTkZaUQ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Floodwaters inundate camp for displaced Palestinians in Khan Younis - Reuters",
+        "category": "geo",
+        "score": 0,
+        "date": "Wed, 09 Dec 2026 03:41:45 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB4dTZxVmhCZFFBT24yWDYzNGtEcFVWTHBsa0gxZHlBSmxIOHVFeXBWaW40OGNyVWFremVreThyVjhJZzBOWlBsdkVtMnpqai1WSjJ4WnIxbHUxNWNhRks3RDU5YlRSLUJTRjlQVlB3VUZKYkptbkpzcWNRT0JpQQ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Israeli police blast water cannon at protesters blocking Tel Aviv highway - Reuters",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Sun, 13 Dec 2026 14:35:14 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0xRTBWU0RhSjNGci1VMUZBekZTb1JEWmxJRmtSdTFfT1ZKMll4MmpOUDZjWFRVMXBCbzV4WnBKMUIwcUlDd0xHSG1fMHczRzRuSGhjaEl1bjNQQ2lEVUR2YjBtNE1PZ1RLSTlNandpQVdObXgwVVMyMXpGWHViZw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Trump touts support for Israel at White House Hanukkah party - Reuters",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Wed, 09 Dec 2026 08:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA3TUtCVEdKRGR2c0VMTWZyemxwN3NleVh4Nnp3WF95TzJTYlBzVW5OY0VLa0dFa0hLNTRLaE1LcHNoYm9lME1kb3gtS2JXc3ZKcjBnTElPbzh3X2JnV1UyODh6dEd0YW53WkUzeDM2d2JJMmpWV25naWVRbUtEQQ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ホルムズ海峡はまだ封鎖状態なのに、なぜ原油価格が20%も急落したのか…専門家が指摘する3つの理由 - Business Insider Japan",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Sun, 13 Dec 2026 21:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYTR6WUl0b1N3UGd0TDNQbTh6aERzaEtjRnpqOTlZQ0ZXTG9EWDhBMGcwLWZYZXlDaklOM0VKYTBJTFdEWkRaUmFmaGp1RDlYYU8takxUWVd0cUp3SnlVN2NyX0t2dFBhUEJTaFd3dDM5d0RENk53OHNGTEFERFVwT2ExOUptVnZyQzFkRXJ3WFF0azRCRXpmNDZ3am0?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "イラン戦争リスクプレミアムが薄れ原油価格5%下落、4カ月ぶり安値 - FinanceFeeds",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Fri, 11 Dec 2026 14:35:53 GMT",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42cjBNa01GZ2E0WE4xRkNtTFVkUkNTNnZzcEV0SXRwODJkUzdLUG95Y0FmVlJFVmxPazQ0blQ1QXpFMmFucTZNdGo5czNQanhHOERmcUVrSjROZzRvQ2tEbWlEczFEMzdzdVlCQnpmWEdQRmdYd3FpUg?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "中東情勢の緊張緩和でブレント原油がアジア時間に反発、1バレル85ドル台へ回復 - BigGo ファイナンス",
+        "category": "oil",
+        "score": -0.45,
+        "date": "Mon, 14 Dec 2026 02:05:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9wT2tubVNDS05BUXRVck94VWV2c09zLVVIQTNETUdfUE41bU95ZHFLRVoyV2prX2gyYms2U3A4NEMxV3dNLUVDWkpyRmJ0TFVJaXIzLXJXUl9TZHlaVlB4ajRhOWR6ek15QUN6ZmtyWUktSy1T?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "世界の原油価格が5％超急落、石油株を押し下げ - TradingKey",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Thu, 10 Dec 2026 20:28:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQLTVabGpOWk9oSmlmelpaLTZvUF8taG5uTDBBYmxpZkxiMEc1NlEzOTZsdHdqbmVKbVZnYmhZSFNyX2ZJQXNfc3VNVUYtZzdfVlNZYlN0VlhuQXRIX3NZbFpieC1wMzF1WmVEcEx5OFFkOXdsX0F2RGMyVUtWWFlVVFpqWEhobWF2bDdtVUhabUFyQ25rWUM1YlN3cWJfQm05VlJNM2dtRmhHYmI5bEE?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "フーシ派によるサウジ攻撃で市場動揺、原油は4カ月ぶり安値から反発 - BigGo ファイナンス",
+        "category": "oil",
+        "score": -0.45,
+        "date": "Mon, 14 Dec 2026 02:25:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE93WGhUOWk2aEdWVUhBNXNJUnlpYURaeEc4d3ZnTTVndHc0MnlNX1FZcDk5RlpNMFpocTlqNmhnS1hhZW5vT0ZUVjlYV0FUTXRYM09jZVp1TjlTZ19RMVpMYVBxWUlsZl9QSWRDMmJwUkhibnFB?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "原油価格が5%急落し4カ月ぶり安値、ネタニヤフ氏失脚と下院のイラン戦争終結投票で - FinanceFeeds",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Fri, 11 Dec 2026 14:31:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9lMGxBVDAzaXduaWVJUTBONXM2M2lmUlU2SjB1U3B2TXFTVE03dnVtbTRadzBNeGo1bW5KaW9SSTd2M2VwQ2ljWU15Y0FiaXFRVnViV0pxYTAtaGRyVWxOcGxTcVRsWTE5OEw4Tm9qNnVfeDkxUDF1Rm41RQ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "IEAが供給リスクの高まりを警告、2027年の世界石油市場の過剰幅は日量250万バレルに縮小 - BigGo ファイナンス",
+        "category": "oil",
+        "score": 0,
+        "date": "Fri, 11 Dec 2026 09:55:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBzbXVTVUQ0dEdhT194NGIxeWdyX0NzRVFqa21mYWNjMXpGcTVySVUzemxJbGpEV2pDNkxtSW1EdWQ4ZGVaVWNMMWdTcDVSQ0RSRTFISHB5dW1BLTVBTzZmX3gzcXhnOEx5eFhXZHY2cTZaM1lp?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "【独自】イラン秘密工作の新局面、英空軍基地への攻撃未遂が示唆 https://t.co/HdeYopDoc1 - X",
+        "category": "geo",
+        "score": -0.85,
+        "date": "Mon, 14 Dec 2026 11:00:05 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE91R2sxT0QxZ2JBVE9BUENwd3NkU2s3SjNTa2JRVlNrVkhMZzJqejQ1dF9VWlJOR1lYTzczTG5DdkJGZ2g5NEx6QnYzMWRyeHMyaTJsSUNwZkpKT3VWcVE?oc=5",
+        "source": "X",
+        "trustScore": 0.6
+      },
+      {
+        "title": "【独自】イラン秘密工作の新局面、英空軍基地への攻撃未遂が示唆 対米欧作戦の標的が拡大される中、米国は厳戒態勢を敷いている https://t.co/174JiqaKrs - X",
+        "category": "geo",
+        "score": -0.85,
+        "date": "Mon, 14 Dec 2026 01:19:16 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9yZm9fS1RsRXRkUkUtZ25OVU1fTjZOaEZZU3NBdzFKTTFVZXVDeXBNVl9HTjdsMUFhLUpXRkhTbHpGNzJKdlpzSHpCcTVTS0RfRVkzYURIVDR2d1ZCbFE?oc=5",
+        "source": "X",
+        "trustScore": 0.6
+      },
+      {
+        "title": "US 🇺🇲 LCS spotted YESTERDAY 👇 at 18.5931, 59.4329 in Arabian Sea Iran 🇮🇷 War blockade AOR. 207 km SW Oman 🇴🇲. - X",
+        "category": "geo",
+        "score": -0.85,
+        "date": "Sun, 13 Dec 2026 11:29:08 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBJOTRkTEl4T21kajcyYnFVV0JsRFBjNTl4a3BKSUxUaW1oUjZYVXMzUlE3aEpSQ3huWHJxZjcxdlZJV2xQSjdxS1JBUEZZVWhDSURGclhMRkZlQm5lWHMyczFlNTktdUln?oc=5",
+        "source": "X",
+        "trustScore": 0.6
+      },
+      {
+        "title": "米上院つなぎ予算案可決、政府閉鎖回避へ－イラン戦争巡る対立先送り https://t.co/3lK26NQxyP - X",
+        "category": "geo",
+        "score": -0.2,
+        "date": "Sat, 12 Dec 2026 03:00:08 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51aGVuQUcwVzlJZTZfeUljMUszSXZCYVhORG9xOE4wMzNqWWNYRFlWZTl0VlZjbDVKNEFiSHIzX0RIUXkza2ZEQzlXMi1jNVVFeG9VZDc3OURtMHVtcFVUZHZjNGZHQQ?oc=5",
+        "source": "X",
+        "trustScore": 0.6
+      }
+    ]
   }
 ]
