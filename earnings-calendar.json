@@ -1,26 +1,40 @@
 {
-  "asOfDate": "2026-11-13",
-  "generatedAt": "2026-11-13T12:53:24.138Z",
+  "asOfDate": "2026-12-14",
+  "generatedAt": "2026-12-14T13:13:21.830Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
-    "from": "2026-11-11",
-    "to": "2026-11-19"
+    "from": "2026-12-12",
+    "to": "2026-12-20"
   },
   "events": [
     {
-      "date": "2026-11-17",
-      "symbol": "NVDA",
-      "name": "NVIDIA Corporation",
+      "date": "2026-12-14",
+      "symbol": "ORCL",
+      "name": "Oracle Corporation",
       "reportTime": "time-after-hours",
-      "marketCap": 4005178900000,
-      "epsForecast": 2.49,
+      "marketCap": 292576690000,
+      "epsForecast": 1.56,
       "actualEPS": null,
       "surprise": null,
-      "estimateCount": 13,
-      "fiscalQuarter": "Oct/2026",
+      "estimateCount": 10,
+      "fiscalQuarter": "Nov/2026",
       "source": "Nasdaq earnings calendar",
-      "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/nvda/earnings"
+      "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings"
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "MU",
+      "name": "Micron Technology, Inc.",
+      "reportTime": "time-after-hours",
+      "marketCap": 803991260000,
+      "epsForecast": 38.01,
+      "actualEPS": null,
+      "surprise": null,
+      "estimateCount": 8,
+      "fiscalQuarter": "Nov/2026",
+      "source": "Nasdaq earnings calendar",
+      "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/mu/earnings"
     }
   ],
   "errors": [],

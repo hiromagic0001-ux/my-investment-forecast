@@ -9,6 +9,7 @@ const assets = [
 ];
 const indicators = [
   ["us","^GSPC"],["nasdaq","^IXIC"],["semi","SOXX"],["nvda","NVDA"],
+  ["esFut","ES=F"],["nqFut","NQ=F"],["ymFut","YM=F"],
   ["fx","JPY=X"],["rates","^TNX"],["oil","CL=F"],["brent","BZ=F"],["risk","^VIX"],["japan","1306.T"]
 ];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -225,6 +226,24 @@ function relFor(asset,cat){
  if(cat==="aviation")return .08;
  return .3;
 }
+function usFutures(){
+ const f=[["S&P500先物",quotes.esFut],["NASDAQ100先物",quotes.nqFut],["ダウ先物",quotes.ymFut]].filter(([,q])=>q);
+ if(!f.length)return null;
+ const avgDay=f.reduce((s,[,q])=>s+q.day,0)/f.length;
+ return {avgDay,items:f.map(([name,q])=>({name,day:q.day,price:q.price}))};
+}
+function similarPast(own){
+ const c=(own.series||[]).map(v=>v.price).filter(v=>v>0);
+ if(c.length<60)return null;
+ const today=(c.at(-1)/c.at(-2)-1)*100;
+ let n=0,up=0;
+ for(let i=1;i<c.length-1;i++){
+  const d=(c[i]/c[i-1]-1)*100;
+  if(Math.abs(d-today)<=0.5){n++;if(c[i+1]>c[i])up++;}
+ }
+ if(n<10)return {count:n,upRate:null,today};
+ return {count:n,upRate:Math.round(up/n*1000)/10,today};
+}
 function forecast(a){
  const own=quotes[a.id];if(!own)return null;
  const fxRisk=fxInterventionRisk(quotes.fx);
@@ -238,6 +257,8 @@ function forecast(a){
  ];
  for(const [id,exp] of Object.entries(a.exp)){const v=factorValue(id);if(v!==null&&Math.abs(exp)>.01)parts.push(v*exp*.42);}
  if(quotes.nvda&&a.exp.nvda)parts.push(clamp(quotes.nvda.day/4,-1,1)*a.exp.nvda*.7);
+ const fut=usFutures();
+ if(fut)parts.push(clamp(fut.avgDay/1.2,-1,1)*(a.id==="fang"?.16:a.id==="nikkei"?.20:.14));
  let total=0,weight=0;
  for(const n of signalNews){const rel=relFor(a,n.category),sourceWeight=n.source==="X"?Number(n.trustScore||0):1;total+=n.score*rel*sourceWeight;weight+=rel*sourceWeight;}
  const ns=weight?clamp(total/Math.max(2,weight),-1,1):0;
@@ -258,7 +279,7 @@ function forecast(a){
  if(!coveredFeeds.has("geo")||!coveredFeeds.has("oil")||quality<.7)return null;
  const probability=Math.round(clamp(50+score*.75*23*quality,28,72)*10)/10;
  const sigma=(own.vol/Math.sqrt(252))/100,rangePct=Math.max(.003,sigma*1.5*(1+attentionHeat*.2+earningsRisk.score*.8));
- return {id:a.id,name:a.name,basePrice:own.price,baseDate:own.dateISO,technical:own.technical,fxInterventionRisk:fxRisk,earningsRisk,probability,direction:probability>=50?"上昇":"下落",rangeLow:own.price*(1-rangePct*(1+earningsRisk.pricedInScore*.2)),rangeHigh:own.price*(1+rangePct),actual:null,actualUp:null,actualDate:null,hit:null,quality,score,source:"GitHub Actions daily model"};
+ return {id:a.id,name:a.name,basePrice:own.price,baseDate:own.dateISO,technical:own.technical,fxInterventionRisk:fxRisk,earningsRisk,usFutures:usFutures(),similarPast:similarPast(own),probability,direction:probability>=50?"上昇":"下落",rangeLow:own.price*(1-rangePct*(1+earningsRisk.pricedInScore*.2)),rangeHigh:own.price*(1+rangePct),actual:null,actualUp:null,actualDate:null,hit:null,quality,score,source:"GitHub Actions daily model"};
 }
 const path="forecast-history.json";
 let history=[];

@@ -326,7 +326,10 @@ const indicators=[
  {id:'rates',name:'米10年金利',ticker:'^TNX',factor:'rates'},
  {id:'oil',name:'WTI原油',ticker:'CL=F',factor:'oil'},
  {id:'brent',name:'ブレント原油',ticker:'BZ=F',factor:'oil'},
- {id:'risk',name:'VIX恐怖指数',ticker:'^VIX',factor:'risk'}
+ {id:'risk',name:'VIX恐怖指数',ticker:'^VIX',factor:'risk'},
+ {id:'esFut',name:'S&P500先物',ticker:'ES=F',factor:'futures'},
+ {id:'nqFut',name:'NASDAQ100先物',ticker:'NQ=F',factor:'futures'},
+ {id:'ymFut',name:'ダウ先物',ticker:'YM=F',factor:'futures'}
 ];
 const feeds=[
  {id:'rates',label:'金利・金融政策',q:'Federal Reserve interest rates inflation CPI Treasury yields'},
@@ -505,6 +508,8 @@ function renderEarningsCalendar(cal,quotes){
  const risk=assets.map(a=>{const r=earningsRiskForAsset(a.id,quotes[a.id],quotes);return '<span class="event-risk">'+a.name+'：'+r.label+'（'+Math.round(r.score*100)+'/100）</span>';}).join('');
  $('earningsBody').innerHTML='<div class="legend">取得元：Nasdaq公開決算カレンダー｜基準日（米国東部時間） '+esc(cal.asOfDate)+'｜状態：'+status+'｜対象：大型テック株</div><div class="event-risks">'+risk+'</div>'+(events||'<div class="empty">対象銘柄の決算予定はこの期間に見つかりませんでした。</div>')+'<div class="legend" style="margin-top:10px">「織り込み度」は決算前の相対株価上昇とテクニカル位置を使う代理指標です。実際の機関投資家の保有・先物・オプション建玉を示すものではありません。オプション市場の想定変動幅（ATMストラドル）とIVは、無料データの取得可否を検証した後に別途追加します。決算日程を取得できない場合は、決算なしと扱わず警戒情報を未確認とします。</div>';
 }
+function usFutures(quotes){const f=[['S&P500先物',quotes.esFut],['NASDAQ100先物',quotes.nqFut],['ダウ先物',quotes.ymFut]].filter(([,q])=>q);if(!f.length)return null;return {avgDay:f.reduce((s,[,q])=>s+q.day,0)/f.length,items:f.map(([name,q])=>({name,day:q.day}))};}
+function similarPast(own){const c=(own?.series||[]).map(v=>v.price).filter(v=>v>0);if(c.length<60)return null;const today=(c.at(-1)/c.at(-2)-1)*100;let n=0,up=0;for(let i=1;i<c.length-1;i++){const d=(c[i]/c[i-1]-1)*100;if(Math.abs(d-today)<=0.5){n++;if(c[i+1]>c[i])up++;}}return {count:n,upRate:n>=10?Math.round(up/n*1000)/10:null,today};}
 function forecast(asset,own,quotes,news){
  const ns=newsSignal(asset,news),parts=[],fxRisk=fxInterventionRisk(quotes.fx),earningsRisk=earningsRiskForAsset(asset.id,own,quotes);
  if(own){
@@ -520,6 +525,8 @@ function forecast(asset,own,quotes,news){
  }
  const nvda=quotes.nvda;
  if(nvda&&asset.exp.nvda)parts.push({name:'NVIDIA当日変動',v:clamp(nvda.day/4,-1,1)*asset.exp.nvda*.7});
+ const fut=usFutures(quotes);
+ if(fut)parts.push({name:'米国株先物（平均 '+pct(fut.avgDay)+'）',v:clamp(fut.avgDay/1.2,-1,1)*(asset.id==='fang'?.16:asset.id==='nikkei'?.20:.14)});
  parts.push({name:'ニュース材料',v:ns.score*.28});
  const rawScore=clamp(parts.reduce((s,p)=>s+p.v,0),-.85,.85);
  const score=clamp(rawScore*(1-.65*earningsRisk.score)-.035*earningsRisk.pricedInScore*earningsRisk.score,-.85,.85);
@@ -539,7 +546,7 @@ function forecast(asset,own,quotes,news){
  const probs=[Math.round(clamp(50+score*.75*23*quality,28,72)*10)/10];
  const positives=parts.filter(p=>p.v>.035).sort((a,b)=>b.v-a.v).slice(0,2);
  const negatives=parts.filter(p=>p.v<-.035).sort((a,b)=>a.v-b.v).slice(0,2);
- return {probs,score,quality,news:ns.items,positives,negatives,parts,technical:own?.technical||null,fxInterventionRisk:fxRisk,earningsRisk};
+ return {probs,score,quality,news:ns.items,positives,negatives,parts,technical:own?.technical||null,fxInterventionRisk:fxRisk,earningsRisk,usFutures:usFutures(quotes),similarPast:similarPast(own)};
 }
 const longTermAssumptions={fang:{low:0,base:8,high:15},nikkei:{low:1,base:5,high:8},topix:{low:1,base:4,high:7}};
 function priceForecastData(asset,own,quotes,news){if(!own||quoteIsStale(own))return null;const f=forecast(asset,own,quotes,news),today=new Date(jstDate()+"T12:00:00+09:00"),tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);while([0,6].includes(tomorrow.getDay()))tomorrow.setDate(tomorrow.getDate()+1);const fyEnd=new Date(today.getFullYear()+1,2,31,12),fyYears=Math.max(0,(fyEnd-today)/(365.2425*86400000)),a=longTermAssumptions[asset.id],vol=Math.max(own.vol||20,8)/100,move=clamp(f.score*.35*vol/Math.sqrt(252),-.035,.035),future=n=>new Date(today.getFullYear()+n,today.getMonth(),today.getDate(),12).toISOString().slice(0,10);return {assumptions:a,baseDate:own.dateISO,points:[{label:"現在",date:own.dateISO,low:own.price,base:own.price,high:own.price},{label:"明日",date:tomorrow.toISOString().slice(0,10),low:own.price*(1+move),base:own.price*(1+move),high:own.price*(1+move)},{label:"年度末",date:fyEnd.toISOString().slice(0,10),low:own.price*Math.pow(1+a.low/100,fyYears),base:own.price*Math.pow(1+a.base/100,fyYears),high:own.price*Math.pow(1+a.high/100,fyYears)},{label:"5年後",date:future(5),low:own.price*Math.pow(1+a.low/100,5),base:own.price*Math.pow(1+a.base/100,5),high:own.price*Math.pow(1+a.high/100,5)},{label:"10年後",date:future(10),low:own.price*Math.pow(1+a.low/100,10),base:own.price*Math.pow(1+a.base/100,10),high:own.price*Math.pow(1+a.high/100,10)}]};}
@@ -562,7 +569,9 @@ function renderAsset(asset,quotes,news){
  if(!reason.length)reason.push('<li class="neutral">方向感を示す材料が不足。中立寄りの推定です。</li>');
  const conf=num(f.quality)===null?0:Math.round(clamp(f.quality,0,1)*100);
  const earningsLine='<div class="confidence">決算警戒：'+f.earningsRisk.label+'｜織り込み代理 '+Math.round(f.earningsRisk.pricedInScore*100)+'/100'+(f.earningsRisk.events.length?'｜'+f.earningsRisk.events.map(e=>e.symbol).join(', '):'')+'</div>';
- const reasonDetails='<details class="card-detail"><summary>予測の根拠・重要リスクを確認</summary><ul class="reasons">'+reason.join('')+'</ul>'+earningsLine+(f.news.length?'<div class="confidence">関連材料：'+f.news.slice(0,3).map(n=>esc(n.category)).join(' / ')+'</div>':'')+'</details>';
+ const sim=f.similarPast,futLine=f.usFutures?'<div class="confidence">米国先物：'+f.usFutures.items.map(x=>esc(x.name)+' '+pct(x.day)).join('｜')+'</div>':'';
+ const simLine=sim&&sim.upRate!==null?'<div class="confidence">過去の似た場面（前日比 '+pct(sim.today)+' 前後・直近1年 '+sim.count+'回）：翌日上昇 '+sim.upRate.toFixed(1)+'%／下落 '+(100-sim.upRate).toFixed(1)+'%</div>':'';
+ const reasonDetails='<details class="card-detail"><summary>予測の根拠・重要リスクを確認</summary><ul class="reasons">'+reason.join('')+'</ul>'+earningsLine+futLine+simLine+(f.news.length?'<div class="confidence">関連材料：'+f.news.slice(0,3).map(n=>esc(n.category)).join(' / ')+'</div>':'')+'</details>';
  return '<article class="card'+(limited?' data-limited':'')+(nextProb===null?'':nextProb>=50?' up':' down')+'" data-asset="'+asset.id+'" tabindex="0"><h2>'+asset.name+'</h2><div class="price">'+(own?fmt(own.price):'価格取得不可')+'</div><div class="change">'+(own?'前日比 '+pct(own.day):'最新価格を取得でき次第、予測を更新')+'</div><div class="probrow">'+p+'</div><div class="meter"><i style="width:'+conf+'%"></i></div><div class="confidence">データ充足度 '+conf+'%｜'+(limited?'低信頼・参考値':'参考推定')+'</div>'+reasonDetails+'</article>';
 }
 function renderTechnicalChart(q){
@@ -676,6 +685,6 @@ async function update(){
   document.querySelectorAll('.forecast-loading .change').forEach(el=>el.textContent='「最新情報に更新」で再試行してください');
  }finally{$('refresh').disabled=false;}
 }
-$('forecasts').addEventListener('click',e=>{if(e.target.closest('details,a,button'))return;const c=e.target.closest('[data-asset]');if(c)openPriceForecast(c.dataset.asset);});$('dailyScoreBody').addEventListener('click',e=>{const c=e.target.closest('[data-daily-index]');if(c)openDailyScoreDetail(Number(c.dataset.dailyIndex));});$('dailyScoreBody').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-daily-index]');if(c){e.preventDefault();openDailyScoreDetail(Number(c.dataset.dailyIndex));}}});$('forecasts').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-asset]');if(c){e.preventDefault();openPriceForecast(c.dataset.asset);}}});$('closeForecastModal').addEventListener('click',closePriceForecast);$('priceForecastModal').addEventListener('click',e=>{if(e.target.dataset.closeForecast)closePriceForecast();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePriceForecast();});loadYearEndScenarios();loadUSMarketReview();$('refresh').addEventListener('click',update);$('saveForecast').addEventListener('click',saveTodayForecast);$('validateForecast').addEventListener('click',validateSavedForecasts);renderValidation();loadRemoteHistory();renderMarketSession(true);update();setInterval(update,300000);setInterval(autoSaveAndValidate,60000);setInterval(()=>renderMarketSession(),60000);
+$('forecasts').addEventListener('click',e=>{if(e.target.closest('details,a,button'))return;const c=e.target.closest('[data-asset]');if(c)openPriceForecast(c.dataset.asset);});$('dailyScoreBody').addEventListener('click',e=>{const c=e.target.closest('[data-daily-index]');if(c)openDailyScoreDetail(Number(c.dataset.dailyIndex));});$('dailyScoreBody').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-daily-index]');if(c){e.preventDefault();openDailyScoreDetail(Number(c.dataset.dailyIndex));}}});$('forecasts').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('[data-asset]');if(c){e.preventDefault();openPriceForecast(c.dataset.asset);}}});$('closeForecastModal').addEventListener('click',closePriceForecast);$('priceForecastModal').addEventListener('click',e=>{if(e.target.dataset.closeForecast)closePriceForecast();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePriceForecast();});(window.requestIdleCallback||setTimeout)(()=>{loadYearEndScenarios();loadUSMarketReview();},2000);$('refresh').addEventListener('click',update);$('saveForecast').addEventListener('click',saveTodayForecast);$('validateForecast').addEventListener('click',validateSavedForecasts);renderValidation();loadRemoteHistory();renderMarketSession(true);update();setInterval(update,300000);setInterval(autoSaveAndValidate,60000);setInterval(()=>renderMarketSession(),60000);
 </script></body></html>
 <!-- deploy-sync: 2026-11-13 risk model update -->
