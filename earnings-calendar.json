@@ -1,11 +1,11 @@
 {
-  "asOfDate": "2026-12-14",
-  "generatedAt": "2026-12-15T02:36:24.813Z",
+  "asOfDate": "2026-12-15",
+  "generatedAt": "2026-12-15T11:42:07.543Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
-    "from": "2026-12-12",
-    "to": "2026-12-20"
+    "from": "2026-12-13",
+    "to": "2026-12-21"
   },
   "events": [
     {
@@ -15,7 +15,7 @@
       "reportTime": "time-after-hours",
       "marketCap": 293846680000,
       "epsForecast": 1.56,
-      "actualEPS": null,
+      "actualEPS": 1.95,
       "surprise": null,
       "estimateCount": 10,
       "fiscalQuarter": "Nov/2026",
