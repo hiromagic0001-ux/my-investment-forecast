@@ -1,6 +1,6 @@
 {
   "asOfDate": "2026-12-14",
-  "generatedAt": "2026-12-14T13:10:03.869Z",
+  "generatedAt": "2026-12-15T02:36:24.813Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
@@ -13,7 +13,7 @@
       "symbol": "ORCL",
       "name": "Oracle Corporation",
       "reportTime": "time-after-hours",
-      "marketCap": 292576690000,
+      "marketCap": 293846680000,
       "epsForecast": 1.56,
       "actualEPS": null,
       "surprise": null,
@@ -27,7 +27,7 @@
       "symbol": "MU",
       "name": "Micron Technology, Inc.",
       "reportTime": "time-after-hours",
-      "marketCap": 803991260000,
+      "marketCap": 857207800000,
       "epsForecast": 38.01,
       "actualEPS": null,
       "surprise": null,
