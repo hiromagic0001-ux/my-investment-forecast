@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "FRED public data export (one request per series) + OECD Key Short-Term Economic Indicators",
-  "generatedAt": "2026-12-15T11:42:05.351Z",
+  "generatedAt": "2026-12-15T21:40:22.476Z",
   "status": "ok",
   "seriesCount": 15,
   "signalCount": 15,
@@ -83,11 +83,11 @@
     {
       "id": "macro_hy",
       "label": "ハイイールド債信用スプレッド",
-      "value": 0.2333333333333334,
-      "detail": "スプレッド 3.80%",
+      "value": 0.21666666666666665,
+      "detail": "スプレッド 3.85%",
       "source": "FRED",
       "seriesId": "BAMLH0A0HYM2",
-      "observationDate": "2026-12-11"
+      "observationDate": "2026-12-14"
     },
     {
       "id": "macro_nfci",
@@ -101,11 +101,11 @@
     {
       "id": "macro_10y",
       "label": "米国10年金利の約3か月変化",
-      "value": 0.10000000000000009,
-      "detail": "約3か月 -0.12pt",
+      "value": 0.12499999999999956,
+      "detail": "約3か月 -0.15pt",
       "source": "FRED",
       "seriesId": "DGS10",
-      "observationDate": "2026-12-11"
+      "observationDate": "2026-12-14"
     },
     {
       "id": "macro_cli_JPN",
@@ -231,8 +231,8 @@
       "frequency": "daily",
       "category": "rates",
       "latest": {
-        "date": "2026-12-11",
-        "value": 4.88
+        "date": "2026-12-14",
+        "value": 4.86
       }
     },
     {
@@ -241,8 +241,8 @@
       "frequency": "daily",
       "category": "credit",
       "latest": {
-        "date": "2026-12-11",
-        "value": 3.8
+        "date": "2026-12-14",
+        "value": 3.85
       }
     },
     {
