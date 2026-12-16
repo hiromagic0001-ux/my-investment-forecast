@@ -4,7 +4,7 @@ import { fetchEarningsCalendar } from "./earnings-calendar.mjs";
 
 const assets = [
   {id:"fang",name:"NYSE FANG+（参考）",ticker:"^NYFANG",exp:{us:.22,nasdaq:.34,semi:.42,nvda:.28,fx:.08,rates:-.34,oil:-.14,risk:.22,japan:.02}},
-  {id:"nikkei",name:"日経225",ticker:"^N225",exp:{us:.23,nasdaq:.20,semi:.34,nvda:.10,fx:.32,rates:-.10,oil:-.18,risk:.14,japan:.20}},
+  {id:"nikkei",name:"日経225",ticker:"^N225",fallbackTicker:"1321.T",exp:{us:.23,nasdaq:.20,semi:.34,nvda:.10,fx:.32,rates:-.10,oil:-.18,risk:.14,japan:.20}},
   {id:"topix",name:"TOPIX（1306連動ETF参考）",ticker:"1306.T",exp:{us:.14,nasdaq:.10,semi:.16,nvda:.05,fx:.22,rates:-.10,oil:-.15,risk:.13,japan:.32}}
 ];
 const indicators = [
@@ -57,6 +57,15 @@ function fxInterventionRisk(q){
  const score=Math.min(1,base+pace);
  return {score,label:score>=.8?"非常に高い":score>=.6?"高い":score>=.35?"警戒":"通常"};
 }
+function summarizeQuote(pairs){
+ const c=pairs.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-6),m=c.at(-22);
+ const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
+ const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
+ const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
+ const technical=buildTechnicalSeries(c);
+ const series=pairs.map((v,i)=>({dateISO:new Date(v.t*1000).toISOString().slice(0,10),price:v.c,...technical.rows[i]}));
+ return {price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO,pairs};
+}
 async function quote(ticker){
  const url="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(ticker)+"?range=1y&interval=1d";
  const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"}});
@@ -65,13 +74,24 @@ async function quote(ticker){
  if(!x)throw new Error("No Yahoo data: "+ticker);
  const q=x.indicators.quote[0],pairs=x.timestamp.map((t,i)=>({t,c:q.close[i]})).filter(v=>v.c!=null);
  if(pairs.length<25)throw new Error("Insufficient history: "+ticker);
- const c=pairs.map(v=>v.c),last=c.at(-1),prev=c.at(-2),w=c.at(-6),m=c.at(-22);
- const daily=c.slice(1).map((v,i)=>Math.log(v/c[i]));
- const vol=Math.sqrt(daily.slice(-20).reduce((s,v)=>s+v*v,0)/Math.min(20,daily.length))*Math.sqrt(252)*100;
- const avg60=c.slice(-Math.min(60,c.length)).reduce((s,v)=>s+v,0)/Math.min(60,c.length);
- const technical=buildTechnicalSeries(c);
- const series=pairs.map((v,i)=>({dateISO:new Date(v.t*1000).toISOString().slice(0,10),price:v.c,...technical.rows[i]}));
- return {price:last,day:(last/prev-1)*100,week:(last/w-1)*100,month:(last/m-1)*100,vol,avg60,technical:technical.current,series,dateISO:series.at(-1).dateISO};
+ return summarizeQuote(pairs);
+}
+async function assetQuote(asset){
+ const primary=await quote(asset.ticker);
+ if(!asset.fallbackTicker)return primary;
+ try{
+  const fallback=await quote(asset.fallbackTicker);
+  if(fallback.dateISO<=primary.dateISO)return primary;
+  // 指数の終値が欠けた日は連動ETFを直近共通日の比率で指数水準へ換算して補う
+  const common=fallback.series.find(v=>v.dateISO===primary.dateISO);
+  if(!common)return primary;
+  const scale=primary.price/common.price;
+  const extra=fallback.series.filter(v=>v.dateISO>primary.dateISO)
+   .map(v=>({t:Date.parse(v.dateISO+"T00:00:00Z")/1000,c:v.price*scale}));
+  if(!extra.length)return primary;
+  console.log("Proxy-filled "+asset.id+" from "+asset.fallbackTicker+" through "+fallback.dateISO);
+  return {...summarizeQuote([...primary.pairs,...extra]),proxyTicker:asset.fallbackTicker};
+ }catch{return primary;}
 }
 const feeds=[
  ["rates","Federal Reserve interest rates inflation CPI Treasury yields"],
@@ -131,7 +151,7 @@ async function newsItems(){
 }
 const earningsCalendar=await fetchEarningsCalendar();
 const eventTickers=[...new Set(earningsCalendar.events.map(e=>e.symbol))];
-const quoteJobs=[...indicators.map(async ([id,t])=>[id,await quote(t)]),...assets.map(async a=>[a.id,await quote(a.ticker)]),...eventTickers.map(async ticker=>[ticker,await quote(ticker)])];
+const quoteJobs=[...indicators.map(async ([id,t])=>[id,await quote(t)]),...assets.map(async a=>[a.id,await assetQuote(a)]),...eventTickers.map(async ticker=>[ticker,await quote(ticker)])];
 const settled=await Promise.allSettled(quoteJobs),quotes={},errors=[];
 for(const x of settled){if(x.status==="fulfilled")quotes[x.value[0]]=x.value[1];else errors.push(String(x.reason));}
 let signalNews=[];
