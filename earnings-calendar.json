@@ -1,34 +1,42 @@
 {
-  "asOfDate": "2026-12-14",
-  "generatedAt": "2026-12-14T23:09:58.066Z",
+  "asOfDate": "2026-12-15",
+  "generatedAt": "2026-12-15T23:12:40.386Z",
   "status": "ok",
   "source": "Nasdaq public earnings calendar",
   "window": {
-    "from": "2026-12-12",
-    "to": "2026-12-20"
+    "from": "2026-12-13",
+    "to": "2026-12-21"
   },
   "events": [
     {
       "date": "2026-12-14",
       "symbol": "ORCL",
       "name": "Oracle Corporation",
-      "reportTime": "time-after-hours",
-      "marketCap": 293846680000,
+      "reportTime": "time-not-supplied",
+      "marketCap": 298140369000,
       "epsForecast": 1.56,
-      "actualEPS": null,
-      "surprise": null,
+      "actualEPS": 1.68,
+      "surprise": 7.69,
       "estimateCount": 10,
       "fiscalQuarter": "Nov/2026",
       "source": "Nasdaq earnings calendar",
-      "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings"
+      "sourceUrl": "https://www.nasdaq.com/market-activity/stocks/orcl/earnings",
+      "reaction": {
+        "responseDate": "2026-12-14",
+        "stockPct": 1.4612041206895077,
+        "marketPct": -1.1837010339291854,
+        "excessPct": 2.644905154618693,
+        "surprisePct": 7.692307692307687,
+        "label": "EPS上振れ・指数比で買われた"
+      }
     },
     {
       "date": "2026-12-17",
       "symbol": "MU",
       "name": "Micron Technology, Inc.",
       "reportTime": "time-after-hours",
-      "marketCap": 857207800000,
-      "epsForecast": 38.01,
+      "marketCap": 837837780000,
+      "epsForecast": 38.22,
       "actualEPS": null,
       "surprise": null,
       "estimateCount": 8,
