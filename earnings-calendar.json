@@ -1,28 +1,28 @@
 {
-  "asOfDate": "2026-12-17",
-  "generatedAt": "2026-12-17T23:41:48.554Z",
+  "asOfDate": "2026-12-20",
+  "generatedAt": "2026-12-20T23:41:21.159Z",
   "status": "unavailable",
   "source": "Nasdaq public earnings calendar",
   "window": {
-    "from": "2026-12-15",
-    "to": "2026-12-23"
+    "from": "2026-12-18",
+    "to": "2026-12-26"
   },
   "events": [],
   "errors": [
     {
-      "date": "2026-12-15",
-      "error": "fetch failed"
-    },
-    {
-      "date": "2026-12-16",
-      "error": "fetch failed"
-    },
-    {
-      "date": "2026-12-17",
-      "error": "fetch failed"
-    },
-    {
       "date": "2026-12-18",
+      "error": "fetch failed"
+    },
+    {
+      "date": "2026-12-19",
+      "error": "fetch failed"
+    },
+    {
+      "date": "2026-12-20",
+      "error": "fetch failed"
+    },
+    {
+      "date": "2026-12-21",
       "error": "fetch failed"
     }
   ],
