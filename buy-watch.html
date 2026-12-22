@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12"><title>指定銘柄 買い水準監視｜AI投資アプリ</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--line:#28364a;--gold:#e7c477;--muted:#9eacbf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#20314b 0,var(--bg) 55%);color:#f2f5fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px 12px 40px}
+main{max-width:1000px;margin:auto}header{text-align:center;padding:10px 0 15px}h1{font-size:clamp(21px,5vw,28px);color:var(--gold);margin:0}
+header p{font-size:12px;color:var(--muted);line-height:1.6}.top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.btn{border:0;border-radius:9px;padding:11px 14px;background:linear-gradient(135deg,#f0d798,#b98b3d);font-weight:800;color:#1a160e}
+.back{color:#b9d7ff;text-decoration:none;font-size:13px}.notice,.method{background:#111a29;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;line-height:1.7;color:#bdc9d9;margin:10px 0}
+.notice.stale{border-color:#ff7e89;color:#ffb4b4}.summary{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{background:#111a29;border:1px solid var(--line);padding:8px 11px;border-radius:9px;font-size:12px}.pill b{color:var(--gold);font-size:16px;margin-right:5px}
+.sectionTitle{font-size:16px;color:var(--gold);margin:16px 2px 9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stock{min-width:0;background:linear-gradient(150deg,#172337,#0f1724);border:1px solid var(--line);border-radius:13px;padding:12px}
+.stock.held{border:2px solid #54d6a0}.stock.new{border:2px solid #c69aff}
+.ownership{display:inline-block;font-size:10px;font-weight:800;padding:4px 7px;border-radius:6px;margin:7px 0 0}
+.ownership.held{color:#071b12;background:#54d6a0}.ownership.new{color:#241638;background:#c69aff}
+.name{font-size:14px;font-weight:800}.code{font-size:11px;color:var(--muted);margin-left:5px}
+.price{font-size:23px;font-weight:850;margin:9px 0 2px}.change{font-size:12px;color:var(--muted)}
+.signal{display:block;text-align:center;border-radius:10px;padding:11px 10px;font-size:14px;font-weight:900;margin:11px 0}
+.signal.buy{background:linear-gradient(110deg,#f5df9b,#c99a3d);color:#241b08;font-size:17px}
+.signal.candidate{background:#382650;color:#e5d4ff;border:1px solid #b995e8}.signal.wait{background:#26364a;color:#d0deee}
+.chart{height:230px;margin-top:8px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.metric{background:#0a111c;border-radius:7px;padding:7px;font-size:11px;color:var(--muted)}.metric b{display:block;color:#f2f5fa;font-size:13px;margin-top:3px}
+.reason{font-size:11px;color:#bdc9d9;line-height:1.6;margin-top:8px}.foot{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px}
+details{margin-top:16px;background:#111a29;border:1px solid var(--line);border-radius:12px;padding:12px}summary{font-weight:800;cursor:pointer}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.chart{height:250px}}
+</style></head><body><main>
+<header><h1>指定銘柄｜買い水準監視</h1><p>株価・日足チャート・テクニカル指標を確認し、条件に達した銘柄を表示します。</p></header>
+<div class="top"><a class="back" href="./index.html">← 投資予測トップへ戻る</a><button class="btn" id="refresh">最新株価を取得・再読込</button></div>
+<div class="notice" id="status">株価データを読み込んでいます…</div>
+<div class="summary"><div class="pill"><b id="buyCount">—</b>買い増し水準</div><div class="pill"><b id="candidateCount">—</b>買い増し候補</div><div class="pill"><b id="watchCount">69</b>監視銘柄</div></div>
+<h2 class="sectionTitle">3条件すべて達成</h2><div class="grid" id="stocks"></div>
+<details><summary id="otherSummary">その他の銘柄を表示</summary><div class="grid" id="otherStocks" style="margin-top:12px"></div></details>
+<div class="method"><b style="color:#e7c477">判定ルール</b><br>①終値がボリンジャーバンド（20日・±2σ）下限＋2%以内、②RSI（14日）が40以下、③終値が200日移動平均線より上。3条件すべてで「買い水準」、2条件で「買い候補」。最終データが5日以上前の銘柄は判定を保留し、古いデータを最新としては表示しません。機械的な監視条件であり、利益を保証するものではありません。</div>
+<div class="foot">日足データはGitHub Actionsで平日9時〜16時（日本時間）に毎時取得・保存し、このページは保存済みJSON（GitHub上の最新版を優先）を読み込みます。場中は当日の途中経過を含む場合があります。投資判断はご自身でご確認ください。</div>
+</main><script>
+const stocks=[["1343","NEXT FUNDS 東証REIT指数連動型上場投信"],["1414","ショーボンドホールディングス"],["1514","住石ホールディングス"],["1605","インペックス"],["1928","積水ハウス"],["2003","日東富士製粉"],["2124","ジェイエイシーリクルートメント"],["2169","CDS"],["2659","サンエー"],["2914","日本たばこ産業"],["3003","ヒューリック"],["3076","あい ホールディングス"],["3231","野村不動産ホールディングス"],["3333","あさひ"],["3371","ソフトクリエイトホールディングス"],["3817","SRAホールディングス"],["3844","コムチュア"],["3901","マークラインズ"],["3923","ラクス"],["4008","住友精化"],["4041","日本曹達"],["4042","東ソー"],["4097","高圧ガス工業"],["4206","アイカ工業"],["4248","竹本容器"],["4290","プレステージ・インターナショナル"],["4502","武田薬品工業"],["4540","ツムラ"],["4641","アルプス技研"],["4674","クレスコ"],["4746","東計電算"],["4755","楽天グループ"],["4958","長谷川香料"],["5108","ブリヂストン"],["5334","日本特殊陶業"],["5982","マルゼン"],["6345","アイチコーポレーション"],["6501","日立製作所"],["6785","鈴木"],["6976","太陽誘電"],["6981","村田製作所"],["7011","三菱重工業"],["7272","ヤマハ発動機"],["7723","愛知時計電機"],["7974","任天堂"],["7989","立川ブラインド工業"],["7994","オカムラ"],["8001","伊藤忠商事"],["8002","丸紅"],["8053","住友商事"],["8058","三菱商事"],["8130","サンゲツ"],["8267","イオン"],["8306","三菱UFJフィナンシャル・グループ"],["8309","三井住友トラストグループ"],["8424","芙蓉総合リース"],["8584","ジャックス"],["8593","三菱HCキャピタル"],["8725","MS&ADインシュアランスグループホールディングス"],["8766","東京海上ホールディングス"],["9364","上組"],["9381","エーアイテイー"],["9432","NTT"],["9434","ソフトバンク"],["9757","船井総研ホールディングス"],["9769","学究社"],["9984","ソフトバンクグループ"],["9986","蔵王産業"],["9989","サンドラッグ"]];
+const held=new Set(["1343","1414","1514","1605","1928","2003","2124","2914","3003","3076","3231","3371","3844","3923","4008","4041","4042","4248","4290","4502","4540","4746","4755","5108","5334","6501","6976","6981","7011","7272","7974","7989","7994","8001","8002","8053","8058","8130","8267","8306","8309","8424","8584","8593","8766","9364","9432","9434","9769","9984"]);
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString("ja-JP",{maximumFractionDigits:2});
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
+function rsi(a){let g=0,l=0;for(let i=a.length-14;i<a.length;i++){const d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}return l===0?100:100-100/(1+g/l)}
+function chart(el,rows,lines){
+  const data=rows.slice(-65),off=rows.length-data.length,W=600,H=250,L=12,R=62,T=27,B=22;
+  const all=[...data.flatMap(x=>[x.h,x.l]),...Object.values(lines).flat().filter(Number.isFinite)];
+  const hi=Math.max(...all),lo=Math.min(...all),pad=(hi-lo)*.08||1,max=hi+pad,min=lo-pad;
+  const y=v=>T+(max-v)/(max-min)*(H-T-B),step=(W-L-R)/data.length,cw=Math.max(3,step*.58);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:100%;display:block" role="img" aria-label="日足チャート">';
+  for(let i=0;i<4;i++){const v=min+(max-min)*i/3;s+='<line x1="'+L+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="#28364a"/><text x="'+(W-R+5)+'" y="'+(y(v)+4)+'" fill="#9eacbf" font-size="11">'+fmt(v)+'</text>'}
+  data.forEach((d,i)=>{const x=L+i*step+step/2,col=d.c>=d.o?'#54d6a0':'#ff7e89';
+    s+='<line x1="'+x+'" y1="'+y(d.h)+'" x2="'+x+'" y2="'+y(d.l)+'" stroke="'+col+'"/><rect x="'+(x-cw/2)+'" y="'+y(Math.max(d.o,d.c))+'" width="'+cw+'" height="'+Math.max(1,y(Math.min(d.o,d.c))-y(Math.max(d.o,d.c)))+'" fill="'+col+'"/>'});
+  const colors={ma25:'#e7c477',bb:'#c69aff',ma200:'#65b7ff'};
+  for(const [k,vals] of Object.entries(lines)){const pts=[];vals.slice(off).forEach((v,i)=>{if(Number.isFinite(v))pts.push((L+i*step+step/2)+','+y(v))});
+    if(pts.length>1)s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+colors[k]+'" stroke-width="2"'+(k==='bb'?' stroke-dasharray="5 3"':'')+'/>'}
+  s+='<text x="'+L+'" y="12" fill="#e7c477" font-size="11">25日線</text><text x="95" y="12" fill="#c69aff" font-size="11">BB下限</text><text x="180" y="12" fill="#65b7ff" font-size="11">200日線</text></svg>';
+  el.innerHTML=s;
+}
+function card(code,name){
+  const h=held.has(code);
+  return '<article class="stock '+(h?'held':'new')+'" id="s'+code+'"><div class="name">'+name+'<span class="code">'+code+'</span></div>'
+   +'<div class="ownership '+(h?'held':'new')+'">'+(h?'保有株｜買い増し監視':'新規候補｜購入監視')+'</div>'
+   +'<div class="price">読込中…</div><div class="change"></div><div class="signal wait">判定中</div><div class="chart"></div><div class="metrics"></div><div class="reason"></div></article>';
+}
+function renderOne(code,rec){
+  const el=$("s"+code),h=held.has(code);
+  if(!rec||rec.status!=="ok"||!Array.isArray(rec.rows)||rec.rows.length<200){
+    el.querySelector(".price").textContent="—";el.querySelector(".signal").textContent="データ未取得";
+    el.querySelector(".reason").textContent=(rec&&rec.error)||"保存済み株価データがありません";return{error:true};
+  }
+  const rows=rec.rows,vals=rows.map(x=>x.c),last=vals.at(-1),prev=vals.at(-2);
+  const lower=mean(vals.slice(-20))-2*sd(vals.slice(-20)),r=rsi(vals),sma200=mean(vals.slice(-200)),sma25=mean(vals.slice(-25));
+  const day=new Date(rows.at(-1).t*1000).toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo"});
+  const fresh=(Date.now()/1000-rows.at(-1).t)/86400<5;
+  const near=last<=lower*1.02,over=r<=40,trend=last>sma200;
+  const score=[near,over,trend].filter(Boolean).length;
+  const label=!fresh?"データが古いため判定保留":score===3?(h?"買い増し水準":"新規購入水準")+"｜3条件すべて達成（3/3）"
+    :score===2?(h?"買い増し候補":"新規購入候補")+"｜2条件達成（2/3）":(h?"買い増し監視中":"新規購入監視中")+"｜"+score+"条件達成（3条件中）";
+  const lines={ma25:[],bb:[],ma200:[]};
+  for(let i=0;i<vals.length;i++){
+    if(i>=24)lines.ma25[i]=mean(vals.slice(i-24,i+1));
+    if(i>=19){const w=vals.slice(i-19,i+1);lines.bb[i]=mean(w)-2*sd(w)}
+    if(i>=199)lines.ma200[i]=mean(vals.slice(i-199,i+1));
+  }
+  chart(el.querySelector(".chart"),rows,lines);
+  el.querySelector(".price").textContent=fmt(last)+" 円";
+  el.querySelector(".change").textContent="前日比 "+(last>=prev?"+":"")+fmt(last-prev)+" 円（"+fmt((last/prev-1)*100)+"%）｜基準日 "+day;
+  const sig=el.querySelector(".signal");sig.textContent=label;
+  sig.className="signal "+(fresh&&score===3?"buy":fresh&&score===2?"candidate":"wait");
+  el.querySelector(".metrics").innerHTML='<div class="metric">RSI（14日）<b>'+fmt(r)+'</b></div><div class="metric">25日移動平均<b>'+fmt(sma25)+' 円</b></div><div class="metric">BB下限（20日）<b>'+fmt(lower)+' 円</b></div><div class="metric">200日移動平均<b>'+fmt(sma200)+' 円</b></div>';
+  el.querySelector(".reason").textContent=fresh
+    ?"機械判定："+label+"。①終値 "+fmt(last)+"円 ≤ BB下限＋2%（"+fmt(lower*1.02)+"円）"+(near?" ✓":" ✕")+"｜②RSI "+fmt(r)+" ≤ 40"+(over?" ✓":" ✕")+"｜③終値 > 200日線 "+fmt(sma200)+"円"+(trend?" ✓":" ✕")
+    :"最終データ（"+day+"）が5日以上前のため判定停止。古いデータです。";
+  return{score,fresh,error:false};
+}
+function show(data){
+  $("stocks").innerHTML="";$("otherStocks").innerHTML=stocks.map(([c,n])=>card(c,n)).join("");
+  const results=stocks.map(([c])=>renderOne(c,data.stocks&&data.stocks[c]));
+  const order=stocks.map(([c],i)=>({c,i,r:results[i]}))
+    .sort((a,b)=>{const rank=x=>!x.r||x.r.error?4:!x.r.fresh?3:2-x.r.score;return rank(a)-rank(b)||a.i-b.i});
+  let other=0;
+  for(const x of order){
+    if(x.r&&x.r.fresh&&x.r.score===3)$("stocks").appendChild($("s"+x.c));
+    else{$("otherStocks").appendChild($("s"+x.c));other++}
+  }
+  $("otherSummary").textContent="その他の銘柄（"+other+"銘柄・2条件以下／データ未取得／判定保留）を表示";
+  const buy=results.filter(x=>x.fresh&&x.score===3).length;
+  const cand=results.filter(x=>x.fresh&&x.score===2).length;
+  const errs=results.filter(x=>x.error).length;
+  $("buyCount").textContent=buy;$("candidateCount").textContent=cand;$("watchCount").textContent=stocks.length;
+  const gen=data.generatedAt?new Date(data.generatedAt):null;
+  const ageH=gen?(Date.now()-gen.getTime())/36e5:Infinity;
+  const st=$("status");
+  st.className="notice"+(ageH>96?" stale":"");
+  st.textContent=(ageH>96?"⚠ データが古いです（最新ではありません）。":"")
+    +"保存データ："+(gen?gen.toLocaleString("ja-JP"):"不明")+"｜買い水準 "+buy+"銘柄・買い候補 "+cand+"銘柄｜取得失敗 "+errs+"銘柄";
+}
+async function load(){
+  const btn=$("refresh");btn.disabled=true;$("status").textContent="最新株価データを取得しています…";
+  // GitHub上の最新JSONを優先（Render側の古いコピーに引きずられないため）。
+  // 失敗した場合のみ同一サイト内のコピーへフォールバックする。
+  const sources=[
+    "https://raw.githubusercontent.com/hiromagic0001-ux/my-investment-forecast/world-market-jp225-purple-only/stock-prices.json?ts="+Date.now(),
+    "./stock-prices.json?ts="+Date.now()
+  ];
+  let lastErr=null;
+  for(const url of sources){
+    try{
+      const res=await fetch(url,{cache:"no-store"});
+      if(!res.ok)throw new Error("HTTP "+res.status);
+      const data=await res.json();
+      if(!data||!data.stocks)throw new Error("JSON形式が不正です");
+      show(data);btn.disabled=false;return;
+    }catch(e){lastErr=e}
+  }
+  $("status").className="notice stale";
+  $("status").textContent="株価データの取得に失敗しました："+String(lastErr&&lastErr.message||lastErr)+"。時間をおいて再読込してください。";
+  btn.disabled=false;
+}
+$("refresh").addEventListener("click",load);
+load();
+</script></body></html>
