@@ -56794,10 +56794,10 @@
         ],
         "rangeLow": 16597.1314452674,
         "rangeHigh": 18150.4271484826,
-        "actual": null,
-        "actualUp": null,
-        "actualDate": null,
-        "hit": null,
+        "actual": 17606.720703125,
+        "actualUp": true,
+        "actualDate": "2026-12-18",
+        "hit": true,
         "quality": 0.8800000000000001,
         "score": 0.85,
         "coverage": 1,
@@ -56971,10 +56971,10 @@
         ],
         "rangeLow": 58431.1186463951,
         "rangeHigh": 62533.5844786049,
-        "actual": null,
-        "actualUp": null,
-        "actualDate": null,
-        "hit": null,
+        "actual": 61438.76171875,
+        "actualUp": true,
+        "actualDate": "2026-12-21",
+        "hit": true,
         "quality": 0.8131200000000002,
         "score": 0.6464596836819905,
         "coverage": 1,
@@ -57152,10 +57152,10 @@
         ],
         "rangeLow": 394.38625704735574,
         "rangeHigh": 414.2137185385817,
-        "actual": null,
-        "actualUp": null,
-        "actualDate": null,
-        "hit": null,
+        "actual": 413.70001220703125,
+        "actualUp": true,
+        "actualDate": "2026-12-22",
+        "hit": true,
         "quality": 0.8131200000000002,
         "score": 0.36396996906534645,
         "coverage": 1,
@@ -58014,6 +58014,1441 @@
         "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1UT2prYjg1LVhySVNPb0ZKb184VDRfWi1TcVRZMmVVTzc4M25KdVZ4YVF2bDFNcDRQWDB6RGloTlpWMlZPMzZCVUc2SV9hQkE2SzdxVmNRelhUWUVDbU9GbXdvV2JKSlJzVWtZeVZjTEdISTlrMzVmbmh3MW0?oc=5",
         "source": "RSS",
         "trustScore": 1
+      }
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "savedAt": "2026-12-22T03:29:37.788Z",
+    "modelVersion": "2.5.0",
+    "fxInterventionRisk": {
+      "score": 0.95,
+      "label": "非常に高い"
+    },
+    "earningsCalendarStatus": "unavailable",
+    "earningsRisk": [
+      {
+        "id": "fang",
+        "score": 0,
+        "pricedInScore": 0,
+        "label": "決算日程データ未取得",
+        "dataStatus": "unavailable",
+        "events": []
+      },
+      {
+        "id": "nikkei",
+        "score": 0,
+        "pricedInScore": 0,
+        "label": "決算日程データ未取得",
+        "dataStatus": "unavailable",
+        "events": []
+      },
+      {
+        "id": "topix",
+        "score": 0,
+        "pricedInScore": 0,
+        "label": "決算日程データ未取得",
+        "dataStatus": "unavailable",
+        "events": []
+      }
+    ],
+    "eventSignals": {
+      "schemaVersion": 1,
+      "generatedAt": "2026-12-22T03:18:29.733Z",
+      "status": "ok",
+      "coverage": {
+        "verified": 2,
+        "total": 2,
+        "quality": 1
+      },
+      "fomc": {
+        "status": "verified",
+        "date": "2026-12-09",
+        "decision": "raise",
+        "moveBps": 25,
+        "targetRange": "4.00〜4.25%",
+        "dotPlot2027Median": 4.6,
+        "previousDotPlot2027Median": 4.1,
+        "score": -0.55,
+        "effectiveScore": -0.1518123081301492,
+        "ageDays": 13,
+        "title": "FOMC公式声明・政策金利決定",
+        "source": "Federal Reserve",
+        "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "rationale": [
+          "政策金利を0.25ポイント引き上げ、4.00〜4.25%へ（12対0）",
+          "2027年末の政策金利中央値は4.6%。9月時点の4.1%から0.5ポイント上昇",
+          "利上げ自体の予想との差は別途測定せず、声明・政策見通しの方向を評価"
+        ],
+        "surpriseMeasured": false
+      },
+      "nvidiaEarnings": {
+        "status": "verified",
+        "date": "2026-11-17",
+        "quarter": "FY2027 第3四半期",
+        "revenueB": 115.8,
+        "revenueYoY": 103,
+        "dataCenterRevenueB": 107.6,
+        "dataCenterYoY": 110,
+        "nonGaapEps": 2.68,
+        "nextQuarterRevenueGuidanceB": 130,
+        "score": 0.65,
+        "effectiveScore": 0.2047371706079169,
+        "ageDays": 35,
+        "title": "NVIDIA公式決算",
+        "source": "NVIDIA Investor Relations",
+        "sourceUrl": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+        "rationale": [
+          "売上高 115.8十億ドル（前年比 103%）",
+          "データセンター売上 107.6十億ドル（前年比 110%）",
+          "次四半期売上見通し 130.0十億ドル",
+          "市場予想とのEPS比較は取得できた場合のみ別途評価。好決算＝株価上昇とは断定しない"
+        ],
+        "sourceIndexError": "Error: HTTP 403 https://investor.nvidia.com/news/"
+      },
+      "note": "イベントの影響は指数別の感応度と発表からの経過日数で減衰。市場予想との差が取得できない場合はサプライズとして扱わない。"
+    },
+    "results": [
+      {
+        "id": "fang",
+        "name": "NYSE FANG+（参考）",
+        "macroScore": 0.188,
+        "macroSignalsUsed": 15,
+        "macroDataAgeHours": 0.2,
+        "macroFresh": true,
+        "eventCoverage": 1,
+        "eventSignalsUsed": 2,
+        "eventFactors": [
+          {
+            "id": "fomc",
+            "label": "FOMC政策決定",
+            "contribution": -0.016699353894316413,
+            "status": "verified",
+            "date": "2026-12-09",
+            "score": -0.1518123081301492,
+            "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          },
+          {
+            "id": "nvidiaEarnings",
+            "label": "NVIDIA決算・会社見通し",
+            "contribution": 0.016378973648633353,
+            "status": "verified",
+            "date": "2026-11-17",
+            "score": 0.2047371706079169,
+            "sourceUrl": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/"
+          }
+        ],
+        "basePrice": 17858.365234375,
+        "baseDate": "2026-12-21",
+        "technical": {
+          "sma5": 17115.0669921875,
+          "sma25": 16635.2478125,
+          "sma75": 17935.373489583333,
+          "sma200": 17227.952133789062,
+          "bbMiddle": 16693.103271484375,
+          "bbUpper": 17651.070510348858,
+          "bbLower": 15735.136032619894,
+          "bbPercentB": 1.108195100842831,
+          "bbWidth": 11.477401454778137,
+          "bbWidthPercentile": 0.5,
+          "squeeze": false,
+          "bbState": "+2σ上抜け",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.29000000000000004
+        },
+        "fxInterventionRisk": {
+          "score": 0.95,
+          "label": "非常に高い"
+        },
+        "earningsRisk": {
+          "score": 0,
+          "pricedInScore": 0,
+          "label": "決算日程データ未取得",
+          "dataStatus": "unavailable",
+          "events": []
+        },
+        "probability": 62.9,
+        "direction": "上昇",
+        "probs": [
+          62.9
+        ],
+        "rangeLow": 17172.270627566784,
+        "rangeHigh": 18544.459841183216,
+        "actual": null,
+        "actualUp": null,
+        "actualDate": null,
+        "hit": null,
+        "quality": 0.8800000000000001,
+        "score": 0.85,
+        "coverage": 1,
+        "newsCoverage": 0.7,
+        "missingFeeds": [
+          "rates",
+          "tech",
+          "japan"
+        ],
+        "positives": [
+          {
+            "name": "上昇要因 1",
+            "value": 0.24
+          },
+          {
+            "name": "上昇要因 2",
+            "value": 0.18
+          },
+          {
+            "name": "上昇要因 3",
+            "value": 0.0522
+          },
+          {
+            "name": "上昇要因 4",
+            "value": 0.0924
+          },
+          {
+            "name": "上昇要因 5",
+            "value": 0.1428
+          },
+          {
+            "name": "上昇要因 6",
+            "value": 0.17639999999999997
+          },
+          {
+            "name": "上昇要因 7",
+            "value": 0.11760000000000001
+          },
+          {
+            "name": "上昇要因 8",
+            "value": 0.1428
+          },
+          {
+            "name": "上昇要因 9",
+            "value": 0.0924
+          }
+        ],
+        "negatives": [
+          {
+            "name": "下落要因 1",
+            "value": -0.08764179104477612
+          }
+        ],
+        "news": [
+          {
+            "title": "NVIDIAのジェンスン・フアンCEOがさらに2人の女性と性交渉を持ったと証言したとの報道 - GIGAZINE",
+            "category": "nvidia",
+            "score": 0,
+            "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9RRVpsRVlhZy1rcWl5NUdXVzZENmdFSXlwVlpRUnBmcmthVUNibi1GZXdrV1hXRmg3aGg4d25zZUVodkZBbkUtU21wUVVRVXE3dkRQRlV2UDhBcEY5WWdnTVZwcGxsM0wwd1RRWXNR?oc=5"
+          },
+          {
+            "title": "イラン戦争下におけるインドの石油調達と石油製品輸出国としての役割 - 笹川平和財団",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCTkdwd3EwWmx3NXhhTEowNHBVdWxwemtLVXFfREVpYnVxdXRvYnNyUVJuYnl6WlF6ZUtiUVBTendwZkJORS03UHN2djNhaENGQ0hZSTZXTDdCMFliekllYw?oc=5"
+          },
+          {
+            "title": "「もっと厳密な計画が必要」 イラン戦争開戦前に米軍トップがホワイトハウスに伝えた懸念とは #エキスパートトピ - Yahoo!ニュース",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVWJja1hRaE4yWk5rMUxWZFFuWEF4eGJYWWRqV3hfb0hscFVBdVNQc0FTNWJqWjJ2azNsZTBMOFpYa2RHcnBkU2gtU3BzUXdCZmVKYVI4ZkRsREpFNllEbmR3dDUxQzNEbHU0cjc4Y2l5NG0yamxtWlJvLVFvWmFQaWhLZS03M2pi?oc=5"
+          },
+          {
+            "title": "アメリカは“弾切れ”に陥ったのか～台湾戦争リスクと日本の安全保障への影響は？【豊島晋作のテレ東ワールドポリティクス】 - テレ東BIZ",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1iR19EcENLV2ZnblJkWUZ3LURhTjZRMWdid3hqMVg2d3RsTEtDRFJwSVVJZUFQX0tHNUUzQVBHeHFJT2tPUjl2amN5M0NMV1JmRHlUUXViWEprLVhCNlQw?oc=5"
+          },
+          {
+            "title": "ガザからレバノン、そしてイラン戦争へ…「眠れないイスラエル」と、2度裏切られた湾岸諸国の誤算 - 文春オンライン",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBqbmotZ0w0d1l2NUd2Z2lDN0E0NXRTQ0pmTjdBc2k3ZDZqRUkwOGRKNTg3ZXJEd1RrUjlya051a0tKQUcwcGxSQW43VQ?oc=5"
+          },
+          {
+            "title": "【新着】なぜトランプはイランとの“ディール”に失敗したのか ベネズエラ急襲作戦・キューバ危機が示す「成功体験の罠」と「強い指導者」の心理（#伊藤隆太） - 新潮QUE",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBLR1BPSTlHSGdCY2dTU0NwTzdXYk54MFFjUHBmN2VGUXF3SFM3Z0luNHZERHhyN1RkQ1plYmRRRF9NYV9heC1kb1ZSMU94S2kz?oc=5"
+          },
+          {
+            "title": "原油急落、ブレント一時10%安－民主党勝利でイラン戦争早期終結期待 フォトギャラリー | TBS CROSS DIG with Bloomberg - TBS NEWS DIG",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9rUW03enpJV08zNzdFZGVYRmVJWHplb211ZjQ3WlZrSEQ4OHpaRzFPUkpXLXV0T3Q5dVhDSmVRVl85MEh0cjh3eEVMclJEV0JkS1RqNjBsNDM1UnJycWhrMC1tLVpqc3BoQlBoWWlUYWQwTVZ2bnBtc2NmelI?oc=5"
+          },
+          {
+            "title": "2026年の市場総括 AIブームとその崩壊、ビットコイン暴落、ドル復活 - CoinDesk",
+            "category": "geo",
+            "score": 0,
+            "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcWtnaDNvdGZsYnVlT3B2ekZtV3d5bjg4Q0ZQMjdCRkVsSFFKRktUVm05dVUwMkVaODJrQkJHbXR0LXdseWloSmE0Y09uR3Q3d2R6UzcxYUpuUFQyUTBUWHc3Tm9TMS1pblUzOHVfcW1JSTdPY1d6ZTNlMkFEYlhEam0yU0VvYkV5S0ptUUFJZ3lSV0Q0SFV5X0RzcG1Ga0VhU3pLUVB3TV9OWVgwRFE?oc=5"
+          }
+        ],
+        "modelVersion": "2.5.0",
+        "source": "GitHub Actions server-side model"
+      },
+      {
+        "id": "nikkei",
+        "name": "日経225",
+        "macroScore": 0.108,
+        "macroSignalsUsed": 15,
+        "macroDataAgeHours": 0.2,
+        "macroFresh": true,
+        "eventCoverage": 1,
+        "eventSignalsUsed": 2,
+        "eventFactors": [
+          {
+            "id": "fomc",
+            "label": "FOMC政策決定",
+            "contribution": -0.010626861569110446,
+            "status": "verified",
+            "date": "2026-12-09",
+            "score": -0.1518123081301492,
+            "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          },
+          {
+            "id": "nvidiaEarnings",
+            "label": "NVIDIA決算・会社見通し",
+            "contribution": 0.00921317267735626,
+            "status": "verified",
+            "date": "2026-11-17",
+            "score": 0.2047371706079169,
+            "sourceUrl": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/"
+          }
+        ],
+        "basePrice": 61489.3203125,
+        "baseDate": "2026-12-22",
+        "technical": {
+          "sma5": 60241.90078125,
+          "sma25": 59308.2659375,
+          "sma75": 62831.571927083336,
+          "sma200": 62653.69869140625,
+          "bbMiddle": 59514.8224609375,
+          "bbUpper": 62168.579848432186,
+          "bbLower": 56861.06507344282,
+          "bbPercentB": 0.872019284970611,
+          "bbWidth": 8.917971280974497,
+          "bbWidthPercentile": 0.23333333333333334,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.11
+        },
+        "fxInterventionRisk": {
+          "score": 0.95,
+          "label": "非常に高い"
+        },
+        "earningsRisk": {
+          "score": 0,
+          "pricedInScore": 0,
+          "label": "決算日程データ未取得",
+          "dataStatus": "unavailable",
+          "events": []
+        },
+        "probability": 60.6,
+        "direction": "上昇",
+        "probs": [
+          60.6
+        ],
+        "rangeLow": 59852.02216119095,
+        "rangeHigh": 63126.61846380905,
+        "actual": null,
+        "actualUp": null,
+        "actualDate": null,
+        "hit": null,
+        "quality": 0.8131200000000002,
+        "score": 0.7559871036610792,
+        "coverage": 1,
+        "newsCoverage": 0.7,
+        "missingFeeds": [
+          "rates",
+          "tech",
+          "japan"
+        ],
+        "positives": [
+          {
+            "name": "上昇要因 1",
+            "value": 0.24
+          },
+          {
+            "name": "上昇要因 2",
+            "value": 0.18
+          },
+          {
+            "name": "上昇要因 3",
+            "value": 0.0966
+          },
+          {
+            "name": "上昇要因 4",
+            "value": 0.084
+          },
+          {
+            "name": "上昇要因 5",
+            "value": 0.1428
+          },
+          {
+            "name": "上昇要因 6",
+            "value": 0.042
+          },
+          {
+            "name": "上昇要因 7",
+            "value": 0.042
+          },
+          {
+            "name": "上昇要因 8",
+            "value": 0.058800000000000005
+          },
+          {
+            "name": "上昇要因 9",
+            "value": 0.084
+          }
+        ],
+        "negatives": [
+          {
+            "name": "下落要因 1",
+            "value": -0.11399999999999999
+          },
+          {
+            "name": "下落要因 2",
+            "value": -0.08301449275362317
+          }
+        ],
+        "news": [
+          {
+            "title": "NVIDIAのジェンスン・フアンCEOがさらに2人の女性と性交渉を持ったと証言したとの報道 - GIGAZINE",
+            "category": "nvidia",
+            "score": 0,
+            "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9RRVpsRVlhZy1rcWl5NUdXVzZENmdFSXlwVlpRUnBmcmthVUNibi1GZXdrV1hXRmg3aGg4d25zZUVodkZBbkUtU21wUVVRVXE3dkRQRlV2UDhBcEY5WWdnTVZwcGxsM0wwd1RRWXNR?oc=5"
+          },
+          {
+            "title": "イラン戦争下におけるインドの石油調達と石油製品輸出国としての役割 - 笹川平和財団",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCTkdwd3EwWmx3NXhhTEowNHBVdWxwemtLVXFfREVpYnVxdXRvYnNyUVJuYnl6WlF6ZUtiUVBTendwZkJORS03UHN2djNhaENGQ0hZSTZXTDdCMFliekllYw?oc=5"
+          },
+          {
+            "title": "「もっと厳密な計画が必要」 イラン戦争開戦前に米軍トップがホワイトハウスに伝えた懸念とは #エキスパートトピ - Yahoo!ニュース",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVWJja1hRaE4yWk5rMUxWZFFuWEF4eGJYWWRqV3hfb0hscFVBdVNQc0FTNWJqWjJ2azNsZTBMOFpYa2RHcnBkU2gtU3BzUXdCZmVKYVI4ZkRsREpFNllEbmR3dDUxQzNEbHU0cjc4Y2l5NG0yamxtWlJvLVFvWmFQaWhLZS03M2pi?oc=5"
+          },
+          {
+            "title": "アメリカは“弾切れ”に陥ったのか～台湾戦争リスクと日本の安全保障への影響は？【豊島晋作のテレ東ワールドポリティクス】 - テレ東BIZ",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1iR19EcENLV2ZnblJkWUZ3LURhTjZRMWdid3hqMVg2d3RsTEtDRFJwSVVJZUFQX0tHNUUzQVBHeHFJT2tPUjl2amN5M0NMV1JmRHlUUXViWEprLVhCNlQw?oc=5"
+          },
+          {
+            "title": "ガザからレバノン、そしてイラン戦争へ…「眠れないイスラエル」と、2度裏切られた湾岸諸国の誤算 - 文春オンライン",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBqbmotZ0w0d1l2NUd2Z2lDN0E0NXRTQ0pmTjdBc2k3ZDZqRUkwOGRKNTg3ZXJEd1RrUjlya051a0tKQUcwcGxSQW43VQ?oc=5"
+          },
+          {
+            "title": "【新着】なぜトランプはイランとの“ディール”に失敗したのか ベネズエラ急襲作戦・キューバ危機が示す「成功体験の罠」と「強い指導者」の心理（#伊藤隆太） - 新潮QUE",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBLR1BPSTlHSGdCY2dTU0NwTzdXYk54MFFjUHBmN2VGUXF3SFM3Z0luNHZERHhyN1RkQ1plYmRRRF9NYV9heC1kb1ZSMU94S2kz?oc=5"
+          },
+          {
+            "title": "原油急落、ブレント一時10%安－民主党勝利でイラン戦争早期終結期待 フォトギャラリー | TBS CROSS DIG with Bloomberg - TBS NEWS DIG",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9rUW03enpJV08zNzdFZGVYRmVJWHplb211ZjQ3WlZrSEQ4OHpaRzFPUkpXLXV0T3Q5dVhDSmVRVl85MEh0cjh3eEVMclJEV0JkS1RqNjBsNDM1UnJycWhrMC1tLVpqc3BoQlBoWWlUYWQwTVZ2bnBtc2NmelI?oc=5"
+          },
+          {
+            "title": "2026年の市場総括 AIブームとその崩壊、ビットコイン暴落、ドル復活 - CoinDesk",
+            "category": "geo",
+            "score": 0,
+            "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcWtnaDNvdGZsYnVlT3B2ekZtV3d5bjg4Q0ZQMjdCRkVsSFFKRktUVm05dVUwMkVaODJrQkJHbXR0LXdseWloSmE0Y09uR3Q3d2R6UzcxYUpuUFQyUTBUWHc3Tm9TMS1pblUzOHVfcW1JSTdPY1d6ZTNlMkFEYlhEam0yU0VvYkV5S0ptUUFJZ3lSV0Q0SFV5X0RzcG1Ga0VhU3pLUVB3TV9OWVgwRFE?oc=5"
+          }
+        ],
+        "modelVersion": "2.5.0",
+        "source": "GitHub Actions server-side model"
+      },
+      {
+        "id": "topix",
+        "name": "TOPIX（1306連動ETF参考）",
+        "macroScore": 0.104,
+        "macroSignalsUsed": 15,
+        "macroDataAgeHours": 0.2,
+        "macroFresh": true,
+        "eventCoverage": 1,
+        "eventSignalsUsed": 2,
+        "eventFactors": [
+          {
+            "id": "fomc",
+            "label": "FOMC政策決定",
+            "contribution": -0.009108738487808951,
+            "status": "verified",
+            "date": "2026-12-09",
+            "score": -0.1518123081301492,
+            "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          },
+          {
+            "id": "nvidiaEarnings",
+            "label": "NVIDIA決算・会社見通し",
+            "contribution": 0.006142115118237507,
+            "status": "verified",
+            "date": "2026-11-17",
+            "score": 0.2047371706079169,
+            "sourceUrl": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/"
+          }
+        ],
+        "basePrice": 413.70001220703125,
+        "baseDate": "2026-12-22",
+        "technical": {
+          "sma5": 402.2,
+          "sma25": 403.9040002441406,
+          "sma75": 416.98133260091146,
+          "sma200": 408.8123991394043,
+          "bbMiddle": 404.5949996948242,
+          "bbUpper": 418.96197231209396,
+          "bbLower": 390.22802707755443,
+          "bbPercentB": 0.8168730377220322,
+          "bbWidth": 7.101903201031358,
+          "bbWidthPercentile": 0.5,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.029999999999999985
+        },
+        "fxInterventionRisk": {
+          "score": 0.95,
+          "label": "非常に高い"
+        },
+        "earningsRisk": {
+          "score": 0,
+          "pricedInScore": 0,
+          "label": "決算日程データ未取得",
+          "dataStatus": "unavailable",
+          "events": []
+        },
+        "probability": 57.6,
+        "direction": "上昇",
+        "probs": [
+          57.6
+        ],
+        "rangeLow": 404.6806969782953,
+        "rangeHigh": 422.71932743576724,
+        "actual": null,
+        "actualUp": null,
+        "actualDate": null,
+        "hit": null,
+        "quality": 0.8131200000000002,
+        "score": 0.5404125453592877,
+        "coverage": 1,
+        "newsCoverage": 0.7,
+        "missingFeeds": [
+          "rates",
+          "tech",
+          "japan"
+        ],
+        "positives": [
+          {
+            "name": "上昇要因 1",
+            "value": 0.24
+          },
+          {
+            "name": "上昇要因 2",
+            "value": 0.07352418616090624
+          },
+          {
+            "name": "上昇要因 3",
+            "value": 0.058800000000000005
+          },
+          {
+            "name": "上昇要因 4",
+            "value": 0.042
+          },
+          {
+            "name": "上昇要因 5",
+            "value": 0.0672
+          },
+          {
+            "name": "上昇要因 6",
+            "value": 0.042
+          },
+          {
+            "name": "上昇要因 7",
+            "value": 0.0546
+          },
+          {
+            "name": "上昇要因 8",
+            "value": 0.1344
+          }
+        ],
+        "negatives": [
+          {
+            "name": "下落要因 1",
+            "value": -0.076
+          },
+          {
+            "name": "下落要因 2",
+            "value": -0.08764179104477612
+          }
+        ],
+        "news": [
+          {
+            "title": "NVIDIAのジェンスン・フアンCEOがさらに2人の女性と性交渉を持ったと証言したとの報道 - GIGAZINE",
+            "category": "nvidia",
+            "score": 0,
+            "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9RRVpsRVlhZy1rcWl5NUdXVzZENmdFSXlwVlpRUnBmcmthVUNibi1GZXdrV1hXRmg3aGg4d25zZUVodkZBbkUtU21wUVVRVXE3dkRQRlV2UDhBcEY5WWdnTVZwcGxsM0wwd1RRWXNR?oc=5"
+          },
+          {
+            "title": "イラン戦争下におけるインドの石油調達と石油製品輸出国としての役割 - 笹川平和財団",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCTkdwd3EwWmx3NXhhTEowNHBVdWxwemtLVXFfREVpYnVxdXRvYnNyUVJuYnl6WlF6ZUtiUVBTendwZkJORS03UHN2djNhaENGQ0hZSTZXTDdCMFliekllYw?oc=5"
+          },
+          {
+            "title": "「もっと厳密な計画が必要」 イラン戦争開戦前に米軍トップがホワイトハウスに伝えた懸念とは #エキスパートトピ - Yahoo!ニュース",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVWJja1hRaE4yWk5rMUxWZFFuWEF4eGJYWWRqV3hfb0hscFVBdVNQc0FTNWJqWjJ2azNsZTBMOFpYa2RHcnBkU2gtU3BzUXdCZmVKYVI4ZkRsREpFNllEbmR3dDUxQzNEbHU0cjc4Y2l5NG0yamxtWlJvLVFvWmFQaWhLZS03M2pi?oc=5"
+          },
+          {
+            "title": "アメリカは“弾切れ”に陥ったのか～台湾戦争リスクと日本の安全保障への影響は？【豊島晋作のテレ東ワールドポリティクス】 - テレ東BIZ",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1iR19EcENLV2ZnblJkWUZ3LURhTjZRMWdid3hqMVg2d3RsTEtDRFJwSVVJZUFQX0tHNUUzQVBHeHFJT2tPUjl2amN5M0NMV1JmRHlUUXViWEprLVhCNlQw?oc=5"
+          },
+          {
+            "title": "ガザからレバノン、そしてイラン戦争へ…「眠れないイスラエル」と、2度裏切られた湾岸諸国の誤算 - 文春オンライン",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBqbmotZ0w0d1l2NUd2Z2lDN0E0NXRTQ0pmTjdBc2k3ZDZqRUkwOGRKNTg3ZXJEd1RrUjlya051a0tKQUcwcGxSQW43VQ?oc=5"
+          },
+          {
+            "title": "【新着】なぜトランプはイランとの“ディール”に失敗したのか ベネズエラ急襲作戦・キューバ危機が示す「成功体験の罠」と「強い指導者」の心理（#伊藤隆太） - 新潮QUE",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBLR1BPSTlHSGdCY2dTU0NwTzdXYk54MFFjUHBmN2VGUXF3SFM3Z0luNHZERHhyN1RkQ1plYmRRRF9NYV9heC1kb1ZSMU94S2kz?oc=5"
+          },
+          {
+            "title": "原油急落、ブレント一時10%安－民主党勝利でイラン戦争早期終結期待 フォトギャラリー | TBS CROSS DIG with Bloomberg - TBS NEWS DIG",
+            "category": "geo",
+            "score": -0.35,
+            "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9rUW03enpJV08zNzdFZGVYRmVJWHplb211ZjQ3WlZrSEQ4OHpaRzFPUkpXLXV0T3Q5dVhDSmVRVl85MEh0cjh3eEVMclJEV0JkS1RqNjBsNDM1UnJycWhrMC1tLVpqc3BoQlBoWWlUYWQwTVZ2bnBtc2NmelI?oc=5"
+          },
+          {
+            "title": "2026年の市場総括 AIブームとその崩壊、ビットコイン暴落、ドル復活 - CoinDesk",
+            "category": "geo",
+            "score": 0,
+            "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcWtnaDNvdGZsYnVlT3B2ekZtV3d5bjg4Q0ZQMjdCRkVsSFFKRktUVm05dVUwMkVaODJrQkJHbXR0LXdseWloSmE0Y09uR3Q3d2R6UzcxYUpuUFQyUTBUWHc3Tm9TMS1pblUzOHVfcW1JSTdPY1d6ZTNlMkFEYlhEam0yU0VvYkV5S0ptUUFJZ3lSV0Q0SFV5X0RzcG1Ga0VhU3pLUVB3TV9OWVgwRFE?oc=5"
+          }
+        ],
+        "modelVersion": "2.5.0",
+        "source": "GitHub Actions server-side model"
+      }
+    ],
+    "newsCount": 26,
+    "xCount": 30,
+    "xAttention": {
+      "posts": 229,
+      "authors": 54,
+      "engagement": 0,
+      "crediblePosts": 1,
+      "coordinationFlags": 19
+    },
+    "marketContext": {
+      "us": {
+        "price": 7349.16015625,
+        "day": 0.6550871911447986,
+        "week": 5.219785213241779,
+        "avg60": 7480.925667317709,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 7142.92607421875,
+          "sma25": 7219.53517578125,
+          "sma75": 7518.151868489584,
+          "sma200": 7382.46021484375,
+          "bbMiddle": 7216.070483398437,
+          "bbUpper": 7510.535691734353,
+          "bbLower": 6921.605275062521,
+          "bbPercentB": 0.725985395021164,
+          "bbWidth": 8.161372841725251,
+          "bbWidthPercentile": 0.7,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.17000000000000004
+        }
+      },
+      "nasdaq": {
+        "price": 25017.283203125,
+        "day": 0.5187342635984082,
+        "week": 7.330007843084685,
+        "avg60": 25346.131184895832,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 24176.114453125,
+          "sma25": 24050.34296875,
+          "sma75": 25583.494921875,
+          "sma200": 25285.518701171874,
+          "bbMiddle": 24074.68115234375,
+          "bbUpper": 25202.62438146219,
+          "bbLower": 22946.73792322531,
+          "bbPercentB": 0.9178410874091399,
+          "bbWidth": 9.370368994553678,
+          "bbWidthPercentile": 0.45,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.11
+        }
+      },
+      "semi": {
+        "price": 147.52000427246094,
+        "day": -0.8202239986868864,
+        "week": 14.038345374479055,
+        "avg60": 155.83866653442382,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 142.05599975585938,
+          "sma25": 137.04360168457032,
+          "sma75": 160.27906677246094,
+          "sma200": 162.95495018005371,
+          "bbMiddle": 137.01050148010253,
+          "bbUpper": 151.2964093302113,
+          "bbLower": 122.72459362999375,
+          "bbPercentB": 0.8678276138494897,
+          "bbWidth": 20.853741422417116,
+          "bbWidthPercentile": 0.2833333333333333,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.05
+        }
+      },
+      "nvda": {
+        "price": 141.44000244140625,
+        "day": 0.15578616258422606,
+        "week": 14.415142613574261,
+        "avg60": 182.39516830444336,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 132.58600158691405,
+          "sma25": 141.51240173339843,
+          "sma75": 190.26893452962238,
+          "sma200": 198.7479503631592,
+          "bbMiddle": 140.1870018005371,
+          "bbUpper": 166.01500903439862,
+          "bbLower": 114.35899456667559,
+          "bbPercentB": 0.5242566263344238,
+          "bbWidth": 36.84793440494646,
+          "bbWidthPercentile": 0.7166666666666667,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.69
+        }
+      },
+      "kospi": {
+        "price": 5190.3798828125,
+        "day": -1.8894809008459523,
+        "week": 3.5995689125020602,
+        "avg60": 5556.976668294271,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 5164.9099609375,
+          "sma25": 5116.9263671875,
+          "sma75": 5818.3528125,
+          "sma200": 6482.773671875,
+          "bbMiddle": 5156.664965820312,
+          "bbUpper": 5558.870424997856,
+          "bbLower": 4754.459506642768,
+          "bbPercentB": 0.5419125551666183,
+          "bbWidth": 15.599441183147022,
+          "bbWidthPercentile": 0.18333333333333332,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.05
+        }
+      },
+      "shanghai": {
+        "price": 3611.890869140625,
+        "day": -0.34131419437408717,
+        "week": -0.43205566752287927,
+        "avg60": 3673.0568318684896,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 3618.81455078125,
+          "sma25": 3605.435654296875,
+          "sma75": 3722.703401692708,
+          "sma200": 3903.2542126464846,
+          "bbMiddle": 3617.4666259765627,
+          "bbUpper": 3719.3391503150374,
+          "bbLower": 3515.594101638088,
+          "bbPercentB": 0.4726336572488768,
+          "bbWidth": 5.632257868362418,
+          "bbWidthPercentile": 0.38333333333333336,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.12000000000000001
+        }
+      },
+      "csi300": {
+        "price": 29.149999618530273,
+        "day": -0.5458882645085872,
+        "week": -2.2468144974871818,
+        "avg60": 30.776666673024497,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 29.653999710083006,
+          "sma25": 29.995599975585936,
+          "sma75": 31.35506665547689,
+          "sma200": 33.4437499332428,
+          "bbMiddle": 30.08100004196167,
+          "bbUpper": 31.051523817945924,
+          "bbLower": 29.110476265977415,
+          "bbPercentB": 0.020361867236470512,
+          "bbWidth": 6.452736110039006,
+          "bbWidthPercentile": 0.4166666666666667,
+          "squeeze": false,
+          "bbState": "下限寄り",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.8300000000000001
+        }
+      },
+      "hangseng": {
+        "price": 22306.740234375,
+        "day": 0.4138657556749248,
+        "week": 0.8152306320162506,
+        "avg60": 23281.781575520832,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 22071.532421875,
+          "sma25": 22401.2075,
+          "sma75": 23607.489921875,
+          "sma200": 24641.937841796876,
+          "bbMiddle": 22343.98134765625,
+          "bbUpper": 22904.24107474612,
+          "bbLower": 21783.721620566375,
+          "bbPercentB": 0.46676442060659257,
+          "bbWidth": 5.014860318513836,
+          "bbWidthPercentile": 0.08333333333333333,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.76
+        }
+      },
+      "fx": {
+        "price": 161.70700073242188,
+        "day": 0.00989941944482542,
+        "week": -0.03399604234752829,
+        "avg60": 159.1219497680664,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 161.76619873046874,
+          "sma25": 160.4859191894531,
+          "sma75": 158.50462646484374,
+          "sma200": 159.28523529052734,
+          "bbMiddle": 160.7807991027832,
+          "bbUpper": 162.64004546786563,
+          "bbLower": 158.92155273770075,
+          "bbPercentB": 0.7490798548899178,
+          "bbWidth": 2.312771643700901,
+          "bbWidthPercentile": 0.75,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＞75日線",
+          "score": 0.6700000000000002
+        }
+      },
+      "dxy": {
+        "price": 106.26300048828125,
+        "day": 0.09702036795298241,
+        "week": 0.513620186632946,
+        "avg60": 103.2797171274821,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 106.27660217285157,
+          "sma25": 104.9197201538086,
+          "sma75": 102.64070688883463,
+          "sma200": 100.77401531219482,
+          "bbMiddle": 105.18065032958984,
+          "bbUpper": 106.89677454515346,
+          "bbLower": 103.46452611402621,
+          "bbPercentB": 0.8153472659133643,
+          "bbWidth": 3.2631937722119932,
+          "bbWidthPercentile": 0.6833333333333333,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＞75日線",
+          "score": 0.8300000000000001
+        }
+      },
+      "rates": {
+        "price": 5.009999752044678,
+        "day": 0.6226081526798266,
+        "week": 3.1076258417269687,
+        "avg60": 5.043483344713847,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 4.938800048828125,
+          "sma25": 4.972840023040772,
+          "sma75": 5.0300533358256025,
+          "sma200": 4.689634988307953,
+          "bbMiddle": 4.953350019454956,
+          "bbUpper": 5.0957835672249905,
+          "bbLower": 4.810916471684922,
+          "bbPercentB": 0.6988637279511748,
+          "bbWidth": 5.750998706354573,
+          "bbWidthPercentile": 0.06666666666666667,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.029999999999999985
+        }
+      },
+      "oil": {
+        "price": 81.47000122070312,
+        "day": -0.5735919046856441,
+        "week": 7.084646766462521,
+        "avg60": 89.14733352661133,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 80.9020004272461,
+          "sma25": 82.07440063476562,
+          "sma75": 90.85946706136068,
+          "sma200": 89.57380016326904,
+          "bbMiddle": 81.76150054931641,
+          "bbUpper": 87.186515717158,
+          "bbLower": 76.33648538147482,
+          "bbPercentB": 0.4731337775476432,
+          "bbWidth": 13.270341496654323,
+          "bbWidthPercentile": 0.18333333333333332,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "brent": {
+        "price": 88.38999938964844,
+        "day": -2.4500620304040766,
+        "week": 6.276303156938412,
+        "avg60": 98.6494997660319,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 88.97200012207031,
+          "sma25": 90.75640014648438,
+          "sma75": 99.70879974365235,
+          "sma200": 96.26634986877441,
+          "bbMiddle": 90.49500007629395,
+          "bbUpper": 97.73674410376871,
+          "bbLower": 83.25325604881918,
+          "bbPercentB": 0.35466203454173073,
+          "bbWidth": 16.004738430563993,
+          "bbWidthPercentile": 0.55,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "risk": {
+        "price": 17,
+        "day": -2.2426647690430013,
+        "week": -30.92239098584424,
+        "avg60": 20.40149997075399,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 20.7879997253418,
+          "sma25": 23.592399826049803,
+          "sma75": 19.507733306884766,
+          "sma200": 18.800700011253358,
+          "bbMiddle": 22.44199981689453,
+          "bbUpper": 28.880989653784248,
+          "bbLower": 16.003009980004812,
+          "bbPercentB": 0.07741820108826052,
+          "bbWidth": 57.383387304391576,
+          "bbWidthPercentile": 0.48333333333333334,
+          "squeeze": false,
+          "bbState": "下限寄り",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＞75日線",
+          "score": -0.43000000000000005
+        }
+      },
+      "japan": {
+        "price": 413.70001220703125,
+        "day": 2.3250122923268446,
+        "week": 3.0642796456342047,
+        "avg60": 414.7816655476888,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 402.2,
+          "sma25": 403.9040002441406,
+          "sma75": 416.98133260091146,
+          "sma200": 408.8123991394043,
+          "bbMiddle": 404.5949996948242,
+          "bbUpper": 418.96197231209396,
+          "bbLower": 390.22802707755443,
+          "bbPercentB": 0.8168730377220322,
+          "bbWidth": 7.101903201031358,
+          "bbWidthPercentile": 0.5,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.029999999999999985
+        }
+      },
+      "gold": {
+        "price": 3638.699951171875,
+        "day": 0.07701116376499506,
+        "week": -2.659108742077232,
+        "avg60": 3922.0449951171877,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 3665.17998046875,
+          "sma25": 3693.987998046875,
+          "sma75": 4010.6893229166667,
+          "sma200": 4296.601993408203,
+          "bbMiddle": 3694.5650146484377,
+          "bbUpper": 3845.3767331847394,
+          "bbLower": 3543.753296112136,
+          "bbPercentB": 0.31478540255770815,
+          "bbWidth": 8.163976973654767,
+          "bbWidthPercentile": 0.3333333333333333,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.76
+        }
+      },
+      "copper": {
+        "price": 5.494999885559082,
+        "day": 1.4586410228755842,
+        "week": 4.796407775369005,
+        "avg60": 6.056066664059957,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 5.385599899291992,
+          "sma25": 5.485920009613037,
+          "sma75": 6.163713334401448,
+          "sma200": 6.182515003681183,
+          "bbMiddle": 5.439175009727478,
+          "bbUpper": 5.6691089683539255,
+          "bbLower": 5.2092410511010305,
+          "bbPercentB": 0.6213932821517189,
+          "bbWidth": 8.45473654424545,
+          "bbWidthPercentile": 0.55,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.33000000000000007
+        }
+      },
+      "hyg": {
+        "price": 76.16000366210938,
+        "day": 0.15781528818672452,
+        "week": 0.07885044571807054,
+        "avg60": 76.821000289917,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 76.12200164794922,
+          "sma25": 76.33240020751953,
+          "sma75": 77.16693359375,
+          "sma200": 78.78770023345947,
+          "bbMiddle": 76.27200012207031,
+          "bbUpper": 76.65113545104776,
+          "bbLower": 75.89286479309285,
+          "bbPercentB": 0.3523001532684989,
+          "bbWidth": 0.9941664788406329,
+          "bbWidthPercentile": 0.06666666666666667,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.76
+        }
+      },
+      "lqd": {
+        "price": 102.97000122070312,
+        "day": -0.22286408366311017,
+        "week": -0.9903834416316148,
+        "avg60": 103.34600041707357,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 103.46799926757812,
+          "sma25": 103.4556005859375,
+          "sma75": 103.5870669555664,
+          "sma200": 106.40375015258789,
+          "bbMiddle": 103.54650039672852,
+          "bbUpper": 104.4113537371448,
+          "bbLower": 102.68164705631224,
+          "bbPercentB": 0.16670697268284212,
+          "bbWidth": 1.6704636798011943,
+          "bbWidthPercentile": 0.06666666666666667,
+          "squeeze": true,
+          "bbState": "下限寄り",
+          "trend": "下降トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.55
+        }
+      },
+      "fang": {
+        "price": 17858.365234375,
+        "day": 1.4292527012445655,
+        "week": 9.523166974837771,
+        "avg60": 17705.896842447917,
+        "dateISO": "2026-12-21",
+        "technical": {
+          "sma5": 17115.0669921875,
+          "sma25": 16635.2478125,
+          "sma75": 17935.373489583333,
+          "sma200": 17227.952133789062,
+          "bbMiddle": 16693.103271484375,
+          "bbUpper": 17651.070510348858,
+          "bbLower": 15735.136032619894,
+          "bbPercentB": 1.108195100842831,
+          "bbWidth": 11.477401454778137,
+          "bbWidthPercentile": 0.5,
+          "squeeze": false,
+          "bbState": "+2σ上抜け",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.29000000000000004
+        }
+      },
+      "nikkei": {
+        "price": 61489.3203125,
+        "day": 0.0822910363679652,
+        "week": 5.655000939005461,
+        "avg60": 62348.799479166664,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 60241.90078125,
+          "sma25": 59308.2659375,
+          "sma75": 62831.571927083336,
+          "sma200": 62653.69869140625,
+          "bbMiddle": 59514.8224609375,
+          "bbUpper": 62168.579848432186,
+          "bbLower": 56861.06507344282,
+          "bbPercentB": 0.872019284970611,
+          "bbWidth": 8.917971280974497,
+          "bbWidthPercentile": 0.23333333333333334,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.11
+        }
+      },
+      "topix": {
+        "price": 413.70001220703125,
+        "day": 2.3250122923268446,
+        "week": 3.0642796456342047,
+        "avg60": 414.7816655476888,
+        "dateISO": "2026-12-22",
+        "technical": {
+          "sma5": 402.2,
+          "sma25": 403.9040002441406,
+          "sma75": 416.98133260091146,
+          "sma200": 408.8123991394043,
+          "bbMiddle": 404.5949996948242,
+          "bbUpper": 418.96197231209396,
+          "bbLower": 390.22802707755443,
+          "bbPercentB": 0.8168730377220322,
+          "bbWidth": 7.101903201031358,
+          "bbWidthPercentile": 0.5,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.029999999999999985
+        }
+      }
+    },
+    "newsContext": [
+      {
+        "title": "NVIDIAのジェンスン・フアンCEOがさらに2人の女性と性交渉を持ったと証言したとの報道 - GIGAZINE",
+        "category": "nvidia",
+        "score": 0,
+        "date": "Wed, 16 Dec 2026 04:14:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9RRVpsRVlhZy1rcWl5NUdXVzZENmdFSXlwVlpRUnBmcmthVUNibi1GZXdrV1hXRmg3aGg4d25zZUVodkZBbkUtU21wUVVRVXE3dkRQRlV2UDhBcEY5WWdnTVZwcGxsM0wwd1RRWXNR?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "イラン戦争下におけるインドの石油調達と石油製品輸出国としての役割 - 笹川平和財団",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Tue, 15 Dec 2026 04:39:12 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCTkdwd3EwWmx3NXhhTEowNHBVdWxwemtLVXFfREVpYnVxdXRvYnNyUVJuYnl6WlF6ZUtiUVBTendwZkJORS03UHN2djNhaENGQ0hZSTZXTDdCMFliekllYw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "「もっと厳密な計画が必要」 イラン戦争開戦前に米軍トップがホワイトハウスに伝えた懸念とは #エキスパートトピ - Yahoo!ニュース",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Tue, 15 Dec 2026 21:31:01 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVWJja1hRaE4yWk5rMUxWZFFuWEF4eGJYWWRqV3hfb0hscFVBdVNQc0FTNWJqWjJ2azNsZTBMOFpYa2RHcnBkU2gtU3BzUXdCZmVKYVI4ZkRsREpFNllEbmR3dDUxQzNEbHU0cjc4Y2l5NG0yamxtWlJvLVFvWmFQaWhLZS03M2pi?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "アメリカは“弾切れ”に陥ったのか～台湾戦争リスクと日本の安全保障への影響は？【豊島晋作のテレ東ワールドポリティクス】 - テレ東BIZ",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Sun, 20 Dec 2026 14:53:37 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1iR19EcENLV2ZnblJkWUZ3LURhTjZRMWdid3hqMVg2d3RsTEtDRFJwSVVJZUFQX0tHNUUzQVBHeHFJT2tPUjl2amN5M0NMV1JmRHlUUXViWEprLVhCNlQw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ガザからレバノン、そしてイラン戦争へ…「眠れないイスラエル」と、2度裏切られた湾岸諸国の誤算 - 文春オンライン",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Mon, 21 Dec 2026 11:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBqbmotZ0w0d1l2NUd2Z2lDN0E0NXRTQ0pmTjdBc2k3ZDZqRUkwOGRKNTg3ZXJEd1RrUjlya051a0tKQUcwcGxSQW43VQ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "【新着】なぜトランプはイランとの“ディール”に失敗したのか ベネズエラ急襲作戦・キューバ危機が示す「成功体験の罠」と「強い指導者」の心理（#伊藤隆太） - 新潮QUE",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Sun, 20 Dec 2026 21:09:20 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBLR1BPSTlHSGdCY2dTU0NwTzdXYk54MFFjUHBmN2VGUXF3SFM3Z0luNHZERHhyN1RkQ1plYmRRRF9NYV9heC1kb1ZSMU94S2kz?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "原油急落、ブレント一時10%安－民主党勝利でイラン戦争早期終結期待 フォトギャラリー | TBS CROSS DIG with Bloomberg - TBS NEWS DIG",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Fri, 18 Dec 2026 02:23:40 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9rUW03enpJV08zNzdFZGVYRmVJWHplb211ZjQ3WlZrSEQ4OHpaRzFPUkpXLXV0T3Q5dVhDSmVRVl85MEh0cjh3eEVMclJEV0JkS1RqNjBsNDM1UnJycWhrMC1tLVpqc3BoQlBoWWlUYWQwTVZ2bnBtc2NmelI?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "2026年の市場総括 AIブームとその崩壊、ビットコイン暴落、ドル復活 - CoinDesk",
+        "category": "geo",
+        "score": 0,
+        "date": "Wed, 16 Dec 2026 16:01:47 GMT",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcWtnaDNvdGZsYnVlT3B2ekZtV3d5bjg4Q0ZQMjdCRkVsSFFKRktUVm05dVUwMkVaODJrQkJHbXR0LXdseWloSmE0Y09uR3Q3d2R6UzcxYUpuUFQyUTBUWHc3Tm9TMS1pblUzOHVfcW1JSTdPY1d6ZTNlMkFEYlhEam0yU0VvYkV5S0ptUUFJZ3lSV0Q0SFV5X0RzcG1Ga0VhU3pLUVB3TV9OWVgwRFE?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Looking Back at 2026: Top Monthly News in Global Manufacturing｜ZERO ─ 科学と事業のあいだ で - note",
+        "category": "geo",
+        "score": 0,
+        "date": "Sat, 19 Dec 2026 21:19:16 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51MTZ6UDNod3AyOEZUYVRUd0ZfTGRMSTR1bGg1M1NBQ3kySkY5dWMyVlVaTUtySU9kSUxKNVJWeElGTVVFMlNFVVRvdXVUOVQ5ZzZJMjF3ZkFManc?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ホルムズ海峡の原油輸送回復で国際原油価格が4カ月ぶり安値…来年の供給過剰懸念が拡大 - BigGo ファイナンス",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Wed, 16 Dec 2026 01:06:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBxcVhxaElmVEhzT3p5eXF1MXAxQjVhUmNmcVFqX0FTckZYNk5KMmEwaU1ZR0dOdUxENEctWlk2cmZkSngtMGpRZFA0QjBzNmYybXd1Q19xeTd5SGVkY3ZVVl9NYTFKeFUzcVdyYWRENVFRM3F2?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "イランが攻撃拡大、LNGタンカーからヤギ輸送船まで - WSJ",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Thu, 17 Dec 2026 04:50:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQjI3a1EzTXQwRmhYOVFQb2dvSTRDWkVoT3I4b25KQ0xZempWaldRUENoRWJqa1hKTUxsdjNOb0MxcVYyLXRMSXpGaUNfTDNoWjZXdHBHQVd2SlZZZWVpclVCdC1GVGU3Y2todFNSSjloWUpnUXpWeFpneGJmSFhOVzdueHB1azg3RmMwMmpCX3JaM2drSE5hNlVFQ0F5YkhNQUZXQlZuVXN2cmR3Nnc?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ホルムズ海峡攻撃で2隻の船舶に火災、ブレントは90ドル近辺で推移 - FinanceFeeds",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Thu, 17 Dec 2026 14:36:40 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1VSTEyNUV4UngwM0U4MlBuU3RlYWxOdEd4MzkxaG9uZFFiN1ZlUzd4OGNoS2xHWllMLTgyS1pVZ1ZmUU9vMWs1R2JRRGpvN0ExV2J6ZU5TeU03RVVzbTRUTlpQZDJlcVFuZ0ZCVkN2NnZkWkxRUWZMYmptMGg?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "27年は供給回復か、再び地政学リスクか エネルギー価格、なお中東次第 26年はホルムズ危機で乱高下 #エキスパートトピ - Yahoo!ニュース",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Sat, 19 Dec 2026 03:05:22 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOalpWeWNXeFBpQkZ6REJ5Z1ZaZ3VrV0NfTjQ5S240WG9QVkE2ZERvTm9jam1DeEt2RW1rNmxtUFpQckV2dnZ6NkQ2R243Y2tyVU9zcGVMd1gzU1VTVjRTOVl3RGp3R0tYeTFyZ1ZqeDV2ZHM5d1drY3RhLWxfb0J3V2pLdUFLaDU2?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ホルムズ海峡はまだ封鎖状態なのに、なぜ原油価格が20%も急落したのか…専門家が指摘する3つの理由 - Gizmodo",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Thu, 17 Dec 2026 05:35:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxON1ZBSjdfV2YxWURYalVjVkxHWVNXZ1NsSjVQRkhFQ3pETkFqSzU1TU1zMWhxMy1TVUdCNURxdkpqM0k5cDlMY3dwRHpyOS1oN0FVdEVyOXpOS205UkJwTkR4TElaR2tLQnlOdGlBZ28wUjB3blRhXzB6eXZXZ2ZiV1loVnNDVWRXT3NlT1dvTlVsNU9DQ3JJ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "サウジ、ホルムズ迂回の東西原油パイプライン攻撃受け操業停止 - BigGo ファイナンス",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Thu, 17 Dec 2026 18:07:20 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9uTzRlY1dsaFVCR0htdTFVREszQnhSODl1bEtXSE92YmE1NmszaWY4SEt6VFVjOXNRc0pYd2Rja1M1NFVSQ2p0d3FLZGlDR3RWc3hjbGtMek0tZUxQYzNnOW41VkRMWldzNVJNaURfcVNDbXJt?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "サウジ主導の連合軍、ジッダのLPG企業に無人機攻撃と発表 フーシ派も攻撃認める - NOVAIST",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Mon, 21 Dec 2026 06:44:23 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1IaXJpS2FneTVCNHUwNzFPM2tHNGRZaHA0dFFxYThUM3FFOEJNRnpyRnBMVHJnV2l5M3BPWl9oUWRzTjVTdUpoU1Y5Q3FMNHg3UFdsR3FiSlpXUjdXZjFsbWJzbEtJdw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Trump calls Israel's Eisenkot 'a great warrior,' expects him in the US next week - Reuters",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Tue, 15 Dec 2026 20:28:23 GMT",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB5RGs1VzFQbV9yN3Q4NjIzM3FoTEVsbjJUM0h5QXdwVUI0SHFmSjJKdWV5Tkw5dDVVRUhZUUFienVQWmxQVWRaWWlJOWR2S3dXRG9qLW1GSXg1X096Z3FlcXJ1YTBVV0xmVVhv?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Iran strongly condemns U.S. attacks says FM in Istanbul - Reuters",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Sun, 20 Dec 2026 23:49:43 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBOcHFQdWlBcEZVUGJ4aUZDRFV6QmxkLUh3ZDFMT093S0NhNWNPWmlzS25kOWx4OFFBUUY3MFE3THBuZGNKdHdPRkU1TW5CSjdsOGdlb2lHb1Flc0VjZndHQU1oamExSkZhdXhDNUVySVJkQlNzWWNkT182SmN3Zw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Peacekeepers will exit Lebanon. Security Council is making it gradual. - Reuters",
+        "category": "geo",
+        "score": 0,
+        "date": "Sun, 20 Dec 2026 00:51:17 GMT",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBvUXdRVVpFTDYzTUlSUEhMektsTWFwOUEwUS1HYzY5TTBWMzJmY0ZPTlZLR2w2OFNvMjNWbVJGNldMR0IzQTRHRWVBTEFkdmdxdUMyWi1LY3VjYjBVYUJVcmdtd0tjZjNuZnpn?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "The Gangs of Gaza: Palestinian militias working for Israel - Reuters",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Fri, 18 Dec 2026 14:15:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9oZ0ZZYUVfLTZZU18wNEpEdGVLSGs4djRmbFlITWRMbWhoZnQzcU5ORVVPS1hldlhrMmtSd2M4c1hnT1VBTFJDMndoU2JmUTJvdXc5ZUVmN255ZFEyem5EYUJJQ1NDR1A2RER6OUp3Z1ZiWHduUEdVYllDOFhYdw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Breakingviews - COMMENTARY: コラム：27年の原油価格、新たな天井到達後に急落も - Reuters",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Wed, 16 Dec 2026 05:22:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNQ2ZHSE1aQTdmZWxIQTQ5a2kyaEdkNzg4OU1hMVZFVWdjU1hId1lYZFQwZHc2YTBrblVWNDRLQlk1QU9jc1ZfN18zVVhaN2tkdjhWbnRGNHhoQzQxd0xVSlpGbFhWWkxTWVN3cVBmdGYzVmE3RnEtQ2RpZ0JVak4zV3pwdHVnY0RRS1RLTTR0S3Y?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ブレント原油96ドル超、ラス・タヌラとホルムズリスク - FinanceFeeds",
+        "category": "oil",
+        "score": 0,
+        "date": "Thu, 17 Dec 2026 14:36:40 GMT",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaHJnRmEyNmJUUEZaS2lhbjFzUGhFdHFRVGFHWTNLVEVnUWM3QVp0Skk0Nm9oQjF2aENhSUNPTEdjLWZIckZxSkowRmR3cVFZN0lDMWpfbkxwZDFFUXllQ1NscmlyLUlZcWhhQjNwMkpOaFh5b0c3UnJjUHgtVThFaHcwSm1UMmduREliTldWcFRROWN3RWt4NWtUUkUxZHctVzkyYWhhZmY5ZE1w?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "国際原油価格2%急落、4カ月ぶりの安値を記録 - IDNFinancials",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Wed, 16 Dec 2026 01:05:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNODgxU0VnNkJLTTN3QmdPVHRHeVpmOUZkbDVmZklCa3UwODZ1YU55VmZWMFVTbmYyZ0ZfVmVuZHRBNTRneWJlbHZ2X242a1FkTWtwU3FPdU9RUDVVQzgzcjZDRmIzclI1OVFSa3RMX1FQaVpFVnRsaTkwTUFLVTFFMklBbURDdGFfLUNsN2ZhdHc?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "原油価格5%下落、4カ月ぶり安値でイランリスクプレミアム薄れる - FinanceFeeds",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Thu, 17 Dec 2026 14:36:40 GMT",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE42cjBNa01GZ2E0WE4xRkNtTFVkUkNTNnZzcEV0SXRwODJkUzdLUG95Y0FmVlJFVmxPazQ0blQ1QXpFMmFucTZNdGo5czNQanhHOERmcUVrSjROZzRvQ2tEbWlEczFEMzdzdVlCQnpmWEdQRmdYd3FpUg?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "原油価格本日: ブレント84.77ドル、8月以来の最低決済 - FinanceFeeds",
+        "category": "oil",
+        "score": 0,
+        "date": "Tue, 15 Dec 2026 08:01:12 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPOXNPNDRXYkluMnJkVlpHVHhrei1ycHlUR0RaMm1PSndYajY4OXZfX3BCNUtNdmgyLWpWbGxiYUU1VHFWMmlFemxRbkRxUld2VVZ5TUlBeXNWaFJTSGFhQWd2R3VNeG9DVXgwQjNaV0R6aDZ0S3BnMi1ra0ZSd0VETkxoNWpka2gyWGpVdldZYTBJWTV4RGVFSFlNSkpybnlYUWwwU2JtaFBRMm4wQnBoY1VqWlg5U3RUdlQwNENZNUg?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "原油価格 今日: ブレント88.83ドル フジャイラとバスラ近辺タンカー攻撃後 - FinanceFeeds",
+        "category": "oil",
+        "score": 0,
+        "date": "Tue, 15 Dec 2026 08:01:12 GMT",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNR3I2V2o2dmZnMjFVNFFnWjk1MkRPZUdkTy12NmJESzdXb1RJUHo5YTFMYW5PdlhmcGZiMWZpMWo1cEN5Y0JZbWpDQ24yT3ZYb0h3Q3hWeDk1UTJ6QVphZmlRcVA3UGZKR24wd1BTbnItWEtQYW9WQm83QXl0N2pVS09VVQ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "イランが攻撃拡大、LNGタンカーからヤギ輸送船まで ホルムズ海峡の緊張激化でも米国が後押しする石油供給は止まっていない https://t.co/V6Ffwd40KE - X",
+        "category": "geo",
+        "score": -0.85,
+        "date": "Sun, 20 Dec 2026 02:30:05 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5tcW15Zzl6LTlaTjg1dVlPclNJZXpUb2ZPbzlVRUtGbzduZW1nNjZRcm1RamFXZVcyd3dMMVpKSDVjU1ZjdFN0b1FWZ29NTDRfYjF2WmpsVG5hQXlYNGc?oc=5",
+        "source": "X",
+        "trustScore": 0.6
       }
     ]
   }
