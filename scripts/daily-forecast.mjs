@@ -68,7 +68,7 @@ function summarizeQuote(pairs){
 }
 async function quote(ticker){
  const url="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(ticker)+"?range=1y&interval=1d";
- const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"}});
+ const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"},signal:AbortSignal.timeout(20000)});
  if(!r.ok)throw new Error("Yahoo HTTP "+r.status+" "+ticker);
  const j=await r.json(),x=j.chart?.result?.[0];
  if(!x)throw new Error("No Yahoo data: "+ticker);
@@ -76,22 +76,52 @@ async function quote(ticker){
  if(pairs.length<25)throw new Error("Insufficient history: "+ticker);
  return summarizeQuote(pairs);
 }
+const kabutanCodes={nikkei:"0000",topix:"1306"};
+async function kabutanPrevClose(assetId){
+ const code=kabutanCodes[assetId];if(!code)return null;
+ const r=await fetch("https://kabutan.jp/stock/?code="+code,{headers:{"User-Agent":"Mozilla/5.0"},signal:AbortSignal.timeout(15000)});
+ if(!r.ok)throw new Error("Kabutan HTTP "+r.status+" "+code);
+ const text=(await r.text()).replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ");
+ const m=text.match(/前日終値\s*([\d,]+\.?\d*)\s*\(\s*(\d{1,2})\/(\d{1,2})\s*\)/);
+ if(!m)return null;
+ const price=Number(m[1].replace(/,/g,"")),month=Number(m[2]),day=Number(m[3]);
+ let year=Number(jstDate.slice(0,4));
+ if(month>Number(jstDate.slice(5,7)))year-=1;
+ const dateISO=year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+ return Number.isFinite(price)&&price>0?{price,dateISO}:null;
+}
 async function assetQuote(asset){
  const primary=await quote(asset.ticker);
- if(!asset.fallbackTicker)return primary;
- try{
-  const fallback=await quote(asset.fallbackTicker);
-  if(fallback.dateISO<=primary.dateISO)return primary;
-  // 指数の終値が欠けた日は連動ETFを直近共通日の比率で指数水準へ換算して補う
-  const common=fallback.series.find(v=>v.dateISO===primary.dateISO);
-  if(!common)return primary;
-  const scale=primary.price/common.price;
-  const extra=fallback.series.filter(v=>v.dateISO>primary.dateISO)
-   .map(v=>({t:Date.parse(v.dateISO+"T00:00:00Z")/1000,c:v.price*scale}));
-  if(!extra.length)return primary;
-  console.log("Proxy-filled "+asset.id+" from "+asset.fallbackTicker+" through "+fallback.dateISO);
-  return {...summarizeQuote([...primary.pairs,...extra]),proxyTicker:asset.fallbackTicker};
- }catch{return primary;}
+ let best=primary;
+ if(asset.fallbackTicker){
+  try{
+   const fallback=await quote(asset.fallbackTicker);
+   if(fallback.dateISO>primary.dateISO){
+    // 指数の終値が欠けた日は連動ETFを直近共通日の比率で指数水準へ換算して補う
+    const common=fallback.series.find(v=>v.dateISO===primary.dateISO);
+    if(common){
+     const scale=primary.price/common.price;
+     const extra=fallback.series.filter(v=>v.dateISO>primary.dateISO)
+      .map(v=>({t:Date.parse(v.dateISO+"T00:00:00Z")/1000,c:v.price*scale}));
+     if(extra.length){
+      console.log("Proxy-filled "+asset.id+" from "+asset.fallbackTicker+" through "+fallback.dateISO);
+      best={...summarizeQuote([...primary.pairs,...extra]),proxyTicker:asset.fallbackTicker};
+     }
+    }
+   }
+  }catch{}
+ }
+ if(best.dateISO<jstDate&&kabutanCodes[asset.id]){
+  // Yahoo側の日本株終値が欠けた日は株探の前日終値で補う
+  try{
+   const k=await kabutanPrevClose(asset.id);
+   if(k&&k.dateISO>best.dateISO&&k.dateISO<=jstDate&&Math.abs(k.price/best.price-1)<.2){
+    console.log("Kabutan-filled "+asset.id+" through "+k.dateISO+" at "+k.price);
+    best={...summarizeQuote([...best.pairs,{t:Date.parse(k.dateISO+"T00:00:00Z")/1000,c:k.price}]),proxyTicker:"kabutan:"+kabutanCodes[asset.id]};
+   }
+  }catch(e){console.log("Kabutan fill failed "+asset.id+": "+String(e.message||e));}
+ }
+ return best;
 }
 const feeds=[
  ["rates","Federal Reserve interest rates inflation CPI Treasury yields"],
@@ -142,10 +172,20 @@ function parseItems(xml,category){
 async function newsItems(){
  const all=[];
  for(const [category,q] of feeds){
+  let items=[];
   try{
    const url="https://news.google.com/rss/search?q="+encodeURIComponent(q+" when:7d")+"&hl=ja&gl=JP&ceid=JP:ja";
-   const r=await fetch(url);if(r.ok)all.push(...parseItems(await r.text(),category));
+   const r=await fetch(url,{signal:AbortSignal.timeout(20000)});if(r.ok)items=parseItems(await r.text(),category);
   }catch{}
+  if(!items.length){
+   // Google News RSSが503等で使えない日はBing News RSSへ切り替える（直近7日以内のみ採用）
+   try{
+    const url="https://www.bing.com/news/search?q="+encodeURIComponent(q)+"&format=rss";
+    const r=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"},signal:AbortSignal.timeout(20000)});
+    if(r.ok)items=parseItems(await r.text(),category).filter(n=>{const t=Date.parse(n.date);return Number.isFinite(t)&&Date.now()-t<7*24*60*60*1000;});
+   }catch{}
+  }
+  all.push(...items);
  }
  return all;
 }
@@ -154,6 +194,7 @@ const eventTickers=[...new Set(earningsCalendar.events.map(e=>e.symbol))];
 const quoteJobs=[...indicators.map(async ([id,t])=>[id,await quote(t)]),...assets.map(async a=>[a.id,await assetQuote(a)]),...eventTickers.map(async ticker=>[ticker,await quote(ticker)])];
 const settled=await Promise.allSettled(quoteJobs),quotes={},errors=[];
 for(const x of settled){if(x.status==="fulfilled")quotes[x.value[0]]=x.value[1];else errors.push(String(x.reason));}
+if(quotes.topix&&(!quotes.japan||quotes.topix.dateISO>quotes.japan.dateISO))quotes.japan=quotes.topix;
 let signalNews=[];
 let xAttention={posts:0,authors:0,engagement:0};
 function earningsRiskForAsset(assetId){

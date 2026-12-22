@@ -39,10 +39,18 @@ export async function fetchFreeXSignals(rssNews=[]){
  for(const q of SEARCHES){
   try{
    const url="https://news.google.com/rss/search?q="+encodeURIComponent(q.query+" when:3d")+"&hl=ja&gl=JP&ceid=JP:ja";
-   const res=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0 (compatible; MarketSignalReader/1.0)"}});
-   if(!res.ok){errors.push("RSS "+res.status+" "+q.category);continue;}
+   const res=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0 (compatible; MarketSignalReader/1.0)"},signal:AbortSignal.timeout(20000)});
+   if(!res.ok)throw new Error("RSS "+res.status+" "+q.category);
    all.push(...parse(await res.text(),q.category,q.account));
-  }catch(e){errors.push(String(e.message||e).slice(0,100));}
+  }catch(e){
+   // Google News RSSが使えない日はBing News RSSへ切り替える（直近3日以内のみ採用）
+   try{
+    const url="https://www.bing.com/news/search?q="+encodeURIComponent(q.query)+"&format=rss";
+    const res=await fetch(url,{headers:{"User-Agent":"Mozilla/5.0"},signal:AbortSignal.timeout(20000)});
+    if(!res.ok)throw new Error("Bing RSS "+res.status+" "+q.category);
+    all.push(...parse(await res.text(),q.category,q.account).filter(p=>{const t=Date.parse(p.createdAt);return Number.isFinite(t)&&Date.now()-t<3*24*60*60*1000;}));
+   }catch(e2){errors.push(String(e.message||e).slice(0,100)+" / "+String(e2.message||e2).slice(0,100));}
+  }
  }
  const unique=[...new Map(all.map(p=>[p.id,p])).values()];
  for(const p of unique){

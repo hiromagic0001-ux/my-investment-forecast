@@ -16,7 +16,7 @@ async function getDay(date){
   "Accept":"application/json, text/plain, */*","Accept-Language":"en-US,en;q=0.9",
   "Origin":"https://www.nasdaq.com","Referer":"https://www.nasdaq.com/market-activity/earnings",
   "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
- }});
+ },signal:AbortSignal.timeout(12000)});
  if(!r.ok)throw new Error("Nasdaq calendar HTTP "+r.status);
  const j=await r.json(),rows=j?.data?.rows||j?.data?.rows?.data||[];
  if(!Array.isArray(rows))throw new Error("Nasdaq calendar response shape changed");
