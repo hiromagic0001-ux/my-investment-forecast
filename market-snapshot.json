@@ -63111,23 +63111,9 @@
     "note": "イベントの影響は指数別の感応度と発表からの経過日数で減衰。市場予想との差が取得できない場合はサプライズとして扱わない。"
   },
   "xSignals": {
+    "generatedAt": "2026-12-24T03:22:16.023Z",
     "status": "free-indexed",
     "reason": "",
-    "attention": {
-      "posts": 214,
-      "authors": 25,
-      "engagement": 0,
-      "crediblePosts": 2,
-      "coordinationFlags": 74
-    },
-    "usage": {
-      "maxPosts": 30,
-      "maxDisplay": 30,
-      "requests": 4,
-      "searchHits": 214,
-      "estimatedUsd": 0,
-      "method": "Google News RSSの公開検索インデックス。X公式API不使用。"
-    },
     "posts": [
       {
         "id": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBGajlLN0x6TXA3akdwcmZoT1NiNGVnb3k3ZjFSYzR0S0diT2FKVXpGUmpoMExoUGtxS19mN3l0a1ZuRkc4ZXlGWHhsX3E5dVBTdFV0Z2lWQmFoVTlXY2c?oc=5",
@@ -63176,6 +63162,29 @@
         "rssCorroborated": true
       },
       {
+        "id": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5oX3dNYVRVYmFEREN6VjRETGVMcW9WcjcwWUo4MlhuMlE0eHBhTFZ1aFVqR0p4b1RfTDZNaW5Dd1FwdGk5VTBSTGFCdTQ1SFZmUFhYMmdVSmE5WWI2YllHYQ?oc=5",
+        "title": "🇺🇸【速報】ダウ平均、5万ドル奪還！！ クリスマスイブの朝に 米国株から嬉しいプレゼント🎅🎁 しかも、注目すべきは半導体株の反発。 【米国市場 12/23終値】 🟢ダウ ＋0.65％ 🟢S&P500 ＋0.83％ 🟢NASDAQ ＋1.14％ 🟢SOX指数 ＋1.7％ 🟢ラッセル2000 ＋0.45％ 【半導体株 - X",
+        "author": "X",
+        "createdAt": "Thu, 24 Dec 2026 01:35:33 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5oX3dNYVRVYmFEREN6VjRETGVMcW9WcjcwWUo4MlhuMlE0eHBhTFZ1aFVqR0p4b1RfTDZNaW5Dd1FwdGk5VTBSTGFCdTQ1SFZmUFhYMmdVSmE5WWI2YllHYQ?oc=5",
+        "category": "oil",
+        "sourceClass": "X関連検索結果・投稿者未確認",
+        "sourceScore": 0.35,
+        "officialUrl": false,
+        "trustedUrl": false,
+        "impactScore": 0,
+        "eventType": "原油関連・方向未確定",
+        "engagement": 0,
+        "independentPosts": 0,
+        "copyClusterPosts": 7,
+        "coordinationFlag": true,
+        "verifiedForSignal": false,
+        "confidence": "同文・類似投稿の集中",
+        "trustScore": 0.35,
+        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
+        "rssCorroborated": false
+      },
+      {
         "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1lRS1qQ2haYW1sN2xrNDVGUWQzTnNzal9kR25WUnhIbUJLYXhtRlpXUlFicVZtUERrNFhjSG05c1BIc292ZzRlUnhVaGt1RFg0Z1RXMFFLbEhNaDNCbXhfaVVB?oc=5",
         "title": "【12/24 寄り付き】日経平均、一時800円超高！ 一時61,000円台を回復しました🐣 昨日の816円安から一転、半導体株を中心に買いが先行しています。 📈 反発を支える3つの材料 ・NYダウ＋325ドル（＋0.65％） ・中東情勢の緊張緩和期待でWTI原油先物が約3.6％安 ・米中貿 - X",
         "author": "X",
@@ -63217,6 +63226,29 @@
         "coordinationFlag": true,
         "verifiedForSignal": false,
         "confidence": "同文・類似投稿の集中",
+        "trustScore": 0.35,
+        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
+        "rssCorroborated": false
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTE15WDNpYVQzWkdndTFFaHliYkpwXzVOTHJobEhTNVk0QzFWUlVCSDVTdE5KOGFubjBnZ0ppTjFPX1JJYmQxcEJJN2w4blVvTFhJeXgxTGE3c0s3dDRoOTBsMTFxdi1qWjQzZk13?oc=5",
+        "title": "「2018年と2026年の違いは、VIXです」過去の経験🎅🎄🎁 2018年はクリスマスに向けてVIXが急騰。 👉️12/24 薄商いの中、クリスマスショック🔥 2026年は11/20の 35まで上昇しましたが、 12/23時点 15台まで急低下。 👉️過度な警戒感が後退。 👉️12/24 売りの買い戻しショート - X",
+        "author": "X",
+        "createdAt": "Thu, 24 Dec 2026 00:08:40 GMT",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE15WDNpYVQzWkdndTFFaHliYkpwXzVOTHJobEhTNVk0QzFWUlVCSDVTdE5KOGFubjBnZ0ppTjFPX1JJYmQxcEJJN2w4blVvTFhJeXgxTGE3c0s3dDRoOTBsMTFxdi1qWjQzZk13?oc=5",
+        "category": "oil",
+        "sourceClass": "X関連検索結果・投稿者未確認",
+        "sourceScore": 0.35,
+        "officialUrl": false,
+        "trustedUrl": false,
+        "impactScore": -0.5,
+        "eventType": "原油高",
+        "engagement": 0,
+        "independentPosts": 0,
+        "copyClusterPosts": 0,
+        "coordinationFlag": false,
+        "verifiedForSignal": false,
+        "confidence": "検索掲載のみ・未確認",
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
@@ -63314,11 +63346,11 @@
         "rssCorroborated": false
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE5FYnJWZmVqN3pzOWR5Nmp3NldqOFZfajZkd25vYXNNSjc3MHpweEhFX1BCM1BDaTczQ1RYenlB?oc=5",
-        "title": "しがらみ 4563 (@Shi_gara_mi) - X",
-        "author": "Shi_gara_mi",
-        "createdAt": "Wed, 23 Dec 2026 22:37:01 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE5FYnJWZmVqN3pzOWR5Nmp3NldqOFZfajZkd25vYXNNSjc3MHpweEhFX1BCM1BDaTczQ1RYenlB?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5GTFBFZ2hrX2JKTExDZENDYWwtN3N6MURFVmR5aUhGeGtwV3lkQjBXRDFIbzFYWWpsN2xUd0NoaVI2YU5tWUJNZl9pUkY5cEJxenlTRnE2em5DUnhJdm1fdGJR?oc=5",
+        "title": "おはようございます そういえば昨日、楽園追放 心のレゾナンスを観てきたのですよね 音楽は電子音楽なので非常に良いのですが、映画としては微妙な点もあるようなないような 今日は久々にカメラを持って野鳥観察でもしてきますかね。 まだ戦場までの猶予があるのでした。 “ドル - X",
+        "author": "X",
+        "createdAt": "Wed, 23 Dec 2026 23:41:44 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5GTFBFZ2hrX2JKTExDZENDYWwtN3N6MURFVmR5aUhGeGtwV3lkQjBXRDFIbzFYWWpsN2xUd0NoaVI2YU5tWUJNZl9pUkY5cEJxenlTRnE2em5DUnhJdm1fdGJR?oc=5",
         "category": "oil",
         "sourceClass": "X関連検索結果・投稿者未確認",
         "sourceScore": 0.35,
@@ -63337,11 +63369,11 @@
         "rssCorroborated": false
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE11YkJOaFNTUTlaRV8tQ0dOdDdDMmZiZVJ2YzdqaU55LVJpWWZoVHhDWk1DbmRYd3BLMk80b2hnVTVBeEQyN29zX09RQ01HV3pDX09DeHU0cUZ0Nk1aNUYtbTNB?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBicXhTWFg3c1VCMGp4UDRZVGQ2clotRWZsQ3ozdy1PU3o5VjlhX1JJb2NYcFFpYXYxWUFZVFZGQUtPcVBCTUdPb3FkUTlEODlfT0NvQUF4aXRwaGhHc3RYa3NxZ0dxLVUxcjhKUQ?oc=5",
         "title": "ホルムズ海峡周辺、商船攻撃が続発 LNG船にも被害 https://t.co/TPFSAt3Bbf IMOによると、中東海域の商船関連の確認済み事案は累計176件、船員の死者は30人に。航行制約が続き、運航効率の低下や輸送コストの上昇が広がっている。 - X",
         "author": "X",
         "createdAt": "Wed, 23 Dec 2026 22:36:55 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE11YkJOaFNTUTlaRV8tQ0dOdDdDMmZiZVJ2YzdqaU55LVJpWWZoVHhDWk1DbmRYd3BLMk80b2hnVTVBeEQyN29zX09RQ01HV3pDX09DeHU0cUZ0Nk1aNUYtbTNB?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBicXhTWFg3c1VCMGp4UDRZVGQ2clotRWZsQ3ozdy1PU3o5VjlhX1JJb2NYcFFpYXYxWUFZVFZGQUtPcVBCTUdPb3FkUTlEODlfT0NvQUF4aXRwaGhHc3RYa3NxZ0dxLVUxcjhKUQ?oc=5",
         "category": "geo",
         "sourceClass": "X関連検索結果・投稿者未確認",
         "sourceScore": 0.35,
@@ -63374,7 +63406,7 @@
         "eventType": "地政学リスク",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 11,
+        "copyClusterPosts": 12,
         "coordinationFlag": true,
         "verifiedForSignal": false,
         "confidence": "同文・類似投稿の集中",
@@ -63401,29 +63433,6 @@
         "coordinationFlag": false,
         "verifiedForSignal": false,
         "confidence": "検索掲載のみ・未確認",
-        "trustScore": 0.35,
-        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
-        "rssCorroborated": false
-      },
-      {
-        "id": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE03cFd3QnBDRzRrd3U3UGk5c09uaGJFeUtTd3hxVUEyZUxsbHpCS2M5R2JBNFdsSG40Snp5cVZSQ0Y0N2syUXBUaW51a0ZlOVNyd0JVLVY4cHNrQnRiYXlQSA?oc=5",
-        "title": "🇺🇸【速報】ダウ平均、5万ドル奪還！！ クリスマスイブの朝に 米国株から嬉しいプレゼント🎅🎁 しかも、注目すべきは半導体株の反発。 【米国市場 12/23終値】 🟢ダウ ＋0.65％ 🟢S&P500 ＋0.83％ 🟢NASDAQ ＋1.14％ 🟢SOX指数 ＋1.7％ 🟢ラッセル2000 ＋0.45％ 【半導体株 - X",
-        "author": "X",
-        "createdAt": "Wed, 23 Dec 2026 22:28:26 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE03cFd3QnBDRzRrd3U3UGk5c09uaGJFeUtTd3hxVUEyZUxsbHpCS2M5R2JBNFdsSG40Snp5cVZSQ0Y0N2syUXBUaW51a0ZlOVNyd0JVLVY4cHNrQnRiYXlQSA?oc=5",
-        "category": "oil",
-        "sourceClass": "X関連検索結果・投稿者未確認",
-        "sourceScore": 0.35,
-        "officialUrl": false,
-        "trustedUrl": false,
-        "impactScore": 0,
-        "eventType": "原油関連・方向未確定",
-        "engagement": 0,
-        "independentPosts": 0,
-        "copyClusterPosts": 7,
-        "coordinationFlag": true,
-        "verifiedForSignal": false,
-        "confidence": "同文・類似投稿の集中",
         "trustScore": 0.35,
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
@@ -63558,7 +63567,7 @@
         "eventType": "原油安",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 25,
+        "copyClusterPosts": 24,
         "coordinationFlag": true,
         "verifiedForSignal": false,
         "confidence": "同文・類似投稿の集中",
@@ -63590,29 +63599,6 @@
         "rssCorroborated": false
       },
       {
-        "id": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9OQlhmYXVLekNkMGg0dDRqVDY0c0hDUWxzNl8zVlh6a21aTEthaHg3VFZGakdZVDl5QV84T01hWnh0dw?oc=5",
-        "title": "株式会社エーゼット (@azoil_official) - X",
-        "author": "azoil_official",
-        "createdAt": "Wed, 23 Dec 2026 20:48:28 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9OQlhmYXVLekNkMGg0dDRqVDY0c0hDUWxzNl8zVlh6a21aTEthaHg3VFZGakdZVDl5QV84T01hWnh0dw?oc=5",
-        "category": "oil",
-        "sourceClass": "X関連検索結果・投稿者未確認",
-        "sourceScore": 0.35,
-        "officialUrl": false,
-        "trustedUrl": false,
-        "impactScore": 0,
-        "eventType": "原油関連・方向未確定",
-        "engagement": 0,
-        "independentPosts": 0,
-        "copyClusterPosts": 0,
-        "coordinationFlag": false,
-        "verifiedForSignal": false,
-        "confidence": "検索掲載のみ・未確認",
-        "trustScore": 0.35,
-        "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
-        "rssCorroborated": false
-      },
-      {
         "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBDbjBzZ2ZZN0hjRERSZEFXWm5TSDUtUkQ5YnFZR3ZfSWhvUDl0N25ZaVRqNXhIRnplc0h6WTEzZzI1UW1wUnJ4S1JydjBheWJaaXZxYjV6RnFiX01Z?oc=5",
         "title": "最新のWTI原油のリアルタイムチャートはこちら👇 https://t.co/b0dVjUah0d - X",
         "author": "X",
@@ -63627,7 +63613,7 @@
         "eventType": "原油関連・方向未確定",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 13,
+        "copyClusterPosts": 12,
         "coordinationFlag": true,
         "verifiedForSignal": false,
         "confidence": "同文・類似投稿の集中",
@@ -63650,7 +63636,7 @@
         "eventType": "原油関連・方向未確定",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 15,
+        "copyClusterPosts": 14,
         "coordinationFlag": true,
         "verifiedForSignal": false,
         "confidence": "同文・類似投稿の集中",
@@ -63673,7 +63659,7 @@
         "eventType": "攻撃・供給障害",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 14,
+        "copyClusterPosts": 15,
         "coordinationFlag": true,
         "verifiedForSignal": false,
         "confidence": "同文・類似投稿の集中",
@@ -63696,7 +63682,7 @@
         "eventType": "地政学リスク",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 14,
+        "copyClusterPosts": 15,
         "coordinationFlag": true,
         "verifiedForSignal": false,
         "confidence": "同文・類似投稿の集中",
@@ -63765,7 +63751,7 @@
         "eventType": "地政学リスク",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 14,
+        "copyClusterPosts": 15,
         "coordinationFlag": true,
         "verifiedForSignal": false,
         "confidence": "同文・類似投稿の集中",
@@ -63811,7 +63797,7 @@
         "eventType": "攻撃・供給障害",
         "engagement": 0,
         "independentPosts": 0,
-        "copyClusterPosts": 14,
+        "copyClusterPosts": 15,
         "coordinationFlag": true,
         "verifiedForSignal": false,
         "confidence": "同文・類似投稿の集中",
@@ -63819,7 +63805,22 @@
         "via": "Google News RSS（X関連公開検索インデックス。投稿本文・投稿者の直接取得ではない）",
         "rssCorroborated": false
       }
-    ]
+    ],
+    "attention": {
+      "posts": 212,
+      "authors": 21,
+      "engagement": 0,
+      "crediblePosts": 2,
+      "coordinationFlags": 75
+    },
+    "usage": {
+      "maxPosts": 30,
+      "maxDisplay": 30,
+      "requests": 4,
+      "searchHits": 212,
+      "estimatedUsd": 0,
+      "method": "Google News RSSの公開検索インデックス。X公式API不使用。"
+    }
   },
   "earningsCalendar": {
     "asOfDate": "2026-12-23",
@@ -63852,5 +63853,8 @@
     "note": "発表予定日は変更される場合があります。Nasdaq掲載情報を取得できない日は「決算なし」と判断しません。"
   },
   "asiaIntraday": null,
-  "source": "server-side GitHub Actions market collector"
+  "source": "server-side GitHub Actions market collector",
+  "xSignalsLastSuccessAt": "2026-12-24T03:22:16.023Z",
+  "xSignalsRefreshError": null,
+  "xSignalsRefreshAttemptAt": "2026-12-24T03:22:14.548Z"
 }
