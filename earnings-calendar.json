@@ -1,18 +1,14 @@
 {
-  "asOfDate": "2026-12-23",
-  "generatedAt": "2026-12-23T23:11:14.314Z",
+  "asOfDate": "2026-12-24",
+  "generatedAt": "2026-12-24T23:11:38.334Z",
   "status": "unavailable",
   "source": "Nasdaq public earnings calendar",
   "window": {
-    "from": "2026-12-21",
-    "to": "2026-12-29"
+    "from": "2026-12-22",
+    "to": "2026-12-30"
   },
   "events": [],
   "errors": [
-    {
-      "date": "2026-12-21",
-      "error": "The operation was aborted due to timeout"
-    },
     {
       "date": "2026-12-22",
       "error": "The operation was aborted due to timeout"
@@ -23,6 +19,10 @@
     },
     {
       "date": "2026-12-24",
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "date": "2026-12-25",
       "error": "The operation was aborted due to timeout"
     }
   ],
