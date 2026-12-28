@@ -358,7 +358,7 @@ for(const day of history){
 if(!history.some(x=>x.date===jstDate)){
  const results=assets.map(forecast);
  const age=date=>Math.round((Date.parse(jstDate+"T00:00:00Z")-Date.parse(date+"T00:00:00Z"))/86400000);
- const maxAge=dayName==="Mon"?3:1;
+ const maxAge=dayName==="Mon"?4:1; // 月曜は金曜が祝日（クリスマス等）だと直近終値が4日前になる
  const stale=assets.filter(a=>!quotes[a.id]||age(quotes[a.id].dateISO)>maxAge).map(a=>({id:a.id,date:quotes[a.id]?.dateISO||null}));
  const criticalOilAvailable=Boolean(quotes.oil||quotes.brent);
  if(results.every(Boolean)&&!stale.length&&criticalOilAvailable){
