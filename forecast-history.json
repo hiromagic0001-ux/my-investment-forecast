@@ -10301,10 +10301,10 @@
         "direction": "上昇",
         "rangeLow": 17381.179399444478,
         "rangeHigh": 18392.79716305552,
-        "actual": null,
-        "actualUp": null,
-        "actualDate": null,
-        "hit": null,
+        "actual": 17682.28515625,
+        "actualUp": false,
+        "actualDate": "2026-12-29",
+        "hit": false,
         "quality": 1,
         "score": 0.43542269447148363,
         "source": "GitHub Actions daily model"
@@ -10372,10 +10372,10 @@
         "direction": "下落",
         "rangeLow": 58600.53537957792,
         "rangeHigh": 61390.38520294411,
-        "actual": null,
-        "actualUp": null,
-        "actualDate": null,
-        "hit": null,
+        "actual": 60685.82106272011,
+        "actualUp": true,
+        "actualDate": "2026-12-29",
+        "hit": false,
         "quality": 0.92,
         "score": -0.2936166651661283,
         "source": "GitHub Actions daily model"
@@ -10443,10 +10443,10 @@
         "direction": "上昇",
         "rangeLow": 404.9845458968917,
         "rangeHigh": 420.0154541031083,
-        "actual": null,
-        "actualUp": null,
-        "actualDate": null,
-        "hit": null,
+        "actual": 417.5,
+        "actualUp": true,
+        "actualDate": "2026-12-29",
+        "hit": true,
         "quality": 0.92,
         "score": 0.09382324828713157,
         "source": "GitHub Actions daily model"
@@ -11176,6 +11176,966 @@
         "score": 0,
         "date": "Thu, 24 Dec 2026 13:40:21 GMT",
         "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5pSGxVcXd6enVoR0U5ZGRrbFBmMWxkbmpNa2Jmc0tIMjhTNjJhd0d3OHQzZ1lDd1lQME96MW1UcVctXzVtTWFLRi16Sl8xa1RCbFE2QzE5Rm1BdUFrZnZpdm1nc2FKSUd6OS1jekk2WGdJZw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      }
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "savedAt": "2026-12-29T23:11:56.321Z",
+    "fxInterventionRisk": {
+      "score": 1,
+      "label": "非常に高い"
+    },
+    "earningsCalendarStatus": "unavailable",
+    "earningsRisk": [
+      {
+        "id": "fang",
+        "score": 0,
+        "pricedInScore": 0,
+        "label": "決算日程データ未取得",
+        "dataStatus": "unavailable",
+        "events": []
+      },
+      {
+        "id": "nikkei",
+        "score": 0,
+        "pricedInScore": 0,
+        "label": "決算日程データ未取得",
+        "dataStatus": "unavailable",
+        "events": []
+      },
+      {
+        "id": "topix",
+        "score": 0,
+        "pricedInScore": 0,
+        "label": "決算日程データ未取得",
+        "dataStatus": "unavailable",
+        "events": []
+      }
+    ],
+    "results": [
+      {
+        "id": "fang",
+        "name": "NYSE FANG+（参考）",
+        "basePrice": 17682.28515625,
+        "baseDate": "2026-12-29",
+        "technical": {
+          "sma5": 17829.23125,
+          "sma25": 16920.3290234375,
+          "sma75": 17884.530390625,
+          "sma200": 17301.0075390625,
+          "bbMiddle": 17051.26572265625,
+          "bbUpper": 18299.61132253867,
+          "bbLower": 15802.920122773832,
+          "bbPercentB": 0.7527422829275744,
+          "bbWidth": 14.64226316318236,
+          "bbWidthPercentile": 0.8,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.31000000000000005
+        },
+        "fxInterventionRisk": {
+          "score": 1,
+          "label": "非常に高い"
+        },
+        "earningsRisk": {
+          "score": 0,
+          "pricedInScore": 0,
+          "label": "決算日程データ未取得",
+          "dataStatus": "unavailable",
+          "events": []
+        },
+        "usFutures": {
+          "avgDay": -0.35679618358748594,
+          "items": [
+            {
+              "name": "S&P500先物",
+              "day": -0.3843454429999005,
+              "price": 7451.5
+            },
+            {
+              "name": "NASDAQ100先物",
+              "day": -0.636869228926995,
+              "price": 28005.25
+            },
+            {
+              "name": "ダウ先物",
+              "day": -0.049173878835562235,
+              "price": 50815
+            }
+          ]
+        },
+        "similarPast": {
+          "count": 48,
+          "upRate": 58.3,
+          "today": -1.1444355670950146
+        },
+        "probability": 50,
+        "direction": "上昇",
+        "rangeLow": 17185.817945371557,
+        "rangeHigh": 18178.752367128443,
+        "actual": null,
+        "actualUp": null,
+        "actualDate": null,
+        "hit": null,
+        "quality": 1,
+        "score": 0.0024359602841268133,
+        "source": "GitHub Actions daily model"
+      },
+      {
+        "id": "nikkei",
+        "name": "日経225",
+        "basePrice": 60685.82106272011,
+        "baseDate": "2026-12-29",
+        "technical": {
+          "sma5": 60338.02983754402,
+          "sma25": 59660.43518625881,
+          "sma75": 62498.74766625294,
+          "sma200": 62746.220062344844,
+          "bbMiddle": 59893.119373448506,
+          "bbUpper": 62013.213257467665,
+          "bbLower": 57773.02548942935,
+          "bbPercentB": 0.6869496665328907,
+          "bbWidth": 7.079590798401554,
+          "bbWidthPercentile": 0.05,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.05
+        },
+        "fxInterventionRisk": {
+          "score": 1,
+          "label": "非常に高い"
+        },
+        "earningsRisk": {
+          "score": 0,
+          "pricedInScore": 0,
+          "label": "決算日程データ未取得",
+          "dataStatus": "unavailable",
+          "events": []
+        },
+        "usFutures": {
+          "avgDay": -0.35679618358748594,
+          "items": [
+            {
+              "name": "S&P500先物",
+              "day": -0.3843454429999005,
+              "price": 7451.5
+            },
+            {
+              "name": "NASDAQ100先物",
+              "day": -0.636869228926995,
+              "price": 28005.25
+            },
+            {
+              "name": "ダウ先物",
+              "day": -0.049173878835562235,
+              "price": 50815
+            }
+          ]
+        },
+        "similarPast": {
+          "count": 42,
+          "upRate": 50,
+          "today": 1.232001953125006
+        },
+        "probability": 45.9,
+        "direction": "下落",
+        "rangeLow": 59255.18615363445,
+        "rangeHigh": 62116.45597180577,
+        "actual": null,
+        "actualUp": null,
+        "actualDate": null,
+        "hit": null,
+        "quality": 0.92,
+        "score": -0.25700423307785564,
+        "source": "GitHub Actions daily model"
+      },
+      {
+        "id": "topix",
+        "name": "TOPIX（1306連動ETF参考）",
+        "basePrice": 417.5,
+        "baseDate": "2026-12-29",
+        "technical": {
+          "sma5": 412.7200012207031,
+          "sma25": 406.7719995117188,
+          "sma75": 415.57866536458334,
+          "sma200": 409.196399230957,
+          "bbMiddle": 407.98499908447263,
+          "bbUpper": 421.03188087855057,
+          "bbLower": 394.9381172903947,
+          "bbPercentB": 0.8646465517855113,
+          "bbWidth": 6.395765444001826,
+          "bbWidthPercentile": 0.38333333333333336,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.5900000000000001
+        },
+        "fxInterventionRisk": {
+          "score": 1,
+          "label": "非常に高い"
+        },
+        "earningsRisk": {
+          "score": 0,
+          "pricedInScore": 0,
+          "label": "決算日程データ未取得",
+          "dataStatus": "unavailable",
+          "events": []
+        },
+        "usFutures": {
+          "avgDay": -0.35679618358748594,
+          "items": [
+            {
+              "name": "S&P500先物",
+              "day": -0.3843454429999005,
+              "price": 7451.5
+            },
+            {
+              "name": "NASDAQ100先物",
+              "day": -0.636869228926995,
+              "price": 28005.25
+            },
+            {
+              "name": "ダウ先物",
+              "day": -0.049173878835562235,
+              "price": 50815
+            }
+          ]
+        },
+        "similarPast": {
+          "count": 53,
+          "upRate": 47.2,
+          "today": 1.21212121212122
+        },
+        "probability": 53.1,
+        "direction": "上昇",
+        "rangeLow": 409.7810558883627,
+        "rangeHigh": 425.21894411163726,
+        "actual": null,
+        "actualUp": null,
+        "actualDate": null,
+        "hit": null,
+        "quality": 0.92,
+        "score": 0.19456101683173652,
+        "source": "GitHub Actions daily model"
+      }
+    ],
+    "newsCount": 33,
+    "xCount": 30,
+    "xAttention": {
+      "posts": 296,
+      "authors": 11,
+      "engagement": 0,
+      "crediblePosts": 0,
+      "coordinationFlags": 85
+    },
+    "marketContext": {
+      "us": {
+        "price": 7393.39990234375,
+        "day": -0.344661209837982,
+        "week": 0.6019700911828352,
+        "avg60": 7456.6684977213545,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 7387.96201171875,
+          "sma25": 7250.4487890625,
+          "sma75": 7500.320533854167,
+          "sma200": 7398.868864746094,
+          "bbMiddle": 7249.897998046875,
+          "bbUpper": 7578.911334809678,
+          "bbLower": 6920.884661284072,
+          "bbPercentB": 0.718079160116738,
+          "bbWidth": 9.076357677071858,
+          "bbWidthPercentile": 0.85,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.11
+        }
+      },
+      "nasdaq": {
+        "price": 24936.33203125,
+        "day": -0.6149659169185306,
+        "week": -0.32356542317977244,
+        "avg60": 25186.92470703125,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 24997.8109375,
+          "sma25": 24259.306953125,
+          "sma75": 25495.395598958334,
+          "sma200": 25347.831357421874,
+          "bbMiddle": 24323.253125,
+          "bbUpper": 25663.15875626699,
+          "bbLower": 22983.34749373301,
+          "bbPercentB": 0.7287768973962312,
+          "bbWidth": 11.017487047321012,
+          "bbWidthPercentile": 0.7666666666666667,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.11
+        }
+      },
+      "semi": {
+        "price": 139.97000122070312,
+        "day": -1.8512021445547977,
+        "week": -5.117952028942052,
+        "avg60": 151.73944447835285,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 141.61600036621093,
+          "sma25": 137.93160125732422,
+          "sma75": 158.05453348795572,
+          "sma200": 163.6973834991455,
+          "bbMiddle": 138.97450103759766,
+          "bbUpper": 152.276067617306,
+          "bbLower": 125.67293445788931,
+          "bbPercentB": 0.5374204112402861,
+          "bbWidth": 19.14245632169572,
+          "bbWidthPercentile": 0.15,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.05
+        }
+      },
+      "nvda": {
+        "price": 140.11000061035156,
+        "day": -1.2266516872013966,
+        "week": -0.9403293326480711,
+        "avg60": 174.8996681213379,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 139.90599975585937,
+          "sma25": 140.13080139160155,
+          "sma75": 184.71053466796874,
+          "sma200": 197.6614003753662,
+          "bbMiddle": 136.52500076293944,
+          "bbUpper": 156.06819055331582,
+          "bbLower": 116.98181097256307,
+          "bbPercentB": 0.5917199261191609,
+          "bbWidth": 28.62946666348819,
+          "bbWidthPercentile": 0.45,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.69
+        }
+      },
+      "esFut": {
+        "price": 7451.5,
+        "day": -0.3843454429999005,
+        "week": 0.4956337030918023,
+        "avg60": 7484.7968343098955,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 7450.2,
+          "sma25": 7267.85240234375,
+          "sma75": 7531.46546875,
+          "sma200": 7428.6898510742185,
+          "bbMiddle": 7268.465502929687,
+          "bbUpper": 7630.806431072382,
+          "bbLower": 6906.1245747869925,
+          "bbPercentB": 0.7525722087324223,
+          "bbWidth": 9.970218005345053,
+          "bbWidthPercentile": 0.8833333333333333,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.31000000000000005
+        }
+      },
+      "nqFut": {
+        "price": 28005.25,
+        "day": -0.636869228926995,
+        "week": -0.6113033448673533,
+        "avg60": 28198.615494791666,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 28083.9,
+          "sma25": 27055.4271875,
+          "sma75": 28613.101458333334,
+          "sma200": 28462.57494140625,
+          "bbMiddle": 27166.808984375,
+          "bbUpper": 28778.201763020894,
+          "bbLower": 25555.416205729103,
+          "bbPercentB": 0.7601603490893046,
+          "bbWidth": 11.862952175006557,
+          "bbWidthPercentile": 0.65,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.11
+        }
+      },
+      "ymFut": {
+        "price": 50815,
+        "day": -0.049173878835562235,
+        "week": 1.210986515824497,
+        "avg60": 51162.666666666664,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 50638.6,
+          "sma25": 50096.4,
+          "sma75": 51299.09333333333,
+          "sma200": 51079.275,
+          "bbMiddle": 50038.6,
+          "bbUpper": 52186.56688987517,
+          "bbLower": 47890.63311012483,
+          "bbPercentB": 0.6807290428124622,
+          "bbWidth": 8.585239754410274,
+          "bbWidthPercentile": 0.7333333333333333,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.11
+        }
+      },
+      "fx": {
+        "price": 162.70599365234375,
+        "day": 0.493490697206056,
+        "week": 0.6277402116777075,
+        "avg60": 159.4118329366048,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 161.94459838867186,
+          "sma25": 160.90563903808595,
+          "sma75": 158.9454132080078,
+          "sma200": 159.34610527038575,
+          "bbMiddle": 161.31564865112304,
+          "bbUpper": 162.71258596868512,
+          "bbLower": 159.91871133356096,
+          "bbPercentB": 0.997640439460493,
+          "bbWidth": 1.731930323242515,
+          "bbWidthPercentile": 0.45,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＞75日線",
+          "score": 0.6700000000000002
+        }
+      },
+      "rates": {
+        "price": 5.064000129699707,
+        "day": 0.5560038923397181,
+        "week": 1.0778422824528011,
+        "avg60": 5.024566682179769,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 5.033399963378907,
+          "sma25": 4.969360027313233,
+          "sma75": 5.041000010172526,
+          "sma200": 4.7102799892425535,
+          "bbMiddle": 4.985250043869018,
+          "bbUpper": 5.125693443574264,
+          "bbLower": 4.844806644163773,
+          "bbPercentB": 0.7803623594841942,
+          "bbWidth": 5.634357292788791,
+          "bbWidthPercentile": 0.08333333333333333,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.5900000000000001
+        }
+      },
+      "oil": {
+        "price": 78.80000305175781,
+        "day": -1.3643714435074283,
+        "week": -3.832071388933378,
+        "avg60": 88.48066685994466,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 81.05,
+          "sma25": 81.56720031738281,
+          "sma75": 89.95506693522135,
+          "sma200": 89.36700016021729,
+          "bbMiddle": 81.39000015258789,
+          "bbUpper": 87.01554990491378,
+          "bbLower": 75.76445040026199,
+          "bbPercentB": 0.2698005337381262,
+          "bbWidth": 13.823687779283103,
+          "bbWidthPercentile": 0.35,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "brent": {
+        "price": 87.08000183105469,
+        "day": -3.4054349893082647,
+        "week": -3.8958158652673047,
+        "avg60": 97.87466672261556,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 90.51600189208985,
+          "sma25": 90.53840057373047,
+          "sma75": 99.0797332763672,
+          "sma200": 96.17039989471435,
+          "bbMiddle": 89.84900016784668,
+          "bbUpper": 96.23721891757098,
+          "bbLower": 83.46078141812238,
+          "bbPercentB": 0.2832730495561461,
+          "bbWidth": 14.219899470868874,
+          "bbWidthPercentile": 0.4166666666666667,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.6000000000000001
+        }
+      },
+      "risk": {
+        "price": 15.550000190734863,
+        "day": 0.7777050109249117,
+        "week": -8.529410642736101,
+        "avg60": 20.38866662979126,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 15.766000175476075,
+          "sma25": 21.10679988861084,
+          "sma75": 19.452666651407878,
+          "sma200": 18.567600002288817,
+          "bbMiddle": 20.022499895095827,
+          "bbUpper": 27.03667663815026,
+          "bbLower": 13.008323152041392,
+          "bbPercentB": 0.18118142241071172,
+          "bbWidth": 70.0629469826836,
+          "bbWidthPercentile": 0.7666666666666667,
+          "squeeze": false,
+          "bbState": "下限寄り",
+          "trend": "下降トレンド",
+          "crossState": "5日線＜25日線",
+          "midCross": "25日線＞75日線",
+          "score": -0.43000000000000005
+        }
+      },
+      "japan": {
+        "price": 417.5,
+        "day": 1.21212121212122,
+        "week": 1.2612205580860625,
+        "avg60": 413.093332417806,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 412.7200012207031,
+          "sma25": 406.7719995117188,
+          "sma75": 415.57866536458334,
+          "sma200": 409.196399230957,
+          "bbMiddle": 407.98499908447263,
+          "bbUpper": 421.03188087855057,
+          "bbLower": 394.9381172903947,
+          "bbPercentB": 0.8646465517855113,
+          "bbWidth": 6.395765444001826,
+          "bbWidthPercentile": 0.38333333333333336,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.5900000000000001
+        }
+      },
+      "fang": {
+        "price": 17682.28515625,
+        "day": -1.1444355670950146,
+        "week": -0.9860026018525758,
+        "avg60": 17598.23369140625,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 17829.23125,
+          "sma25": 16920.3290234375,
+          "sma75": 17884.530390625,
+          "sma200": 17301.0075390625,
+          "bbMiddle": 17051.26572265625,
+          "bbUpper": 18299.61132253867,
+          "bbLower": 15802.920122773832,
+          "bbPercentB": 0.7527422829275744,
+          "bbWidth": 14.64226316318236,
+          "bbWidthPercentile": 0.8,
+          "squeeze": false,
+          "bbState": "バンド内",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.31000000000000005
+        }
+      },
+      "nikkei": {
+        "price": 60685.82106272011,
+        "day": 1.232001953125006,
+        "week": -0.5372252930260557,
+        "avg60": 61811.81453073283,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 60338.02983754402,
+          "sma25": 59660.43518625881,
+          "sma75": 62498.74766625294,
+          "sma200": 62746.220062344844,
+          "bbMiddle": 59893.119373448506,
+          "bbUpper": 62013.213257467665,
+          "bbLower": 57773.02548942935,
+          "bbPercentB": 0.6869496665328907,
+          "bbWidth": 7.079590798401554,
+          "bbWidthPercentile": 0.05,
+          "squeeze": true,
+          "bbState": "バンド内",
+          "trend": "方向感が弱い",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": -0.05
+        }
+      },
+      "topix": {
+        "price": 417.5,
+        "day": 1.21212121212122,
+        "week": 1.2612205580860625,
+        "avg60": 413.093332417806,
+        "dateISO": "2026-12-29",
+        "technical": {
+          "sma5": 412.7200012207031,
+          "sma25": 406.7719995117188,
+          "sma75": 415.57866536458334,
+          "sma200": 409.196399230957,
+          "bbMiddle": 407.98499908447263,
+          "bbUpper": 421.03188087855057,
+          "bbLower": 394.9381172903947,
+          "bbPercentB": 0.8646465517855113,
+          "bbWidth": 6.395765444001826,
+          "bbWidthPercentile": 0.38333333333333336,
+          "squeeze": false,
+          "bbState": "上限寄り",
+          "trend": "上昇トレンド",
+          "crossState": "5日線＞25日線",
+          "midCross": "25日線＜75日線",
+          "score": 0.5900000000000001
+        }
+      }
+    },
+    "newsContext": [
+      {
+        "title": "Treasury yields are little changed ahead of PCE inflation data",
+        "category": "rates",
+        "score": -0.45,
+        "date": "Wed, 23 Dec 2026 02:06:04 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e292d88478588f4f226369c7500&amp;url=https%3a%2f%2fwww.msn.com%2fen-us%2fmoney%2fmarkets%2ftreasury-yields-are-little-changed-ahead-of-pce-inflation-data%2far-AA2kbG7K&amp;c=14238031163509712217&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Beyond the AI giants: 3 lesser-known chip stocks positioned for growth in 2027",
+        "category": "tech",
+        "score": 0.45,
+        "date": "Tue, 29 Dec 2026 07:54:00 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e2b6e2e4f33948b3bf75b620891&amp;url=https%3a%2f%2fwww.msn.com%2fen-us%2fmoney%2fgeneral%2fbeyond-the-ai-giants-3-lesser-known-chip-stocks-positioned-for-growth-in-2027%2far-AA2ky5v0&amp;c=10320082669153353346&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "3 AI Chip Stocks to Watch After the $250 Billion Nvidia Demand Report",
+        "category": "tech",
+        "score": 0,
+        "date": "Fri, 25 Dec 2026 12:09:00 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e2b6e2e4f33948b3bf75b620891&amp;url=https%3a%2f%2ffinance.yahoo.com%2ftechnology%2fai%2farticles%2f3-ai-chip-stocks-watch-200945838.html&amp;c=16092857203471363544&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "3 Dirt Cheap Artificial Intelligence (AI) Chip Stocks to Load Up on Before 2027",
+        "category": "tech",
+        "score": 0,
+        "date": "Tue, 29 Dec 2026 03:10:02 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e2b6e2e4f33948b3bf75b620891&amp;url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2f3-dirt-cheap-artificial-intelligence-ai-chip-stocks-to-load-up-on-before-2027%2far-AA2kxuJd&amp;c=16548471488143862852&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Nvidia's Moat Is Under Assault. But No Matter Who Wins AI, These 3 Cash-Cow Semiconductor Stocks Are Poised to Benefit",
+        "category": "tech",
+        "score": 0,
+        "date": "Tue, 29 Dec 2026 02:30:02 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e2b6e2e4f33948b3bf75b620891&amp;url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fnvidias-moat-is-under-assault-but-no-matter-who-wins-ai-these-3-cash-cow-semiconductor-stocks-are-poised-to-benefit%2far-AA2kwNh5&amp;c=11713180838415344067&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "TSMC: Critical AI-Chip Maker A Bargain After Irrational Sell-Off",
+        "category": "tech",
+        "score": 0.45,
+        "date": "Tue, 29 Dec 2026 07:03:00 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e2b6e2e4f33948b3bf75b620891&amp;url=https%3a%2f%2fseekingalpha.com%2farticle%2f4980844-tsmc-critical-ai-chip-maker-a-bargain-after-irrational-sell-off&amp;c=7623730259922130929&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Tokyo stocks mixed on weak chip shares, dollar hits 5-month high vs yen Category: Economy / Business",
+        "category": "japan",
+        "score": 0,
+        "date": "Mon, 28 Dec 2026 00:59:00 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e34683c4512afa52f4e17327ec6&amp;url=https%3a%2f%2fmainichi.jp%2fenglish%2farticles%2f20261228%2fp2g%2f00m%2f0bu%2f023000c&amp;c=1066632113410222341&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ワシントンこそ地政学リスクの震源 イラン戦争の反省なきトランプ氏 - 日本経済新聞",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Sun, 27 Dec 2026 01:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zNUlVbmxoVnNab2EybjkyTV8teEw1Z2pKVGNaZ0lSNW9WQ2w1Qy1iWnpmWGpqNnRZV3ZjSFlOSlNDNE9DQTFEVmZabUNUVU0xRDFQS0JuYkM0VDdsV0dHNmZfY1gtV1RFdjZPeg?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "イラン、直接協議に向けた米の働きかけを拒否 - WSJ",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Mon, 28 Dec 2026 18:24:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaDg5UFBTQ0Z1X2JJX1owQVg0UWgxSV9ra3VuOThfTnBncHVIcVN0VVItU3g4UUZjbDdRTHFIY1FJSGJpc1EwcXBUNlgtcWZrWXJJZjZPVTNhTnZiZGNFWkpwQURubmNackMxbkJqeE5ycmhLb2J0Q0pkXy1EWVFMZGQ1X05oYndmMnowYUEtMW9HN09DLXc?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "US-Israeli airstrikes on Iran spark monthslong war - The Japan Times Alpha Online",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Fri, 25 Dec 2026 08:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSFRyQnl0NHN4YTNtdlM1WldhcE5xQkRwV05KTkRRMHhEY0VOeDc3MDZnMHFnMERzLTBZWmVtcXoxWmV4Z05Pb09KN0h2ZTBGcklYNjhrME1xcnhST1VRUDZNeDh3RWVXUnBMaFlqellBTTZwTVNUMW5oQlRmQU9iaw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "【イラン攻撃】ＡＩで作戦、標的も選定 戦争の効率化、暴走懸念 - 山陽新聞",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Fri, 25 Dec 2026 08:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE54clE3R0swSkNHejJlRWF5X3NCMzNETHNLWm91Szg2TFJqSUlPamgxYmtsM0JlV3Z3M0tpQTRhY2VieC1yeHVwdnEzV2hxWU9HR0E?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "JRAシステムサービス × ごっこ倶楽部 縦型ショートドラマ『お姫様のパドック』全2話を公開 - PR TIMES",
+        "category": "geo",
+        "score": 0,
+        "date": "Fri, 25 Dec 2026 00:00:01 GMT",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9NNFBmY3JzTjdVZVN5bWw5U3YxTFlKMEFmN2lXbXpYeWxNYVA0SFdxTk1RUWRmYTFPalVnX2xKZ3M4WWNTS3V2Z2pTbEhOa1FNdXNIaUF5N0ZBeUh0VTk2OGJCRm9BemdpX2lj?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ウォール街「来年のブレント原油は70ドル台に回帰」…ただし軽油・航空燃料はさらに上昇 - BigGo ファイナンス",
+        "category": "geo",
+        "score": 0.45,
+        "date": "Fri, 25 Dec 2026 07:25:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5sU1FmbGVTXzFSY0pmM1FMSW5Wc0ZhdEg2TFpDck0zWGhWOENYUFNoUmxjUm1uQkphYWMzYnNBa0F2MUd6WXgwVzY4V3V4TzRDU2otc0ZBU1FxbV85M3V2N0xiWkF6alVTVk5wbjJ3Y2cya1VS?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ウクライナ和平でのトランプの外交レガシーは益々困難に | SPFアメリカ現状モニター | 日米関係インサイト - 笹川平和財団",
+        "category": "geo",
+        "score": 0.85,
+        "date": "Thu, 24 Dec 2026 07:19:18 GMT",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdVM2U1FfenV2NDBfNWRxSkJmNUoxTDZaWFlKY1hKNVdycXgzU3duMGpWUWY3cjJOTnQxX21DNktjY21hXy1FR3JBVGFXWEtuSThuQzlpVnVaWk5iQ3JRaFhFdGY2ek52TlJHc1hiczNyQTdtQldzb3h3bnlzdnNSdEp3aXpEVHA2X0xrVldrOUloZGE2YWt5WVhEY25KVm8?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ウォール街「来年のブレント原油は70ドル台に回帰」…ただし軽油・航空燃料はさらに上昇 - BigGo ファイナンス",
+        "category": "geo",
+        "score": 0.45,
+        "date": "Fri, 25 Dec 2026 07:25:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5sU1FmbGVTXzFSY0pmM1FMSW5Wc0ZhdEg2TFpDck0zWGhWOENYUFNoUmxjUm1uQkphYWMzYnNBa0F2MUd6WXgwVzY4V3V4TzRDU2otc0ZBU1FxbV85M3V2N0xiWkF6alVTVk5wbjJ3Y2cya1VS?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ホルムズ海峡で緊張が高まる中、オーストラリアの大手企業が125億ドル規模のLNGプロジェクトを生産開始。アジア・欧州の厳しい冬を迎える「ガス争奪戦」に転機か？ - Moomoo",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Wed, 23 Dec 2026 00:40:57 GMT",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeFVuQjcybVhDcEkzTFBjWEF5OVFYNUJUZmlPcFozV1dHbDhFQXV5MkRMOTRBVTN3MGxOdEpQRV95NWJ2dTdxa05DRk5OUk9hQ0owTnNfamE4YmROZjh1cWNnd05CUHVjTnlOV19YVzRINVJhUjJaQ2FzcTdOOFNtUldOMTcwQVFRR2RtNmJGZWFjNmJ0LWxQV083WnRZZVduZkl6Ynpqbw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "【小Linの年間総括】2026年の世界経済、原油とAIで二極化 ベトナムが8.4％成長で首位 - BigGo ファイナンス",
+        "category": "geo",
+        "score": 0,
+        "date": "Sun, 27 Dec 2026 15:08:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9hRXE0cm5RVjJQT0RuRzB1bW1ZOS1xNDJrX2ZkRDdnUml2M09qeDZGT1dmS0ZwNGdXOGNRTktqNTlSNDBQYUVtLUZGWnNaNzJiNklxSlYxVXlmQQ?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Exxon Is Up 30.6% in 2026. Its 2027 Growth Plan Assumes the Strait of Hormuz Stays Open - TIKR.com",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Mon, 28 Dec 2026 14:53:15 GMT",
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVzdjVE9Rbnd3c3VKUjNqVnBSc01ZdWMyamgwZXFENWVubXphVGRiOENxZHFGVmZxbFA0QXVTM28yT18wOHZMYWJKbl9rc0Q5T0ZJbmlUblNOcFpydjUwTXV3Z3RtMjg1emlkcW40QmdrZVI2U2ltc3JqQ0RoNDlkSFBFX01BTFFUUWRueEM3dXhHOG9qU0gxa2RqM1ZySkg2dUs3bElRazh2RDdIOHpzYmk3N28?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "米国のキューバ攻撃で原油価格は上昇するか - BeInCrypto",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Wed, 23 Dec 2026 12:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1acXFvSXV3NFU3MjhKVV9rQ20xdnQtR0prX0FWc2tJOWtON3pINTgzLU9OZlViTFUxZkVHWkhSQmZhR05NdUFLMGo3aWk2dC1TU19PUGlVeGdCQ3pmdFp6VnJB?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "イランは、米国が海上封鎖を imposedしているにもかかわらず、中国船がホルムズ海峡を通過することを許可した。 - Informat.ro",
+        "category": "geo",
+        "score": -0.35,
+        "date": "Fri, 25 Dec 2026 13:59:52 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPNDJRM1VoY0w4N2RnLU1jM0JUcl8yMVJBMDA1VjU4dFpWZVc0QVotNzd6dFNKUlI5VHJGZnJTODByTm1WMDFpTkstcXVHVHppTjlUSk5aMU9OSWJlS2dIaVl2SXB4MXRKTGdPa2FSdy1iUmllTm1RMXVreXpOMUN2ZDlUeFEwRHp3NmprOFhlY3g0SlphaDNfdzMyNzNrTTEwb0RrQW53UEtRYVU?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "トランプ氏、イラン空爆「即時の計画なし」…原油価格3%台急落、米原油在庫は予想外の増加 - BigGo ファイナンス",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Wed, 23 Dec 2026 21:25:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE94d2tiTm9ObUtOQWhfSFR2Wk5TakpmQzJ3SWcxMURSX3VmQTlPRERja3EyeFROTTA2VXo2cEVycmdzWUtDRFNHYnoxLUlOMmlQNFBsZDNPdXRUblFLd2VENFNhOF9iMk9CMDJ4LTczckhuelFa?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Two Killed in Houthi Attack on Saudi Capital, Authorities Say",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Sat, 26 Dec 2026 12:44:00 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e38a4b84e1abf28017234237b09&amp;url=https%3a%2f%2fwww.nytimes.com%2f2026%2f12%2f26%2fworld%2fmiddleeast%2fhouthi-attack-deaths-saudi-arabia.html&amp;c=7979780197211503343&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Yemen's Houthis say Saudi airstrike kills 37 in Mocha",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Mon, 28 Dec 2026 10:40:00 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e38a4b84e1abf28017234237b09&amp;url=https%3a%2f%2fwww.miamiherald.com%2fnews%2fnation-world%2fworld%2farticle318769455.html&amp;c=4133090859796054944&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Yemen’s Houthis claim attacks on Saudi energy facilities, airport",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Tue, 29 Dec 2026 02:40:00 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e38a4b84e1abf28017234237b09&amp;url=https%3a%2f%2fwww.dailysabah.com%2fworld%2fmid-east%2fyemens-houthis-claim-attacks-on-saudi-energy-facilities-airport&amp;c=5218821423694560919&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ROYAL PALACES NEXT: Houthis Threaten To Strike Saudi King’s Palaces As War With Riyadh Explodes",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Mon, 28 Dec 2026 15:59:00 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e38a4b84e1abf28017234237b09&amp;url=https%3a%2f%2fwww.theyeshivaworld.com%2fnews%2fisrael-news%2f2642730%2froyal-palaces-next-houthis-threaten-to-strike-saudi-kings-palaces-as-war-with-riyadh-explodes.html&amp;c=16085862822925866369&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "Houthi attack kills two in Saudi capital",
+        "category": "geo",
+        "score": -0.9,
+        "date": "Sat, 26 Dec 2026 08:49:00 GMT",
+        "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=6b343e38a4b84e1abf28017234237b09&amp;url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fhouthi-attack-kills-two-in-saudi-capital%2far-AA2knHGj&amp;c=4320603936165915294&amp;mkt=en-us",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ブレント原油96ドル超、ラス・タヌラとホルムズリスク - FinanceFeeds",
+        "category": "oil",
+        "score": 0,
+        "date": "Thu, 24 Dec 2026 13:40:21 GMT",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaHJnRmEyNmJUUEZaS2lhbjFzUGhFdHFRVGFHWTNLVEVnUWM3QVp0Skk0Nm9oQjF2aENhSUNPTEdjLWZIckZxSkowRmR3cVFZN0lDMWpfbkxwZDFFUXllQ1NscmlyLUlZcWhhQjNwMkpOaFh5b0c3UnJjUHgtVThFaHcwSm1UMmduREliTldWcFRROWN3RWt4NWtUUkUxZHctVzkyYWhhZmY5ZE1w?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "キューバ空爆で原油相場は反応薄 WTIは3日続落で80ドル割れ、金価格も下落 - BigGo ファイナンス",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Mon, 28 Dec 2026 21:35:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1ZWW96Wll3NHhUSGZmcGI2a2x2NTRvanYtT2NCd2dnaklKZjhHcHpsX0xJazZyQWp2UUttR1VkdFdNR19wRl81ZVZqeUxLYlZHM2lBNGFzN3RsczAxVW1pbnpRaVQwYTE2LW1lWnZ4bFVZNTM3?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "ブレント原油価格下落、イランの対応を投資家が注視 - IDNFinancials",
+        "category": "oil",
+        "score": 0.45,
+        "date": "Mon, 28 Dec 2026 08:00:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQa0hSUWdtUGRka0R3Wm0xSlJHVzdBTGNZdGg0eFY5QXRZS2Fvc1k4eWp0MjczeDZiOHJXY0JTLVBwOThwSk9UdERlZjROTXRaYUFEZmJBMXI0em8zQXVtWkZHV0xLZVNES3kwU01HWFhEWFJndW1ISEtjTXFaSHhGekI1SzZEZ3YzUzBQM1Iwck4zYS1OZlRjZmtCYzBnYUtNYkk4?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "連休明けの世界原油価格に下押し圧力、WTI原油は再び80ドル割れ - TradingKey",
+        "category": "oil",
+        "score": 0,
+        "date": "Sun, 27 Dec 2026 08:27:00 GMT",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdWhUb3g5SzUwdElJMUxMZC1qdDd2M3YzOFJYNFBna3ZsZjI1Y3NJQlR5OVRVd2xUS01DdWdOWm80clJQQ1VxVGp3OUUxLWxGVjZyUG9tSHVmQWZiUlBiQVZlMjUyQXpYbkJSTjZPUHhYWWJ3LXpBM0hmbkdOdnI1eHhjTjRHdFNBTURUVTQ4N1ZaSGJPSmdYRjVMeENyV3M5MzVuYmR1YkM?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "原油安に一方的な弱気が罠に？エネルギー顧問会社が2027年のショートカバーリスクを警告 - BigGo ファイナンス",
+        "category": "oil",
+        "score": 0,
+        "date": "Tue, 29 Dec 2026 02:00:47 GMT",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBkVzhrRTdPeHB0ZG1aZk9YSFJNT1Vmd2Zfa25EbGpvNW81alZoUmFIRFYzMkk0NzcwVTBaeVhLU3Y3M25QbmNDM2p3RmNNZXFYenpKUW9fTVJEX1ZJOGxibFlDRE9wSno0TGVzVXBEV3NScUJG?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "2026年最終週、ブレント原油91ドル近くで開始 イラン協議が供給に影 - FinanceFeeds",
+        "category": "oil",
+        "score": 0,
+        "date": "Thu, 24 Dec 2026 13:40:21 GMT",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5pSGxVcXd6enVoR0U5ZGRrbFBmMWxkbmpNa2Jmc0tIMjhTNjJhd0d3OHQzZ1lDd1lQME96MW1UcVctXzVtTWFLRi16Sl8xa1RCbFE2QzE5Rm1BdUFrZnZpdm1nc2FKSUd6OS1jekk2WGdJZw?oc=5",
+        "source": "RSS",
+        "trustScore": 1
+      },
+      {
+        "title": "買いの支えが現れ、ブレント原油価格は取引時間中の高値圏で推移 - Traders Union",
+        "category": "oil",
+        "score": 0,
+        "date": "Tue, 29 Dec 2026 09:53:59 GMT",
+        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOGdpNHdFV3p1NDBHQnU5Z1lmR1liQWd1bjJkZzIydDdzMktNMUtRcFJfXzlTNDNDcmpPOERtSjB6SjFHdnZ6Q1BBREhkb2RHQXQ4OTJyVmk1cHY0NmJkS3V3RVF5OU5nYjRGbW9FNVVJd1dCcVBJeDM1WlNFRFZRaURMa3k3M2EtTWZzNGowS1lldUU?oc=5",
         "source": "RSS",
         "trustScore": 1
       }
