@@ -1,13 +1,30 @@
 {
-  "asOfDate": "2026-12-25",
-  "generatedAt": "2026-12-25T08:49:32.443Z",
-  "status": "ok",
+  "asOfDate": "2026-12-29",
+  "generatedAt": "2026-12-29T08:31:28.685Z",
+  "status": "unavailable",
   "source": "Nasdaq public earnings calendar",
   "window": {
-    "from": "2026-12-23",
-    "to": "2026-12-31"
+    "from": "2026-12-27",
+    "to": "2027-01-04"
   },
   "events": [],
-  "errors": [],
+  "errors": [
+    {
+      "date": "2026-12-27",
+      "error": "fetch failed"
+    },
+    {
+      "date": "2026-12-28",
+      "error": "fetch failed"
+    },
+    {
+      "date": "2026-12-29",
+      "error": "fetch failed"
+    },
+    {
+      "date": "2026-12-30",
+      "error": "fetch failed"
+    }
+  ],
   "note": "発表予定日は変更される場合があります。Nasdaq掲載情報を取得できない日は「決算なし」と判断しません。"
 }
