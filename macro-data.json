@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "FRED public data export (one request per series) + OECD Key Short-Term Economic Indicators",
-  "generatedAt": "2026-12-29T08:20:25.334Z",
+  "generatedAt": "2026-12-30T09:42:23.940Z",
   "status": "ok",
   "seriesCount": 15,
   "signalCount": 15,
@@ -74,20 +74,20 @@
     {
       "id": "macro_curve",
       "label": "米国イールドカーブ",
-      "value": 0.12666666666666668,
-      "detail": "10年-2年 0.19pt",
+      "value": 0.14666666666666667,
+      "detail": "10年-2年 0.22pt",
       "source": "FRED",
       "seriesId": "T10Y2Y",
-      "observationDate": "2026-12-28"
+      "observationDate": "2026-12-29"
     },
     {
       "id": "macro_hy",
       "label": "ハイイールド債信用スプレッド",
-      "value": 0.3233333333333334,
-      "detail": "スプレッド 3.53%",
+      "value": 0.32666666666666666,
+      "detail": "スプレッド 3.52%",
       "source": "FRED",
       "seriesId": "BAMLH0A0HYM2",
-      "observationDate": "2026-12-24"
+      "observationDate": "2026-12-28"
     },
     {
       "id": "macro_nfci",
@@ -101,11 +101,11 @@
     {
       "id": "macro_10y",
       "label": "米国10年金利の約3か月変化",
-      "value": 0.16666666666666682,
-      "detail": "約3か月 -0.20pt",
+      "value": 0.20833333333333334,
+      "detail": "約3か月 -0.25pt",
       "source": "FRED",
       "seriesId": "DGS10",
-      "observationDate": "2026-12-24"
+      "observationDate": "2026-12-28"
     },
     {
       "id": "macro_cli_JPN",
@@ -221,8 +221,8 @@
       "frequency": "daily",
       "category": "rates",
       "latest": {
-        "date": "2026-12-28",
-        "value": 0.19
+        "date": "2026-12-29",
+        "value": 0.22
       }
     },
     {
@@ -231,7 +231,7 @@
       "frequency": "daily",
       "category": "rates",
       "latest": {
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "value": 5.04
       }
     },
@@ -241,8 +241,8 @@
       "frequency": "daily",
       "category": "credit",
       "latest": {
-        "date": "2026-12-24",
-        "value": 3.53
+        "date": "2026-12-28",
+        "value": 3.52
       }
     },
     {
